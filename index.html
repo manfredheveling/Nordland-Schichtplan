@@ -329,7 +329,7 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
   <button type="button" id="contactAdminBtn">💬 Fragen &amp; Verbesserungsvorschläge<small>Ideen, Fragen oder Anregungen per WhatsApp senden</small></button>
   <button type="button" id="openAdminBtn">🔐 Admin-Bereich<small>Separater Admin-PIN</small></button>
  </div>
- <div class="weather-top-action" style="display:flex;gap:8px;align-items:stretch"><button type="button" id="weatherDirectBtn" class="weather-show-button" style="flex:1"><span class="weather-show-kicker">🎙️ EXKLUSIV AUS DEM WETTERSTUDIO</span><span class="weather-show-title">KALLE KR AWALLO</span><span class="weather-show-main">🌦️ Was Petrus heute wieder treibt …</span><span class="weather-show-sub">Freche Sprüche · echte Wetterdaten · täglich anders</span><span class="weather-show-cta">▶ JETZT ANHÖREN – LACHEN GARANTIERT!</span><span class="weather-show-spark" aria-hidden="true">✨☀️🌧️</span></button><button type="button" id="weatherSettingsBtn" aria-label="Wetterbericht-Einstellungen öffnen" title="Wetterbericht-Einstellungen öffnen" style="width:58px;flex:0 0 58px">⚙️</button></div>
+ <div class="weather-top-action" style="display:flex;gap:8px;align-items:stretch"><button type="button" id="weatherDirectBtn" class="weather-show-button" style="flex:1"><span class="weather-show-kicker">🎙️ EXKLUSIV AUS DEM WETTERSTUDIO</span><span class="weather-show-title">NEUTRALER WETTERBERICHT</span><span class="weather-show-main">🌦️ Was das Wetter heute macht …</span><span class="weather-show-sub">Abwechslungsreiche Moderation · aktuelle Wetterdaten</span><span class="weather-show-cta">▶ JETZT WETTERBERICHT ANHÖREN</span><span class="weather-show-spark" aria-hidden="true">✨☀️🌧️</span></button><button type="button" id="weatherSettingsBtn" aria-label="Wetterbericht-Einstellungen öffnen" title="Wetterbericht-Einstellungen öffnen" style="width:58px;flex:0 0 58px">⚙️</button></div>
  <div class="toolbar">
   <button type="button" id="languageBtn" aria-expanded="false">🌐 Sprache / Language</button>
   <label id="languagePickerWrap" class="small hidden" style="display:flex;align-items:center;gap:6px"><span>Sprache</span><select id="languageSelect" aria-label="App-Sprache auswählen" style="width:auto;padding:8px"><option value="de">🇩🇪 Deutsch</option><option value="uk">🇺🇦 Українська</option><option value="ru">🇷🇺 Русский</option><option value="en">🇬🇧 English</option><option value="fr">🇫🇷 Français</option><option value="pl">🇵🇱 Polski</option><option value="tr">🇹🇷 Türkçe</option><option value="nl">🇳🇱 Nederlands</option><option value="ro">🇷🇴 Română</option><option value="hr">🇭🇷 Hrvatski</option><option value="bs">🇧🇦 Bosanski</option><option value="sr">🇷🇸 Српски</option></select></label>
@@ -401,11 +401,11 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
     <p class="small" id="weatherOffHint">Wenn du die Ansagen ausschaltest, erhältst du auch bei Wetterveränderungen keine gesprochenen Hinweise.</p>
     <p class="small" id="weatherQuietHint">Ruhezeit: 22:00 bis 07:00 Uhr. In dieser Zeit wird nichts gesprochen.</p>
     <div class="notice" style="margin:12px 0;padding:12px">
-     <strong>🎭 Stimmen &amp; Charaktere für den Wettermoderator</strong>
-     <p class="small" id="kalleVoiceHelp">Wähle aus verschiedenen Stimmen und Moderatoren-Charakteren: tief, rau, warm, weich, energisch oder dominant. Jede Kombination kannst du probehören und jederzeit wechseln. Auswahl bleibt auf diesem Gerät gespeichert.</p>
-     <div class="field"><label for="kalleVoiceSelect">Stimme und Charakter auswählen</label><select id="kalleVoiceSelect"><option value="">Stimmen werden gesucht …</option></select></div>
-     <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="kalleVoicePreview">▶ Charakter probehören</button><button type="button" id="kalleVoiceSave">Als Wettermoderator übernehmen</button></div>
-     <p class="small" id="kalleVoiceStatus" aria-live="polite">Die Charaktere verändern Klangfarbe, Tonhöhe und Tempo der installierten Stimme. Echte zusätzliche Grundstimmen müssen auf dem Gerät verfügbar sein.</p>
+     <strong>🔊 Stimme für den Wetterbericht</strong>
+     <p class="small" id="weatherVoiceHelp">Wähle eine auf deinem Gerät installierte Stimme aus. Du kannst sie probehören und jederzeit wechseln. Die Auswahl bleibt auf diesem Gerät gespeichert.</p>
+     <div class="field"><label for="weatherVoiceSelect">Stimme auswählen</label><select id="weatherVoiceSelect"><option value="">Stimmen werden gesucht …</option></select></div>
+     <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="weatherVoicePreview">▶ Stimme probehören</button><button type="button" id="weatherVoiceSave">Stimme übernehmen</button></div>
+     <p class="small" id="weatherVoiceStatus" aria-live="polite">Die App verwendet die ausgewählte Originalstimme deines Geräts.</p>
     </div>
     <button type="button" id="weatherPlayNow">🌤️ Wetterbericht jetzt anhören</button>
     <button type="button" id="weatherSettingsClose">Schließen</button>
@@ -1279,201 +1279,192 @@ function weatherLimit(){const raw=localStorage.getItem(WEATHER_LIMIT_KEY);if(raw
 function weatherCountKey(){return WEATHER_COUNT_KEY+todayISO()}
 function weatherCondition(code,wind,temp){if(code>=95)return 'storm';if(code>=71&&code<=77||code>=85)return 'snow';if(code>=51&&code<=67||code>=80&&code<=82)return 'rain';if(code===45||code===48)return 'fog';if(Number(temp)<=0)return 'frost';if(wind>=45)return 'wind';if(code===0||code===1)return 'sun';return 'cloud'}
 function weatherSpeechText(data,condition,changed){
- const t=weatherText(),pool=[...(t.jokes[condition]||t.jokes.cloud)];
- const extra={
-  de:{sun:['Der Wetterbericht meldet gute Laune von oben. Unten darf gern nachgezogen werden.','Heute ist Draußen-Wetter. Die Couch wird es verkraften.','Die Sonne arbeitet heute Überstunden. Wenigstens einer hat einen Plan.'],cloud:['Der Himmel trägt heute graue Freizeitkleidung. Geschmackssache.','Wolkenkino am Himmel – Eintritt frei, Popcorn selbst mitbringen.'],rain:['Der Himmel macht heute Großwäsche. Regenschirm nicht vergessen, du bist kein Schwamm.','Es regnet. Ideal für Pflanzen und Menschen, die ohnehin keine Frisur geplant hatten.','Heute werden die Gehwege gewässert. Die Natur hat den Gartenschlauch übernommen.'],snow:['Frau Holle scheint Überstunden zu machen. Gehwege können zur Rutschbahn werden – bitte ohne Pirouetten.','Schneeflocken sind hübsch, Glatteis ist ein Arschloch. Vorsicht!'],storm:['Der Himmel hat schlechte Laune und eine sehr laute Stimme. Bei Gewitter bitte drinnen bleiben.','Blitz und Donner sind heute im Programm. Bitte Abstand halten und Schutz suchen.'],fog:['Heute ist Sichtweite nach dem Motto: Überraschung, da kommt noch was. Langsam und vorsichtig fahren.','Nebel: Die Landschaft hat den Weichzeichner eingeschaltet. Im Verkehr bitte nicht mitraten.'],wind:['Der Wind räumt heute eventuell ungefragt den Garten um. Alles Lose sichern.','Heute pustet es kräftig. Mülltonnen bitte festhalten – die haben sonst Reisepläne.']},
-  en:{sun:['The sun is showing off today. Try not to let it go to your head.','A fine day to go outside. The sofa will survive without you.'],cloud:['Clouds are doing a group project up there. Nobody knows the deadline.'],rain:['The sky has left the shower running. Take an umbrella, not swimming goggles.'],snow:['Snow may look pretty; ice is still a terrible dance partner. Take care.'],storm:['The sky is throwing a noisy tantrum. Stay sheltered during thunderstorms.'],fog:['Visibility is playing hide-and-seek. Take extra care on the roads.'],wind:['The wind is rearranging the garden. Secure anything that might fancy a trip.']},
-  fr:{sun:['Le soleil fait son intéressant aujourd’hui. Profitez-en, sans prendre la grosse tête.'],cloud:['Les nuages font une réunion là-haut. L’ordre du jour reste mystérieux.'],rain:['Le ciel a oublié de fermer le robinet. Prenez un parapluie !'],snow:['La neige est jolie, le verglas beaucoup moins. Prudence !'],storm:['Le ciel pique une grosse colère. Mettez-vous à l’abri pendant l’orage.'],fog:['Le brouillard joue à cache-cache. Prudence sur la route.'],wind:['Le vent réorganise le jardin. Attachez tout ce qui pourrait s’envoler.']},
-  pl:{sun:['Słońce dziś się popisuje. Niech mu będzie, skorzystaj z pogody!'],cloud:['Chmury mają dziś zebranie. Temat i zakończenie nieznane.'],rain:['Niebo nie zakręciło kranu. Weź parasol, nie skrzela.'],snow:['Śnieg wygląda pięknie, ale lód nie jest dobrym partnerem do tańca.'],storm:['Niebo urządza hałaśliwą awanturę. Podczas burzy schowaj się w bezpiecznym miejscu.'],fog:['Mgła bawi się w chowanego. Zachowaj ostrożność na drodze.'],wind:['Wiatr robi przemeblowanie w ogrodzie. Zabezpiecz luźne rzeczy.']},
-  tr:{sun:['Güneş bugün hava atıyor. Tadını çıkar, ama nazar değmesin!'],cloud:['Bulutlar yukarıda toplantıda. Gündem hâlâ gizli.'],rain:['Gökyüzü musluğu açık unutmuş. Şemsiyeni kap gel!'],snow:['Kar güzel, buz ise kötü bir dans partneri. Dikkat et!'],storm:['Gökyüzü gürültülü bir öfke nöbetinde. Fırtınada güvenli yere geç.'],fog:['Sis saklambaç oynuyor. Yolda dikkatli ol.'],wind:['Rüzgâr bahçenin düzenini değiştiriyor. Uçabilecek eşyaları sabitle.']},
-  nl:{sun:['De zon loopt vandaag flink te pronken. Geniet ervan!'],cloud:['De wolken houden daarboven vergadering. De notulen ontbreken.'],rain:['De hemel heeft de kraan open laten staan. Paraplu mee!'],snow:['Sneeuw is mooi, ijzel is een waardeloze danspartner. Pas op!'],storm:['De lucht heeft een luidruchtige bui. Zoek tijdens onweer een veilige plek.'],fog:['Mist speelt verstoppertje. Wees extra voorzichtig onderweg.'],wind:['De wind verbouwt de tuin. Zet losse spullen goed vast.']},
-  ro:{sun:['Soarele se laudă astăzi. Lasă-l, măcar vremea să fie mândră!'],cloud:['Norii au ședință acolo sus. Ordinea de zi rămâne secretă.'],rain:['Cerul a uitat robinetul deschis. Ia umbrela!'],snow:['Zăpada e frumoasă, gheața nu e partener bun de dans. Atenție!'],storm:['Cerul face o criză zgomotoasă. Adăpostește-te în timpul furtunii.'],fog:['Ceața se joacă de-a v-ați ascunselea. Atenție la drum.'],wind:['Vântul rearanjează grădina. Asigură obiectele ușoare.']},
-  hr:{sun:['Sunce se danas baš hvali. Neka, barem je netko dobre volje!'],cloud:['Oblaci gore imaju sastanak. Zapisnik nije dostupan.'],rain:['Nebo je zaboravilo zatvoriti slavinu. Ponesi kišobran!'],snow:['Snijeg je lijep, ali poledica je užasan plesni partner. Oprez!'],storm:['Nebo ima glasni ispad bijesa. Za vrijeme grmljavine skloni se na sigurno.'],fog:['Magla se igra skrivača. Oprezno u prometu.'],wind:['Vjetar preuređuje vrt. Učvrsti sve što bi moglo odletjeti.']},
-  bs:{sun:['Sunce se danas baš hvali. Neka, barem je neko dobro raspoložen!'],cloud:['Oblaci gore imaju sastanak. Zapisnik nije dostupan.'],rain:['Nebo je zaboravilo zatvoriti slavinu. Ponesi kišobran!'],snow:['Snijeg je lijep, ali poledica je užasan plesni partner. Oprez!'],storm:['Nebo ima glasni ispad bijesa. Tokom grmljavine skloni se na sigurno.'],fog:['Magla se igra žmurke. Oprezno u saobraćaju.'],wind:['Vjetar preuređuje baštu. Učvrsti sve što bi moglo odletjeti.']},
-  sr:{sun:['Сунце се данас баш хвали. Нека, бар је неко добро расположен!'],cloud:['Облаци горе имају састанак. Записник није доступан.'],rain:['Небо је заборавило да затвори славину. Понеси кишобран!'],snow:['Снег је леп, али поледица је ужасан плесни партнер. Опрез!'],storm:['Небо има гласан напад беса. За време грмљавине склони се на сигурно.'],fog:['Магла се игра жмурке. Опрезно у саобраћају.'],wind:['Ветар преуређује двориште. Учврсти све што може да одлети.']},
-  uk:{sun:['Сонце сьогодні вихваляється. Нехай, хоч хтось у гарному настрої!'],cloud:['Хмари там угорі проводять нараду. Протокол засекречено.'],rain:['Небо забуло закрити кран. Не забудьте парасолю!'],snow:['Сніг гарний, а ожеледиця — жахливий партнер для танців. Обережно!'],storm:['Небо влаштувало гучну істерику. Під час грози сховайтеся в безпечному місці.'],fog:['Туман грає в хованки. Будьте уважні на дорозі.'],wind:['Вітер робить перестановку в саду. Закріпіть усе, що може полетіти.']},
-  ru:{sun:['Солнце сегодня хвастается. Пусть, хоть у кого-то хорошее настроение!'],cloud:['Облака наверху проводят совещание. Протокол засекречен.'],rain:['Небо забыло закрыть кран. Не забудьте зонт!'],snow:['Снег красивый, а гололёд — ужасный партнёр для танцев. Осторожно!'],storm:['Небо устроило громкую истерику. Во время грозы укройтесь в безопасном месте.'],fog:['Туман играет в прятки. Будьте внимательны на дороге.'],wind:['Ветер делает перестановку во дворе. Закрепите всё, что может улететь.']}
+ const lang=currentLanguage||'de',de=lang==='de',c=data.current||{},temp=Number(c.temperature_2m),feels=Number(c.apparent_temperature),wind=Number(c.wind_speed_10m),gust=Number(c.wind_gusts_10m),humidity=Number(c.relative_humidity_2m),rainMm=Number(c.precipitation);
+ const times=data.hourly&&Array.isArray(data.hourly.time)?data.hourly.time:[],probs=data.hourly&&Array.isArray(data.hourly.precipitation_probability)?data.hourly.precipitation_probability:[],nowKey=String(c.time||'').slice(0,13),hourIndex=Math.max(0,times.findIndex(x=>String(x).slice(0,13)===nowKey)),rainChance=probs.length?probs[Math.min(hourIndex,probs.length-1)]:null;
+ const n=v=>Number.isFinite(v)?Math.round(v):null,t=weatherText(),label=t[condition]||t.cloud;
+ const L={
+  de:{open:['Hier kommt der aktuelle Wetterüberblick.','Ein kurzer Blick auf die Wetterlage – mit den neuesten verfügbaren Messwerten.','Zeit für den Wettercheck: So sieht es draußen tatsächlich aus.','Der aktuelle Wetterstand ist da. Schauen wir auf die Fakten.'],state:'Aktuell ist es',facts:'Die aktuellen Werte',unit:'Grad Celsius',feels:'gefühlt',wind:'Wind',gust:'Böen bis',rain:'Regenwahrscheinlichkeit in der aktuellen Stunde',humidity:'Luftfeuchtigkeit',precip:'Niederschlag aktuell',end:['Das waren die aktuellen Wetterdaten. Kommt gut durch den Tag!','Damit ist der Wettercheck abgeschlossen. Passt auf euch auf!','Das war der aktuelle Stand – und nun einen guten Tag!'],change:'Es gibt eine deutliche Veränderung gegenüber dem letzten Wettercheck.',warn:{storm:'Wetterhinweis: Bei Gewitter Schutz in Gebäuden suchen und offene Flächen meiden.',fog:'Wetterhinweis: Wegen möglicher Sichtbehinderung vorsichtig fahren.',snow:'Wetterhinweis: Es kann glatt sein. Bitte besonders vorsichtig gehen und fahren.',frost:'Wetterhinweis: Bei Frost können Wege glatt sein. Bitte vorsichtig unterwegs sein.',wind:'Wetterhinweis: Lose Gegenstände sichern.',rain:'Wetterhinweis: Die Regenwahrscheinlichkeit ist hoch – Regenschutz einplanen.'}},
+  en:{open:['Here is the latest weather update.','A quick look at the weather, using the latest available readings.','Time for a weather check. Here are the current facts.'],state:'Currently it is',facts:'The current readings',unit:'degrees Celsius',feels:'feels like',wind:'wind',gust:'gusts up to',rain:'rain probability this hour',humidity:'humidity',precip:'current precipitation',end:['That was the latest weather data. Have a good day!','This weather update is complete. Take care!'],change:'There has been a significant change since the last weather check.',warn:{storm:'Weather warning: seek shelter indoors during thunderstorms and stay away from open areas.',fog:'Weather note: visibility may be reduced. Take care on the roads.',snow:'Weather note: surfaces may be slippery. Take care.',frost:'Weather note: frost can make paths slippery. Take care.',wind:'Weather note: secure loose objects.',rain:'Weather note: rain probability is high. Plan for wet weather.'}},
+  fr:{open:['Voici le dernier point météo.','Un rapide aperçu de la météo avec les mesures les plus récentes.'],state:'Actuellement, le temps est',facts:'Les valeurs actuelles',unit:'degrés Celsius',feels:'ressenti',wind:'vent',gust:'rafales jusqu’à',rain:'probabilité de pluie cette heure',humidity:'humidité',precip:'précipitations actuelles',end:['Voilà les dernières données météo. Bonne journée !','Le point météo est terminé. Prenez soin de vous !'],change:'La météo a nettement changé depuis le dernier point.',warn:{storm:'Alerte météo : mettez-vous à l’abri pendant les orages et évitez les espaces ouverts.',fog:'Info météo : la visibilité peut être réduite. Prudence sur la route.',snow:'Info météo : les surfaces peuvent être glissantes. Prudence.',frost:'Info météo : le gel peut rendre les chemins glissants.',wind:'Info météo : attachez les objets légers.',rain:'Info météo : le risque de pluie est élevé. Prévoyez une protection.'}},
+  pl:{open:['Oto najnowszy komunikat pogodowy.','Sprawdźmy pogodę na podstawie najnowszych pomiarów.'],state:'Aktualnie jest',facts:'Aktualne wartości',unit:'stopni Celsjusza',feels:'odczuwalna',wind:'wiatr',gust:'porywy do',rain:'prawdopodobieństwo deszczu w tej godzinie',humidity:'wilgotność',precip:'aktualne opady',end:['To były aktualne dane pogodowe. Miłego dnia!','Koniec komunikatu. Trzymaj się i uważaj na siebie!'],change:'Pogoda wyraźnie się zmieniła od ostatniego komunikatu.',warn:{storm:'Ostrzeżenie: podczas burzy schroń się w budynku i unikaj otwartych przestrzeni.',fog:'Uwaga: widoczność może być ograniczona. Zachowaj ostrożność na drodze.',snow:'Uwaga: nawierzchnie mogą być śliskie. Zachowaj ostrożność.',frost:'Uwaga: mróz może powodować śliskość chodników.',wind:'Uwaga: zabezpiecz luźne przedmioty.',rain:'Uwaga: prawdopodobieństwo deszczu jest wysokie. Przygotuj ochronę przed deszczem.'}},
+  tr:{open:['En güncel hava durumu raporu burada.','En son ölçümlere göre hava durumuna bakalım.'],state:'Şu anda hava',facts:'Güncel değerler',unit:'derece Celsius',feels:'hissedilen',wind:'rüzgâr',gust:'hamleler',rain:'bu saatte yağmur olasılığı',humidity:'nem',precip:'mevcut yağış',end:['Güncel hava durumu bu kadar. İyi günler!','Hava durumu raporu sona erdi. Kendine iyi bak!'],change:'Son hava durumu kontrolünden bu yana belirgin bir değişiklik var.',warn:{storm:'Hava uyarısı: gök gürültülü fırtınada kapalı bir yerde kalın.',fog:'Hava notu: görüş mesafesi azalabilir. Yolda dikkatli olun.',snow:'Hava notu: zemin kaygan olabilir. Dikkatli olun.',frost:'Hava notu: don nedeniyle yollar kaygan olabilir.',wind:'Hava notu: gevşek eşyaları sabitleyin.',rain:'Hava notu: yağmur olasılığı yüksek. Hazırlıklı olun.'}},
+  nl:{open:['Hier is het actuele weerbericht.','Een korte blik op het weer, met de nieuwste meetgegevens.'],state:'Op dit moment is het',facts:'De actuele waarden',unit:'graden Celsius',feels:'gevoelstemperatuur',wind:'wind',gust:'windstoten tot',rain:'regen kans dit uur',humidity:'luchtvochtigheid',precip:'actuele neerslag',end:['Dit waren de actuele weergegevens. Een fijne dag!','Dit was het weerbericht. Zorg goed voor jezelf!'],change:'Sinds de vorige weercontrole is het weer duidelijk veranderd.',warn:{storm:'Weerwaarschuwing: zoek binnen beschutting bij onweer en blijf uit open gebieden.',fog:'Weernotitie: het zicht kan beperkt zijn. Wees voorzichtig onderweg.',snow:'Weernotitie: het kan glad zijn. Wees voorzichtig.',frost:'Weernotitie: vorst kan gladde paden veroorzaken.',wind:'Weernotitie: zet losse voorwerpen vast.',rain:'Weernotitie: de kans op regen is groot. Houd rekening met nat weer.'}},
+  ro:{open:['Iată cel mai recent buletin meteo.','Să verificăm vremea pe baza celor mai noi măsurători.'],state:'În prezent este',facts:'Valorile actuale',unit:'grade Celsius',feels:'resimțite',wind:'vânt',gust:'rafale de până la',rain:'probabilitatea de ploaie în această oră',humidity:'umiditate',precip:'precipitații actuale',end:['Acestea au fost datele meteo actuale. O zi bună!','Buletinul meteo s-a încheiat. Ai grijă!'],change:'Vremea s-a schimbat semnificativ de la ultima verificare.',warn:{storm:'Avertizare: adăpostește-te în interior în timpul furtunilor.',fog:'Notă: vizibilitatea poate fi redusă. Atenție la drum.',snow:'Notă: suprafețele pot fi alunecoase. Atenție.',frost:'Notă: înghețul poate face aleile alunecoase.',wind:'Notă: fixează obiectele care pot fi luate de vânt.',rain:'Notă: probabilitatea de ploaie este ridicată. Pregătește-te.'}},
+  hr:{open:['Donosimo najnovije vremensko izvješće.','Provjerimo vrijeme prema najnovijim mjerenjima.'],state:'Trenutačno je',facts:'Trenutačne vrijednosti',unit:'stupnjeva Celzija',feels:'osjećaj',wind:'vjetar',gust:'udari do',rain:'vjerojatnost kiše u ovom satu',humidity:'vlažnost zraka',precip:'trenutačne oborine',end:['To su bili aktualni vremenski podaci. Ugodan dan!','Vremensko izvješće je završeno. Čuvaj se!'],change:'Vrijeme se značajno promijenilo od posljednje provjere.',warn:{storm:'Upozorenje: tijekom grmljavine potraži zaklon u zgradi.',fog:'Napomena: vidljivost može biti smanjena. Oprezno u prometu.',snow:'Napomena: površine mogu biti skliske. Oprez.',frost:'Napomena: mraz može uzrokovati skliske staze.',wind:'Napomena: učvrsti predmete koje vjetar može odnijeti.',rain:'Napomena: vjerojatnost kiše je velika. Pripremi se.'}},
+  bs:{open:['Donosimo najnoviji vremenski izvještaj.','Provjerimo vrijeme prema najnovijim mjerenjima.'],state:'Trenutno je',facts:'Trenutne vrijednosti',unit:'stepeni Celzijusa',feels:'osjećaj',wind:'vjetar',gust:'udari do',rain:'vjerovatnoća kiše u ovom satu',humidity:'vlažnost zraka',precip:'trenutne padavine',end:['To su bili aktuelni vremenski podaci. Ugodan dan!','Vremenski izvještaj je završen. Čuvaj se!'],change:'Vrijeme se značajno promijenilo od posljednje provjere.',warn:{storm:'Upozorenje: tokom grmljavine potraži zaklon u zgradi.',fog:'Napomena: vidljivost može biti smanjena. Oprezno u saobraćaju.',snow:'Napomena: površine mogu biti klizave. Oprez.',frost:'Napomena: mraz može izazvati klizave staze.',wind:'Napomena: učvrsti predmete koje vjetar može odnijeti.',rain:'Napomena: vjerovatnoća kiše je velika. Pripremi se.'}},
+  sr:{open:['Ево најновијег временског извештаја.','Проверимо време на основу најновијих мерења.'],state:'Тренутно је',facts:'Тренутне вредности',unit:'степени Целзијуса',feels:'субјективни осећај',wind:'ветар',gust:'удари до',rain:'вероватноћа кише у овом сату',humidity:'влажност ваздуха',precip:'тренутне падавине',end:['То су били актуелни временски подаци. Пријатан дан!','Временски извештај је завршен. Чувај се!'],change:'Време се значајно променило од последње провере.',warn:{storm:'Упозорење: током грмљавине потражи заклон у згради.',fog:'Напомена: видљивост може бити смањена. Опрезно у саобраћају.',snow:'Напомена: површине могу бити клизаве. Опрез.',frost:'Напомена: мраз може изазвати клизаве стазе.',wind:'Напомена: учврсти предмете које ветар може однети.',rain:'Напомена: вероватноћа кише је велика. Припреми се.'}},
+  uk:{open:['Ось найсвіжіше повідомлення про погоду.','Перевірмо погоду за останніми вимірюваннями.'],state:'Зараз',facts:'Поточні показники',unit:'градусів Цельсія',feels:'відчувається як',wind:'вітер',gust:'пориви до',rain:'ймовірність дощу протягом цієї години',humidity:'вологість',precip:'поточні опади',end:['Це були актуальні дані погоди. Гарного дня!','Огляд погоди завершено. Бережіть себе!'],change:'Погода суттєво змінилася від останньої перевірки.',warn:{storm:'Попередження: під час грози сховайтеся в будівлі та уникайте відкритих місць.',fog:'Примітка: видимість може бути обмеженою. Будьте уважні на дорозі.',snow:'Примітка: поверхні можуть бути слизькими. Будьте обережні.',frost:'Примітка: мороз може зробити доріжки слизькими.',wind:'Примітка: закріпіть легкі предмети.',rain:'Примітка: ймовірність дощу висока. Підготуйтеся.'}},
+  ru:{open:['Актуальный прогноз погоды.','Проверим погоду по последним измерениям.'],state:'Сейчас',facts:'Текущие показатели',unit:'градусов Цельсия',feels:'по ощущениям',wind:'ветер',gust:'порывы до',rain:'вероятность дождя в этот час',humidity:'влажность',precip:'текущие осадки',end:['Это были актуальные данные о погоде. Хорошего дня!','Обзор погоды завершён. Берегите себя!'],change:'С момента последней проверки погода заметно изменилась.',warn:{storm:'Предупреждение: во время грозы укройтесь в здании и избегайте открытых мест.',fog:'Примечание: видимость может быть ограничена. Будьте внимательны на дороге.',snow:'Примечание: поверхность может быть скользкой. Будьте осторожны.',frost:'Примечание: мороз может сделать дорожки скользкими.',wind:'Примечание: закрепите лёгкие предметы.',rain:'Примечание: вероятность дождя высокая. Подготовьтесь.'}}
  };
- if(extra[currentLanguage]&&extra[currentLanguage][condition])pool.push(...extra[currentLanguage][condition]);
- const key='nordlandWeatherJoke_'+currentLanguage+'_'+condition,last=Number(localStorage.getItem(key)||-1);let idx=Math.floor(Math.random()*pool.length);if(pool.length>1&&idx===last)idx=(idx+1+Math.floor(Math.random()*(pool.length-1)))%pool.length;localStorage.setItem(key,String(idx));
- const joke=pool[idx],temp=Math.round(data.current.temperature_2m),wind=Math.round(data.current.wind_speed_10m),rain=data.hourly&&data.hourly.precipitation_probability?data.hourly.precipitation_probability[0]:null;
- const lead=changed?({de:'Achtung, Wetterwechsel! ',en:'Weather change! ',fr:'Changement météo ! ',pl:'Zmiana pogody! ',tr:'Hava değişikliği! ',nl:'Weersverandering! ',ro:'Schimbare de vreme! ',hr:'Promjena vremena! ',bs:'Promjena vremena! ',sr:'Промена времена! ',uk:'Зміна погоди! ',ru:'Смена погоды! '}[currentLanguage]||'') : '';
- const detail=currentLanguage==='de'?`Aktuell haben wir ${t[condition]}, ${temp} Grad und Wind mit ${wind} Kilometern pro Stunde${rain!==null?'. Die Regenwahrscheinlichkeit liegt bei '+rain+' Prozent':''}.`:currentLanguage==='en'?`Currently ${t[condition]}, ${temp} degrees, wind ${wind} kilometres per hour${rain!==null?', rain chance '+rain+' percent':''}.`:`${t[condition]}, ${temp}°. ${wind} km/h.`;
- if(currentLanguage==='de'){
-  const openings=[
-   'Moin, ihr wettergeprüften Gestalten! Kalle Krawallo hier. Macht es euch bequem – oder bleibt besser stehen, falls gleich eine Warnung kommt. Denn Petrus hat offenbar wieder an sämtlichen Knöpfen herumgespielt.',
-   'Achtung, Achtung! Hier spricht Kalle Krawallo – live aus dem Studio für himmlische Fehlentscheidungen. Heute schauen wir dem Wettergott ganz genau auf die Finger. Und glaubt mir: Der Kerl hat einiges zu erklären.',
-   'Na, seid ihr bereit für die tägliche Portion Wetter-Wahnsinn? Kalle ist am Mikrofon. Ich habe da oben nachgefragt. Eine vernünftige Antwort gab es natürlich nicht. Typisch Petrus – große Klappe, null Kundenservice.'
-  ];
-  const stories={
-   sun:[
-    'Draußen macht die Sonne heute einen auf Superstar. Blendend, warm und offenbar völlig überzeugt von sich selbst. Fast so, als hätte sie persönlich die Stromrechnung bezahlt. Genießt es – bevor Petrus merkt, dass ihm ein schöner Tag durchgerutscht ist.',
-    'Heute kommt der Himmel tatsächlich mit brauchbaren Nachrichten um die Ecke. Sonne satt! Die Vitamin-D-Abteilung jubelt, die schlechte Laune bekommt hitzefrei. Wer jetzt noch meckert, hat vermutlich sein Hobby gefunden.'
-   ],
-   cloud:[
-    'Der Himmel trägt heute Grau in Grau. Sehr mutig, diese modische Entscheidung – sieht trotzdem aus wie eine schlecht gelaunte Betonwand. Die Wolken hängen herum, beraten sich und kriegen vermutlich wieder nichts auf die Reihe. Also genau wie eine Sitzung ohne Kaffee.',
-    'Heute ist Wolkenkino angesagt. Der Himmel sieht aus, als hätte jemand die Helligkeit auf null gedreht. Ob noch Regen kommt? Die Wolken halten sich bedeckt. Was für eine Überraschung – Geheimniskrämerei können sie.'
-   ],
-   rain:[
-    'Und jetzt haltet eure Frisuren fest: Der Himmel hat den Wasserhahn auf Vollgas gestellt! Petrus veranstaltet offenbar eine kostenlose Außenwäsche. Regenschirm mitnehmen, sonst seht ihr nachher aus wie ein begossener Pudel auf Betriebsausflug. Die Pflanzen feiern – der Rest darf fluchen.',
-    'Regen! Natürlich Regen. Weil wir ja alle nichts lieber mögen, als mit nassen Socken durch den Tag zu laufen. Petrus nennt das vermutlich Erfrischung. Ich nenne es eine himmlische Frechheit. Also: Jacke zu, Schirm auf und dem Wetter ordentlich die kalte Schulter zeigen.'
-   ],
-   snow:[
-    'Schnee – wunderschön anzusehen, solange man hinter einer Fensterscheibe sitzt. Draußen kann aus der Winterromantik schneller eine unfreiwillige Arschlandung werden, als ihr „Schlittenfahrt“ sagen könnt. Also bitte langsam machen. Der Gehweg ist keine Eislaufbahn und euer Hintern kein Airbag.',
-    'Frau Holle schüttelt offenbar die Kissen aus. Sieht nett aus, macht aber die Wege tückisch. Wer jetzt meint, mit Sommerreifen und Gottvertrauen sei alles geregelt, sollte vielleicht vorher sein Testament alphabetisch sortieren. Vorsicht ist angesagt.'
-   ],
-   storm:[
-    'Jetzt wird es ernst, Freunde: Der Himmel könnte ordentlich Krawall machen. Blitze und Donner sind keine Gratis-Lichtshow und kein Grund, draußen den Helden zu markieren. Sucht Schutz in einem Gebäude oder Auto und bleibt weg von Bäumen und offenen Flächen. Kalle macht Sprüche – mit Gewitter legt man sich nicht an.',
-    'Petrus hat möglicherweise die Sicherung verloren. Wenn es blitzt und kracht, bleibt bitte drinnen und sucht einen sicheren Platz. Keine Gartenparty, kein Selfie auf freiem Feld. Wir wollen doch nicht, dass der Wetterbericht zur Einsatzmeldung wird.'
-   ],
-   fog:[
-    'Nebel! Die Welt hat heute offenbar vergessen, ihre Brille aufzusetzen. Die Sicht kann plötzlich weg sein – wie eure Motivation am Montagmorgen. Fahrt vorsichtig, Abstand halten und Licht einschalten. Nicht raten, was vor euch fährt. Das ist Verkehr und kein verdammtes Quiz.',
-    'Heute spielt die Landschaft Verstecken. Ihr seht weniger, als ihr gerne würdet – und das ist keine Einladung, dichter aufzufahren. Tempo runter, Abstand rauf. Kalle möchte euch morgen wieder am Mikrofon begrüßen und nicht im Polizeibericht.'
-   ],
-   wind:[
-    'Der Wind hat heute offenbar einen persönlichen Kleinkrieg mit allem, was nicht festgeschraubt ist. Mülltonnen, Gartenstühle und schlecht sitzende Mützen stehen auf seiner Abschussliste. Sichert den Kram. Und wenn die Frisur danach aussieht wie ein explodierter Handfeger: Das ist kein Unfall, das ist Wetter.',
-    'Heute pustet es ordentlich. Petrus probiert wohl einen Laubbläser in XXL. Alles Lose festmachen und aufpassen, besonders draußen und auf dem Rad. Wer seine Mütze verliert, darf ihr hinterherwinken – aber bitte nicht kopflos auf die Straße rennen.'
-   ],
-   frost:[
-    'Achtung, Frost! Draußen ist es so kalt, dass selbst der eigene Atem kündigen möchte. Wege können glatt sein. Also keine heldenhaften Rutschpartien – wir sind hier nicht bei „Holiday on Ice“, und die Notaufnahme braucht keine zusätzlichen Stammkunden.',
-    'Die Temperaturen sind im Keller und haben offenbar die Heizung nicht gefunden. Zieht euch warm an und passt auf glatte Stellen auf. Kalte Ohren sind ärgerlich, ein gebrochener Arm ist noch beschissener.'
-   ]
-  };
-  const storyPool=stories[condition]||stories.cloud;
-  const story=storyPool[Math.floor(Math.random()*storyPool.length)];
-  const temp=Math.round(data.current.temperature_2m),feels=Math.round(data.current.apparent_temperature??temp),wind=Math.round(data.current.wind_speed_10m),gust=Math.round(data.current.wind_gusts_10m??wind),humidity=Math.round(data.current.relative_humidity_2m??0),rainChance=data.hourly&&data.hourly.precipitation_probability?data.hourly.precipitation_probability[0]:null;
-  const facts=`Und jetzt die nackten Zahlen – keine Sorge, ich ziehe mich dafür nicht aus: ${temp} Grad, gefühlt ${feels} Grad, Wind ${wind} Kilometer pro Stunde${gust>wind+8?`, in Böen sogar bis ${gust} Kilometer pro Stunde`:''}${rainChance!==null?`, Regenwahrscheinlichkeit ${rainChance} Prozent`:''}${humidity?`, Luftfeuchtigkeit ${humidity} Prozent`:''}.`;
-  const punchlines=[
-   'Und jetzt kommt der Teil, den Petrus am liebsten verschweigen würde: Das Wetter ist nicht beleidigt, wenn ihr einen Regenschirm benutzt. Also macht es einfach.',
-   'Mein Rat: Zieht euch passend an, benehmt euch halbwegs vernünftig und gebt dem Wetter nicht auch noch die Schuld für eure schlechte Laune. Dafür seid ihr schon selbst zuständig.',
-   'Falls ihr jetzt denkt, schlimmer kann es nicht werden: Unterschätzt niemals einen gelangweilten Wettergott. Ich behalte den Kerl im Auge.',
-   'Merkt euch: Der Wetterbericht ist kostenlos. Die nassen Schuhe, der Frisurschaden und die schlechte Laune sind leider euer Privatvergnügen.'
-  ];
-  const closers=[
-   'Das war Kalle Krawallo. Bleibt sauber, bleibt trocken – und wenn nicht, dann wenigstens mit Stil. Bis zur nächsten Wetter-Katastrophe, ihr Lieben!',
-   'Kalle macht Schluss für heute. Passt auf euch auf, haltet die Ohren steif und Petrus den Mittelfinger gedanklich in Sichtweite. Tschüss, ihr Wetteropfer!',
-   'Damit zurück in euren ganz normalen Wahnsinn. Kalle Krawallo sagt: Macht das Beste draus – mehr hat Petrus heute offensichtlich auch nicht im Angebot. Haut rein!'
-  ];
-  const intro=lead? 'Achtung, Wetterwechsel! Jetzt wird es interessant. ':'';
-  return `${intro}${openings[Math.floor(Math.random()*openings.length)]} ${story} ${facts} ${punchlines[Math.floor(Math.random()*punchlines.length)]} Und wartet, bevor ihr abschaltet: ${closers[Math.floor(Math.random()*closers.length)]}`;
- }
- return `${lead}${joke} ${detail}`;
+ const l=L[lang]||L.en,historyPick=(arr,key)=>{
+  if(!arr||!arr.length)return '';
+  const storage='nordlandWeatherVar_'+key;let history=[];try{history=JSON.parse(localStorage.getItem(storage)||'[]')}catch(e){}
+  let choices=arr.map((_,i)=>i).filter(i=>!history.includes(i));if(!choices.length)choices=arr.map((_,i)=>i);
+  const index=choices[Math.floor(Math.random()*choices.length)];
+  try{localStorage.setItem(storage,JSON.stringify([index,...history].slice(0,Math.min(3,arr.length-1))))}catch(e){}
+  return arr[index];
+ };
+ const facts=[];
+ if(n(temp)!==null)facts.push(`${n(temp)} ${l.unit}`);
+ if(n(feels)!==null)facts.push(`${l.feels} ${n(feels)} ${l.unit}`);
+ if(n(wind)!==null)facts.push(`${l.wind} ${n(wind)} km/h`);
+ if(n(gust)!==null&&n(wind)!==null&&gust>wind+5)facts.push(`${l.gust} ${n(gust)} km/h`);
+ if(rainChance!==null&&Number.isFinite(Number(rainChance)))facts.push(`${l.rain} ${Math.round(Number(rainChance))} %`);
+ if(n(humidity)!==null)facts.push(`${l.humidity} ${n(humidity)} %`);
+ if(Number.isFinite(rainMm)&&rainMm>0)facts.push(`${l.precip} ${rainMm.toLocaleString(lang==='de'?'de-DE':undefined)} mm`);
+ const factSentence=`${l.facts}: ${facts.join(', ')}.`;
+ const comments=de?({
+  sun:['Die Sonne zeigt sich heute recht großzügig. Die Sonnenbrille darf ihren Dienst antreten.','Draußen könnte es heute angenehm werden – sofern der eigene Terminkalender mitspielt.','Der Himmel macht einen freundlichen Eindruck. Das ist doch schon mal ein Anfang.'],
+  cloud:['Viele Wolken am Himmel. Die Sonne macht offenbar gerade eine kleine Pause.','Heute übernimmt die Wolkendecke die Hauptrolle. Die Aussicht bleibt trotzdem kostenlos.','Der Himmel ist eher zurückhaltend unterwegs. Kein Grund, gleich Trübsal zu blasen.'],
+  rain:['Regen gehört heute zur Wetterlage. Ein Schirm ist vermutlich die praktischere Frisur.','Die Natur bekommt Wasser von oben. Wer trocken bleiben möchte, plant den Schirm gleich mit ein.','Bei Regen lieber passend anziehen – Pfützen haben heute möglicherweise Hochbetrieb.'],
+  snow:['Schnee gehört zur aktuellen Wetterlage. Auf Straßen und Wegen bitte besonders aufmerksam bleiben.','Es ist winterlich. Schön anzusehen, aber beim Gehen und Fahren ist Vorsicht angesagt.','Schnee kann hübsch aussehen. Glatte Stellen sind dagegen keine Einladung zum Schlittschuhlaufen.'],
+  storm:['Gewitter sind gemeldet. Bitte Schutz in einem Gebäude suchen und Abstand zu Bäumen und offenen Flächen halten.','Bei Gewitter gilt: drinnen bleiben und nicht den Wetterhelden spielen. Sicherheit geht vor.'],
+  fog:['Nebel schränkt die Sicht ein. Langsamer fahren und genügend Abstand halten.','Die Sicht kann durch Nebel eingeschränkt sein. Lieber etwas mehr Zeit einplanen.'],
+  wind:['Es ist windig. Lose Gegenstände im Außenbereich am besten sichern.','Der Wind mischt heute mit. Leichte Gegenstände sollten besser nicht auf Wanderschaft gehen.'],
+  frost:['Bei Temperaturen um oder unter null können Wege glatt sein. Bitte vorsichtig unterwegs sein.','Es ist frostig. Auf möglichen glatten Stellen besonders achten.']
+ }[condition]||[]):(t.jokes&&t.jokes[condition])||[];
+ const comment=historyPick(comments.length?comments:[l.state+' '+label+'.'],'comment_'+lang+'_'+condition);
+ const safety=l.warn[condition]||(condition==='rain'&&Number(rainChance)>=70?l.warn.rain:'');
+ const changeIntro=changed?l.change+' ':'';
+ const stateSentence=`${l.state} ${label}.`;
+ return [changeIntro,historyPick(l.open,'opening_'+lang),stateSentence,comment,factSentence,safety,historyPick(l.end,'closing_'+lang)].filter(Boolean).join(' ');
 }
-// Kalle-Stimmenkonfiguration: fehlende Konstanten führten zuvor zu einem JavaScript-Abbruch bei der Initialisierung.
-const KALLE_VOICE_KEY='nordlandKalleVoiceChoice';
-const KALLE_CHARACTERS=[
- {id:'krawall',name:'Kalle Krawallo – frech',rate:1.02,pitch:1.02},
- {id:'frech',name:'Frech & flott',rate:1.12,pitch:1.12},
- {id:'dramatisch',name:'Dramatisch – große Show',rate:0.94,pitch:0.92},
- {id:'trocken',name:'Trocken-sarkastisch',rate:0.98,pitch:0.86}
-];
-const KALLE_TEST_TEXT='Moin, hier ist Kalle Krawallo! Petrus hat heute offenbar wieder Lack gesoffen. Bleibt dran, gleich gibt es die Wetterlage – mit Zahlen, Fakten und einer ordentlichen Portion frecher Wahrheit.';
-function kalleVoices(){try{return window.speechSynthesis.getVoices()||[]}catch(e){return []}}
-function kalleVoiceLabel(v){return `${v.name} (${v.lang||'Sprache unbekannt'})${v.default?' · Standard':''}`}
-function kalleParseChoice(value){if(!value)return null;let parts=value.split('::');return {voiceURI:parts[0],character:parts[1]||'krawall'}}
-function kallePopulateVoices(){
- const sel=$('kalleVoiceSelect');if(!sel)return;
- const voices=kalleVoices(),saved=kalleParseChoice(localStorage.getItem(KALLE_VOICE_KEY)||''),previous=kalleParseChoice(sel.value);
+const WEATHER_VOICE_KEY='nordlandKalleVoiceChoice';
+const WEATHER_VOICE_TEST_TEXT='Guten Tag. Dies ist ein kurzer Test der ausgewählten Stimme für den neutralen Wetterbericht.';
+function weatherVoices(){try{return window.speechSynthesis.getVoices()||[]}catch(e){return []}}
+function weatherParseVoiceChoice(value){if(!value)return null;const p=value.split('::');return {voiceURI:p[0],character:p[1]||'neutral'}}
+function weatherPopulateVoices(){
+ const sel=$('weatherVoiceSelect');if(!sel)return;
+ const voices=weatherVoices(),saved=weatherParseVoiceChoice(localStorage.getItem(WEATHER_VOICE_KEY)||''),previous=weatherParseVoiceChoice(sel.value);
  sel.innerHTML='';
- if(!voices.length){
-  const o=document.createElement('option');o.value='';o.textContent='Noch keine Gerätestimmen verfügbar';sel.appendChild(o);
-  weatherUIMessage('kalleVoiceStatus','Das Gerät meldet derzeit keine Stimmen. Bitte deutsche Sprachdaten in den Geräte-Einstellungen installieren und danach die Stimmenliste erneut öffnen.');
-  return;
- }
- const german=voices.filter(v=>(v.lang||'').toLowerCase().startsWith('de'));
- const other=voices.filter(v=>!(v.lang||'').toLowerCase().startsWith('de'));
- function addGroup(label,list,isGerman){
-  if(!list.length)return;
-  const group=document.createElement('optgroup');group.label=label;
-  list.forEach((v,index)=>{
-   const slot=isGerman?`Stimme ${index+1}`:'Weitere Stimme';
-   KALLE_CHARACTERS.forEach(c=>{
-    const o=document.createElement('option');
-    o.value=v.voiceURI+'::'+c.id;
-    o.textContent=`${slot} – ${v.name||'Gerätestimme'} (${v.lang||'Sprache unbekannt'}) · ${c.name}`;
-    group.appendChild(o);
-   });
-  });
-  sel.appendChild(group);
- }
- addGroup(`🇩🇪 DEUTSCHE STIMMEN DES GERÄTS (${german.length})`,german,true);
- addGroup(`🌍 ANDERE SPRACHEN (${other.length})`,other,false);
- const exists=value=>value&&Array.from(sel.options).some(o=>o.value===value);
- const preferred=[saved&&saved.voiceURI+'::'+saved.character,previous&&previous.voiceURI+'::'+previous.character].find(exists);
- if(preferred)sel.value=preferred;else sel.selectedIndex=-1;
- const genderNote=german.length>=4
-  ?'Auf dem Blackview BV5000 hast du geprüft: Stimme 1 und 2 klingen weiblich, Stimme 3 und 4 männlich. Auf anderen Handys kann die Stimmenreihenfolge anders sein; dort bitte jede Stimme probehören.'
-  :'Dieses Gerät stellt derzeit '+german.length+' deutsche Stimme(n) bereit. Fehlende Stimmen müssen in den Text-in-Sprache-Einstellungen des Geräts installiert werden.';
- weatherUIMessage('kalleVoiceStatus',german.length
-  ?`${german.length} deutsche Originalstimme(n) gefunden. Sie stehen einzeln als Stimme 1, Stimme 2 usw. zur Auswahl. ${genderNote} Die Charakterprofile verändern zusätzlich Tempo und Tonhöhe, ersetzen aber keine andere Grundstimme.`
-  :'Keine deutsche Gerätestimme gefunden. Installiere deutsche Sprachdaten in den Text-in-Sprache-Einstellungen deines Geräts.');
+ if(!voices.length){const o=document.createElement('option');o.value='';o.textContent='Noch keine Gerätestimmen verfügbar';sel.appendChild(o);weatherUIMessage('weatherVoiceStatus','Das Gerät meldet derzeit keine Stimmen. Bitte deutsche Sprachdaten installieren und die Stimmenliste erneut öffnen.');return}
+ const german=voices.filter(v=>(v.lang||'').toLowerCase().startsWith('de')),other=voices.filter(v=>!(v.lang||'').toLowerCase().startsWith('de'));
+ const add=(label,list)=>{if(!list.length)return;const group=document.createElement('optgroup');group.label=label;list.forEach((v,i)=>{const o=document.createElement('option');o.value=v.voiceURI+'::neutral';o.textContent=(label.startsWith('🇩🇪')?`Stimme ${i+1}`:'Weitere Stimme')+' – '+(v.name||'Gerätestimme')+' ('+(v.lang||'Sprache unbekannt')+')';group.appendChild(o)});sel.appendChild(group)};
+ add(`🇩🇪 Deutsche Stimmen (${german.length})`,german);add(`🌍 Andere Sprachen (${other.length})`,other);
+ const exists=v=>v&&Array.from(sel.options).some(o=>o.value===v);
+ const preferred=[saved&&saved.voiceURI+'::neutral',previous&&previous.voiceURI+'::neutral'].find(exists);
+ if(preferred)sel.value=preferred;else if(german.length)sel.selectedIndex=0;
+ weatherUIMessage('weatherVoiceStatus',german.length?`${german.length} deutsche Gerätestimme(n) gefunden. Jede Stimme kann einzeln ausgewählt und probegehört werden.`:'Keine deutsche Gerätestimme gefunden. Bitte deutsche Sprachdaten in den Text-in-Sprache-Einstellungen installieren.');
 }
-
-function kalleSpeak(text,preview=false,choiceValue=null){
- if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){
-  weatherUIMessage('weatherSummary','Dieses Gerät bzw. dieser Browser unterstützt leider keine Sprachausgabe.');return false;
- }
- try{
-  const voices=kalleVoices();
-  let raw=choiceValue!==null?choiceValue:(localStorage.getItem(KALLE_VOICE_KEY)||'');
-  let choice=kalleParseChoice(raw);
-  let voice=choice&&voices.find(v=>v.voiceURI===choice.voiceURI);
-  // Falls noch keine Stimme gespeichert wurde oder die gespeicherte Stimme fehlt,
-  // wird die erste verfügbare deutsche Gerätestimme als Startstimme verwendet.
-  if(!voice){
-   voice=voices.find(v=>(v.lang||'').toLowerCase().startsWith('de'))||voices.find(v=>v.default)||voices[0]||null;
-   if(voice){choice={voiceURI:voice.voiceURI,character:'krawall'};try{localStorage.setItem(KALLE_VOICE_KEY,voice.voiceURI+'::krawall')}catch(e){}}
-  }
-  const character=KALLE_CHARACTERS.find(c=>c.id===(choice&&choice.character))||KALLE_CHARACTERS[0];
-  const u=new SpeechSynthesisUtterance(text);u.lang=(voice&&voice.lang)||'de-DE';u.rate=character.rate;u.pitch=character.pitch;if(voice)u.voice=voice;
-  u.onerror=()=>weatherUIMessage('weatherSummary','Die Sprachausgabe wurde vom Gerät nicht gestartet. Bitte Lautstärke und Text-in-Sprache-Einstellungen prüfen.');
-  window.speechSynthesis.cancel();window.speechSynthesis.speak(u);return true;
- }catch(e){weatherUIMessage('weatherSummary','Die Sprachausgabe konnte nicht gestartet werden: '+(e.message||'unbekannter Fehler'));return false}
+function weatherSpeak(text,preview=false,choiceValue=null){
+ return new Promise(resolve=>{
+  if(!('speechSynthesis'in window)||!('SpeechSynthesisUtterance'in window)){weatherUIMessage('weatherSummary','Dieses Gerät bzw. dieser Browser unterstützt keine Sprachausgabe.');resolve(false);return}
+  const synth=window.speechSynthesis,token=(window.__nordlandSpeechToken||0)+1;window.__nordlandSpeechToken=token;
+  let settled=false,attempt=0;
+  const finish=v=>{if(settled)return;settled=true;resolve(v)};
+  const start=()=>{
+   if(token!==window.__nordlandSpeechToken){finish(false);return}
+   attempt++;
+   try{
+    const voices=weatherVoices(),raw=choiceValue!==null?choiceValue:(localStorage.getItem(WEATHER_VOICE_KEY)||''),choice=weatherParseVoiceChoice(raw);
+    const voice=(choice&&voices.find(v=>v.voiceURI===choice.voiceURI))||voices.find(v=>(v.lang||'').toLowerCase().startsWith('de'))||voices.find(v=>v.default)||voices[0]||null;
+    const u=new SpeechSynthesisUtterance(text);u.lang=(voice&&voice.lang)||'de-DE';u.rate=1;u.pitch=1;if(voice)u.voice=voice;
+    let started=false,retryScheduled=false;
+    u.onstart=()=>{started=true;finish(true)};
+    u.onend=()=>finish(started);
+    u.onerror=()=>{if(!started&&attempt<3&&!retryScheduled){retryScheduled=true;try{synth.cancel()}catch(e){}setTimeout(start,350*attempt)}else if(!started){if(!preview)weatherUIMessage('weatherSummary','Die Sprachausgabe konnte nach mehreren Versuchen nicht gestartet werden. Bitte Text-in-Sprache-Einstellungen prüfen.');finish(false)}};
+    synth.speak(u);
+    setTimeout(()=>{if(!started&&!settled&&!retryScheduled&&attempt<3){retryScheduled=true;try{synth.cancel()}catch(e){}setTimeout(start,350*attempt)}else if(!started&&!settled&&!retryScheduled&&attempt>=3){weatherUIMessage('weatherSummary','Die Sprachausgabe konnte nicht gestartet werden. Bitte Text-in-Sprache-Einstellungen prüfen.');finish(false)}},1800);
+   }catch(e){if(attempt<3)setTimeout(start,350*attempt);else finish(false)}
+  };
+  try{if(synth.speaking||synth.pending)synth.cancel()}catch(e){}
+  setTimeout(()=>{if(!weatherVoices().length&&synth.getVoices)synth.getVoices();start()},220);
+ });
 }
-function weatherSpeak(text){return kalleSpeak(text)}
-function initKalleVoice(){
- const sel=$('kalleVoiceSelect');if(!sel)return;kallePopulateVoices();
- if(window.speechSynthesis){window.speechSynthesis.addEventListener?window.speechSynthesis.addEventListener('voiceschanged',kallePopulateVoices):window.speechSynthesis.onvoiceschanged=kallePopulateVoices}
- $('kalleVoicePreview').onclick=()=>{const chosen=sel.value;if(!chosen){weatherUIMessage('kalleVoiceStatus','Bitte zuerst eine konkrete Stimme auswählen. Es wird keine Ersatzstimme abgespielt.');return}if(kalleSpeak(KALLE_TEST_TEXT,true,chosen))weatherUIMessage('kalleVoiceStatus','Probehören läuft mit genau der ausgewählten Originalstimme und dem gewählten Charakter.');else weatherUIMessage('kalleVoiceStatus','Diese Stimme ist gerade nicht verfügbar. Bitte Stimmenliste aktualisieren und erneut auswählen.');};
- $('kalleVoiceSave').onclick=()=>{
-  const chosen=sel.value,choice=kalleParseChoice(chosen),voice=choice&&kalleVoices().find(v=>v.voiceURI===choice.voiceURI);
-  if(!voice){weatherUIMessage('kalleVoiceStatus','Bitte zuerst eine konkrete Stimme auswählen.');return}
-  if((currentLanguage||'de')==='de'&&!(voice.lang||'').toLowerCase().startsWith('de')){weatherUIMessage('kalleVoiceStatus','Für einen deutschen Wetterbericht bitte eine Stimme aus „Deutsche Gerätestimmen“ auswählen.');return}
-  try{localStorage.setItem(KALLE_VOICE_KEY,chosen);localStorage.setItem('nordlandKalleVoicePromptSeen','1');localStorage.setItem('nordlandKalleVoiceSaved','1');}catch(e){weatherUIMessage('kalleVoiceStatus','Speichern im Browser nicht möglich. Bitte Speicher-/Website-Daten nicht blockieren.');return}
-  weatherUIMessage('kalleVoiceStatus','Gespeichert! Diese Stimme ist jetzt dein Wettermoderator. Beim Antippen des Wetterbuttons startet direkt diese Stimme. Zum Ändern jederzeit das Zahnrad öffnen.');
-  // Nach dem Übernehmen wird das Einstellungsfenster geschlossen; der Wetterbutton bleibt der direkte Start.
-  const panel=$('weatherSettingsPanel');if(panel)panel.classList.add('hidden');
- };
- sel.onchange=()=>weatherUIMessage('kalleVoiceStatus','Ausgewählt: '+(sel.selectedOptions[0]?.textContent||'Stimme')+'. Bitte probehören und anschließend übernehmen.');
+function weatherVoicePreviewAndSave(){
+ const sel=$('weatherVoiceSelect');if(!sel)return;
+ weatherPopulateVoices();
+ if(window.speechSynthesis&&!window.__nordlandWeatherVoicesListener){window.__nordlandWeatherVoicesListener=true;window.speechSynthesis.addEventListener?window.speechSynthesis.addEventListener('voiceschanged',weatherPopulateVoices):window.speechSynthesis.onvoiceschanged=weatherPopulateVoices}
+ $('weatherVoicePreview').onclick=()=>{if(!sel.value){weatherUIMessage('weatherVoiceStatus','Bitte zuerst eine konkrete deutsche Stimme auswählen.');return}weatherSpeak(WEATHER_VOICE_TEST_TEXT,true,sel.value).then(ok=>weatherUIMessage('weatherVoiceStatus',ok?'Probehören läuft mit der ausgewählten Gerätestimme.':'Die Stimme konnte nicht gestartet werden.'))};
+ $('weatherVoiceSave').onclick=()=>{const v=weatherParseVoiceChoice(sel.value),voice=v&&weatherVoices().find(x=>x.voiceURI===v.voiceURI);if(!voice){weatherUIMessage('weatherVoiceStatus','Bitte zuerst eine konkrete Stimme auswählen.');return}try{localStorage.setItem(WEATHER_VOICE_KEY,voice.voiceURI+'::neutral')}catch(e){weatherUIMessage('weatherVoiceStatus','Speichern im Browser nicht möglich.');return}weatherUIMessage('weatherVoiceStatus','Gespeichert. Diese Stimme wird für den neutralen Wetterbericht verwendet.');const panel=$('weatherSettingsPanel');if(panel)panel.classList.add('hidden')};
+ sel.onchange=()=>weatherUIMessage('weatherVoiceStatus','Ausgewählt: '+(sel.selectedOptions[0]?.textContent||'Stimme')+'. Bitte probehören und anschließend übernehmen.');
 }
-
 function weatherUIMessage(id,text){const el=$(id);if(el)el.textContent=text}
-function weatherPosition(){return new Promise((resolve,reject)=>{if(!navigator.geolocation)return reject(new Error('geo'));navigator.geolocation.getCurrentPosition(p=>resolve({lat:p.coords.latitude,lon:p.coords.longitude}),reject,{enableHighAccuracy:false,timeout:12000,maximumAge:900000})})}
-async function weatherReport(trigger='open'){
- const t=weatherText(),limit=weatherLimit(),now=new Date(),hour=now.getHours();
- // Ein normaler Wetteraufruf öffnet niemals die Stimmauswahl. Gespeicherte Stimme direkt verwenden.
- if(trigger==='manual' && !localStorage.getItem(KALLE_VOICE_KEY)) weatherUIMessage('weatherSummary','Noch keine Wetterstimme gespeichert. Öffne bei Bedarf das Zahnrad ⚙️ und wähle dort eine Stimme.');
- if(hour<7||hour>=22){weatherUIMessage('weatherSummary',t.quiet);return}
- if(window.__nordlandWeatherBusy)return;window.__nordlandWeatherBusy=true;
- weatherUIMessage('weatherSummary',t.loading);
- if(trigger==='manual')kalleSpeak('Tach! Kalle Krawallo ist dran. Ich hole eben die aktuellen Wetterdaten. Nicht weglaufen, das Wetter kann ja auch nicht schneller.');
- try{
+const WEATHER_CACHE_KEY='nordlandWeatherCache_v2';
+const WEATHER_SNAPSHOT_KEY='nordlandWeatherSnapshot_v2';
+function weatherPosition(){
+ return new Promise((resolve,reject)=>{
+  try{const saved=JSON.parse(localStorage.getItem('nordlandWeatherPosition')||'null');if(saved&&Date.now()-saved.savedAt<900000){resolve({lat:saved.lat,lon:saved.lon});return}}catch(e){}
+  if(!navigator.geolocation){reject(new Error('geo'));return}
+  navigator.geolocation.getCurrentPosition(p=>{const pos={lat:p.coords.latitude,lon:p.coords.longitude};try{localStorage.setItem('nordlandWeatherPosition',JSON.stringify({...pos,savedAt:Date.now()}))}catch(e){}resolve(pos)},reject,{enableHighAccuracy:false,timeout:12000,maximumAge:900000});
+ });
+}
+async function weatherFetchLatest(){
+ if(window.__nordlandWeatherFetchPromise)return window.__nordlandWeatherFetchPromise;
+ window.__nordlandWeatherFetchPromise=(async()=>{
   const pos=await weatherPosition();
   const url=`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,rain,showers,snowfall,weather_code,wind_speed_10m,wind_gusts_10m&hourly=precipitation_probability&forecast_days=1&timezone=auto`;
-  const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('api');const data=await response.json();if(!data.current)throw new Error('data');
-  const code=Number(data.current.weather_code)||0,windNow=Number(data.current.wind_speed_10m)||0,condition=weatherCondition(code,windNow,Number(data.current.temperature_2m));const windLevel=windNow>=60?'severe':windNow>=45?'strong':windNow>=25?'breezy':'calm',signature=condition+'_'+windLevel+'_t'+Math.floor(Number(data.current.temperature_2m)/5),last=localStorage.getItem(WEATHER_LAST_KEY),changed=!!last&&last!==signature;localStorage.setItem(WEATHER_LAST_KEY,signature);
-  const phrase=weatherSpeechText(data,condition,changed),temp=Math.round(data.current.temperature_2m),wind=Math.round(data.current.wind_speed_10m);
-  const summary=`${t[condition]} · ${temp} °C · Wind ${wind} km/h`;
-  weatherUIMessage('weatherSummary',summary);weatherUIMessage('weatherReportText',phrase);
-  if(trigger==='change'&&(!changed||localStorage.getItem(WEATHER_CHANGE_KEY)==='0'))return;
-  if(trigger!=='manual'&&limit===0){weatherUIMessage('weatherSummary',summary+' · '+t.off);return}
-  const freshCount=Number(localStorage.getItem(weatherCountKey())||0);
-  if(trigger!=='manual'&&freshCount>=limit){weatherUIMessage('weatherSummary',summary+' · '+t.limit);return}
-  if(weatherSpeak(phrase)&&trigger!=='manual')localStorage.setItem(weatherCountKey(),String(freshCount+1));
-  else if(trigger==='manual')weatherSpeak(phrase);
- }catch(err){weatherUIMessage('weatherSummary',err&&err.code===1?t.noLocation:t.unavailable);weatherUIMessage('weatherReportText','')}finally{window.__nordlandWeatherBusy=false}
+  const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('api');
+  const data=await response.json();if(!data.current||!Number.isFinite(Number(data.current.temperature_2m)))throw new Error('data');
+  const saved={savedAt:Date.now(),data};try{localStorage.setItem(WEATHER_CACHE_KEY,JSON.stringify(saved))}catch(e){}
+  return saved;
+ })();
+ try{return await window.__nordlandWeatherFetchPromise}finally{window.__nordlandWeatherFetchPromise=null}
 }
-function initWeatherModerator(){const sel=$('weatherDailyLimit');if(!sel)return;sel.value=String(weatherLimit());initKalleVoice();const changeToggle=$('weatherChangeEnabled');if(changeToggle){changeToggle.checked=localStorage.getItem(WEATHER_CHANGE_KEY)!=='0';changeToggle.onchange=()=>{localStorage.setItem(WEATHER_CHANGE_KEY,changeToggle.checked?'1':'0');weatherUIMessage('weatherSummary',changeToggle.checked?'Automatische Wetterwechsel-Ansagen sind eingeschaltet.':'Automatische Wetterwechsel-Ansagen sind ausgeschaltet.');};} $('weatherSettingsPanel').classList.add('hidden');$('weatherSettingsBtn').onclick=()=>{$('weatherSettingsPanel').classList.remove('hidden');kallePopulateVoices()};$('weatherDirectBtn').onclick=()=>{ $('weatherSettingsPanel').classList.add('hidden'); weatherUIMessage('weatherSummary','🎙️ Kalle Krawallo fährt das Mikrofon hoch – einen Moment, ich hole die aktuellen Wetterdaten!'); weatherReport('manual')};$('weatherPlayNow').onclick=()=>{$('weatherSettingsPanel').classList.add('hidden');weatherReport('manual')};$('weatherSettingsClose').onclick=()=>$('weatherSettingsPanel').classList.add('hidden');sel.onchange=()=>{localStorage.setItem(WEATHER_LIMIT_KEY,String(Number(sel.value)||0));weatherUIMessage('weatherSummary',weatherLimit()===0?weatherText().off:'Einstellung gespeichert. Der Wetterbericht richtet sich ab jetzt nach deinem Tageslimit.');};$('weatherSettingsTitle').textContent=({de:'Automatische Wetteransagen',en:'Automatic weather announcements',fr:'Annonces météo automatiques',pl:'Automatyczne komunikaty pogodowe',tr:'Otomatik hava durumu duyuruları',nl:'Automatische weerberichten',ro:'Anunțuri meteo automate',hr:'Automatske vremenske obavijesti',bs:'Automatske vremenske obavijesti',sr:'Аутоматске временске најаве',uk:'Автоматичні повідомлення про погоду',ru:'Автоматические сообщения о погоде'})[currentLanguage]||'Automatische Wetteransagen';$('weatherSettingsDescription').textContent=({de:'Beim Öffnen der App wird ein Wetterbericht gesprochen. Zusätzlich kann bei deutlichem Wetterwechsel automatisch ein neuer Bericht kommen. Lege das Tageslimit fest.',en:'A weather report is spoken when you open the app. Choose the maximum number of reports per day.',fr:'Un bulletin météo est lu à l’ouverture de l’application. Choisissez le nombre maximal par jour.',pl:'Po otwarciu aplikacji odczytywana jest prognoza. Wybierz maksymalną liczbę komunikatów dziennie.',tr:'Uygulamayı açtığınızda hava durumu okunur. Günlük en fazla duyuru sayısını seçin.',nl:'Bij het openen van de app wordt het weerbericht uitgesproken. Kies het maximum per dag.',ro:'La deschiderea aplicației se citește prognoza. Alegeți numărul maxim pe zi.',hr:'Pri otvaranju aplikacije čita se prognoza. Odaberite dnevni maksimum.',bs:'Pri otvaranju aplikacije čita se prognoza. Odaberite dnevni maksimum.',sr:'При отварању апликације чита се прогноза. Изаберите дневни максимум.',uk:'Під час відкриття застосунку прогноз озвучується. Оберіть денний максимум.',ru:'При открытии приложения прогноз озвучивается. Выберите дневной максимум.'})[currentLanguage]||'';$('weatherLimitLabel').textContent=({de:'Maximale Wetterberichte pro Tag',en:'Maximum weather reports per day',fr:'Nombre maximal de bulletins par jour',pl:'Maksymalna liczba prognoz dziennie',tr:'Günlük en fazla hava durumu duyurusu',nl:'Maximum weerberichten per dag',ro:'Număr maxim de buletine pe zi',hr:'Maksimalan broj prognoza dnevno',bs:'Maksimalan broj prognoza dnevno',sr:'Максималан број прогноза дневно',uk:'Максимальна кількість прогнозів на день',ru:'Максимальное число прогнозов в день'})[currentLanguage]||'';$('weatherOffHint').textContent=({de:'Wenn du die Ansagen ausschaltest, erhältst du auch bei Wetterveränderungen keine gesprochenen Hinweise.',en:'If you switch announcements off, weather changes will not be announced either.',fr:'Si vous désactivez les annonces, les changements météo ne seront pas signalés.',pl:'Po wyłączeniu komunikatów zmiany pogody również nie będą ogłaszane.',tr:'Duyuruları kapatırsanız hava değişiklikleri de bildirilmez.',nl:'Als je meldingen uitschakelt, worden weersveranderingen ook niet aangekondigd.',ro:'Dacă dezactivați anunțurile, nici schimbările vremii nu vor fi comunicate.',hr:'Ako isključite obavijesti, ni promjene vremena neće biti najavljene.',bs:'Ako isključite obavijesti, ni promjene vremena neće biti najavljene.',sr:'Ако искључите најаве, ни промене времена неће бити објављене.',uk:'Якщо вимкнути повідомлення, зміни погоди також не оголошуватимуться.',ru:'Если отключить сообщения, изменения погоды также не будут объявляться.'})[currentLanguage]||'';$('weatherQuietHint').textContent=({de:'Ruhezeit: 22:00 bis 07:00 Uhr. In dieser Zeit wird nichts gesprochen.',en:'Quiet hours: 22:00–07:00. No speech during this time.',fr:'Silence : de 22 h à 7 h. Aucune annonce pendant cette période.',pl:'Cisza: 22:00–07:00. W tym czasie komunikaty nie są odtwarzane.',tr:'Sessiz saatler: 22.00–07.00. Bu saatlerde konuşma yapılmaz.',nl:'Stille uren: 22.00–07.00. Dan worden geen berichten uitgesproken.',ro:'Ore de liniște: 22:00–07:00. Nu se vorbește în acest interval.',hr:'Vrijeme tišine: 22:00–07:00. Nema govornih obavijesti.',bs:'Vrijeme tišine: 22:00–07:00. Nema govornih obavijesti.',sr:'Време тишине: 22:00–07:00. Нема говорних обавештења.',uk:'Тихий час: 22:00–07:00. У цей час повідомлення не озвучуються.',ru:'Тихие часы: 22:00–07:00. В это время объявления не звучат.'})[currentLanguage]||'';weatherTranslateControls();}
+function weatherCached(maxAge=900000){
+ try{const c=JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY)||'null');return c&&c.data&&Date.now()-c.savedAt<=maxAge?c:null}catch(e){return null}
+}
+function weatherSnapshot(data){
+ const c=data.current||{},code=Number(c.weather_code)||0,times=data.hourly&&Array.isArray(data.hourly.time)?data.hourly.time:[],probs=data.hourly&&Array.isArray(data.hourly.precipitation_probability)?data.hourly.precipitation_probability:[],nowKey=String(c.time||'').slice(0,13),hourIndex=Math.max(0,times.findIndex(x=>String(x).slice(0,13)===nowKey)),rainChance=probs.length?Number(probs[Math.min(hourIndex,probs.length-1)]):null;
+ return {condition:weatherCondition(code,Number(c.wind_speed_10m)||0,Number(c.temperature_2m)),temp:Number(c.temperature_2m),wind:Number(c.wind_speed_10m),rain:Number(c.precipitation)||0,rainChance:Number.isFinite(rainChance)?rainChance:null,code};
+}
+function weatherIsMajorChange(a,b){
+ if(!a||!b)return false;
+ return a.condition!==b.condition||Math.abs((a.temp||0)-(b.temp||0))>=4||Math.abs((a.wind||0)-(b.wind||0))>=15||(Number.isFinite(a.rainChance)&&Number.isFinite(b.rainChance)&&Math.abs(a.rainChance-b.rainChance)>=35)||((a.code<95&&b.code>=95)||(a.code>=95&&b.code<95));
+}
+function weatherRenderData(data,changed=false){
+ const t=weatherText(),snap=weatherSnapshot(data),c=data.current||{},temp=Math.round(Number(c.temperature_2m)),wind=Math.round(Number(c.wind_speed_10m));
+ const phrase=weatherSpeechText(data,snap.condition,changed);
+ const summary=`${t[snap.condition]||t.cloud} · ${temp} °C · Wind ${wind} km/h`;
+ weatherUIMessage('weatherSummary',summary);weatherUIMessage('weatherReportText',phrase);
+ return {phrase,summary,snapshot:snap};
+}
+async function weatherPreload(){
+ try{const cached=weatherCached();if(cached&&Date.now()-cached.savedAt<900000)return cached;return await weatherFetchLatest()}catch(e){return null}
+}
+async function weatherReport(trigger='open'){
+ const t=weatherText(),limit=weatherLimit(),hour=new Date().getHours();
+ if(hour<7||hour>=22){weatherUIMessage('weatherSummary',t.quiet);return}
+ if(window.__nordlandWeatherBusy)return;window.__nordlandWeatherBusy=true;
+ let cached=weatherCached(),spoken=false;
+ try{
+  if(trigger==='manual'&&cached){
+   const rendered=weatherRenderData(cached.data,false);
+   if(Date.now()-cached.savedAt<=900000){spoken=await weatherSpeak(rendered.phrase)}
+  }else if(cached&&trigger==='startup'&&Date.now()-cached.savedAt<=900000){
+   const rendered=weatherRenderData(cached.data,false);
+   const count=Number(localStorage.getItem(weatherCountKey())||0);
+   if(limit>0&&count<limit){spoken=await weatherSpeak(rendered.phrase);if(spoken)localStorage.setItem(weatherCountKey(),String(count+1))}
+  }else if(cached&&trigger!=='change'){
+   weatherRenderData(cached.data,false);
+  }else weatherUIMessage('weatherSummary',t.loading);
+  // Bei einem manuellen Aufruf wird ein frischer Cache sofort gesprochen; parallel werden neue Daten geholt.
+  // Ohne frischen Cache warten wir auf die aktuelle Abfrage, bevor gesprochen wird.
+  const fresh=await weatherFetchLatest(),previous=(()=>{try{return JSON.parse(localStorage.getItem(WEATHER_SNAPSHOT_KEY)||'null')}catch(e){return null}})();
+  const rendered=weatherRenderData(fresh.data,false),major=weatherIsMajorChange(previous,rendered.snapshot);
+  try{localStorage.setItem(WEATHER_SNAPSHOT_KEY,JSON.stringify(rendered.snapshot));localStorage.setItem(WEATHER_LAST_KEY,rendered.snapshot.condition)}catch(e){}
+  if(trigger==='change'){
+   if(!major||localStorage.getItem(WEATHER_CHANGE_KEY)==='0')return;
+  }else if(trigger==='manual'){
+   // Falls die Aktualisierung eine erhebliche Änderung zeigt, folgt ein korrigierter Bericht mit den neuen Werten.
+   if(spoken&&major){await weatherSpeak(weatherSpeechText(fresh.data,rendered.snapshot.condition,true));spoken=true;return}
+  }else if(trigger==='calendar'||trigger==='open')return;
+  else if(trigger==='startup'&&spoken&&!major)return;
+  if(trigger!=='manual'){
+   if(limit===0){weatherUIMessage('weatherSummary',rendered.summary+' · '+t.off);return}
+   const count=Number(localStorage.getItem(weatherCountKey())||0);
+   if(count>=limit){weatherUIMessage('weatherSummary',rendered.summary+' · '+t.limit);return}
+   const phrase=weatherSpeechText(fresh.data,rendered.snapshot.condition,major);
+   if(await weatherSpeak(phrase))localStorage.setItem(weatherCountKey(),String(count+1));
+  }else if(!spoken){
+   await weatherSpeak(rendered.phrase);
+  }
+ }catch(err){
+  if(cached&&Date.now()-cached.savedAt<=900000){const shown=weatherRenderData(cached.data,false);weatherUIMessage('weatherSummary',shown.summary+' · Gespeicherte Daten (max. 15 Min.)')}
+  else{weatherUIMessage('weatherSummary',err&&err.code===1?t.noLocation:t.unavailable);weatherUIMessage('weatherReportText','')}
+ }finally{window.__nordlandWeatherBusy=false}
+}
+function initWeatherModerator(){const sel=$('weatherDailyLimit');if(!sel)return;sel.value=String(weatherLimit());weatherVoicePreviewAndSave();const changeToggle=$('weatherChangeEnabled');if(changeToggle){changeToggle.checked=localStorage.getItem(WEATHER_CHANGE_KEY)!=='0';changeToggle.onchange=()=>{localStorage.setItem(WEATHER_CHANGE_KEY,changeToggle.checked?'1':'0');weatherUIMessage('weatherSummary',changeToggle.checked?'Automatische Wetterwechsel-Ansagen sind eingeschaltet.':'Automatische Wetterwechsel-Ansagen sind ausgeschaltet.');};} $('weatherSettingsPanel').classList.add('hidden');$('weatherSettingsBtn').onclick=()=>{$('weatherSettingsPanel').classList.remove('hidden');weatherPopulateVoices()};$('weatherDirectBtn').onclick=()=>{ $('weatherSettingsPanel').classList.add('hidden'); weatherUIMessage('weatherSummary','🎙️ Der aktuelle Wetterbericht wird vorbereitet …'); weatherReport('manual')};$('weatherPlayNow').onclick=()=>{$('weatherSettingsPanel').classList.add('hidden');weatherReport('manual')};$('weatherSettingsClose').onclick=()=>$('weatherSettingsPanel').classList.add('hidden');sel.onchange=()=>{localStorage.setItem(WEATHER_LIMIT_KEY,String(Number(sel.value)||0));weatherUIMessage('weatherSummary',weatherLimit()===0?weatherText().off:'Einstellung gespeichert. Der Wetterbericht richtet sich ab jetzt nach deinem Tageslimit.');};$('weatherSettingsTitle').textContent=({de:'Automatische Wetteransagen',en:'Automatic weather announcements',fr:'Annonces météo automatiques',pl:'Automatyczne komunikaty pogodowe',tr:'Otomatik hava durumu duyuruları',nl:'Automatische weerberichten',ro:'Anunțuri meteo automate',hr:'Automatske vremenske obavijesti',bs:'Automatske vremenske obavijesti',sr:'Аутоматске временске најаве',uk:'Автоматичні повідомлення про погоду',ru:'Автоматические сообщения о погоде'})[currentLanguage]||'Automatische Wetteransagen';$('weatherSettingsDescription').textContent=({de:'Beim Öffnen der App wird ein Wetterbericht gesprochen. Zusätzlich kann bei deutlichem Wetterwechsel automatisch ein neuer Bericht kommen. Lege das Tageslimit fest.',en:'A weather report is spoken when you open the app. Choose the maximum number of reports per day.',fr:'Un bulletin météo est lu à l’ouverture de l’application. Choisissez le nombre maximal par jour.',pl:'Po otwarciu aplikacji odczytywana jest prognoza. Wybierz maksymalną liczbę komunikatów dziennie.',tr:'Uygulamayı açtığınızda hava durumu okunur. Günlük en fazla duyuru sayısını seçin.',nl:'Bij het openen van de app wordt het weerbericht uitgesproken. Kies het maximum per dag.',ro:'La deschiderea aplicației se citește prognoza. Alegeți numărul maxim pe zi.',hr:'Pri otvaranju aplikacije čita se prognoza. Odaberite dnevni maksimum.',bs:'Pri otvaranju aplikacije čita se prognoza. Odaberite dnevni maksimum.',sr:'При отварању апликације чита се прогноза. Изаберите дневни максимум.',uk:'Під час відкриття застосунку прогноз озвучується. Оберіть денний максимум.',ru:'При открытии приложения прогноз озвучивается. Выберите дневной максимум.'})[currentLanguage]||'';$('weatherLimitLabel').textContent=({de:'Maximale Wetterberichte pro Tag',en:'Maximum weather reports per day',fr:'Nombre maximal de bulletins par jour',pl:'Maksymalna liczba prognoz dziennie',tr:'Günlük en fazla hava durumu duyurusu',nl:'Maximum weerberichten per dag',ro:'Număr maxim de buletine pe zi',hr:'Maksimalan broj prognoza dnevno',bs:'Maksimalan broj prognoza dnevno',sr:'Максималан број прогноза дневно',uk:'Максимальна кількість прогнозів на день',ru:'Максимальное число прогнозов в день'})[currentLanguage]||'';$('weatherOffHint').textContent=({de:'Wenn du die Ansagen ausschaltest, erhältst du auch bei Wetterveränderungen keine gesprochenen Hinweise.',en:'If you switch announcements off, weather changes will not be announced either.',fr:'Si vous désactivez les annonces, les changements météo ne seront pas signalés.',pl:'Po wyłączeniu komunikatów zmiany pogody również nie będą ogłaszane.',tr:'Duyuruları kapatırsanız hava değişiklikleri de bildirilmez.',nl:'Als je meldingen uitschakelt, worden weersveranderingen ook niet aangekondigd.',ro:'Dacă dezactivați anunțurile, nici schimbările vremii nu vor fi comunicate.',hr:'Ako isključite obavijesti, ni promjene vremena neće biti najavljene.',bs:'Ako isključite obavijesti, ni promjene vremena neće biti najavljene.',sr:'Ако искључите најаве, ни промене времена неће бити објављене.',uk:'Якщо вимкнути повідомлення, зміни погоди також не оголошуватимуться.',ru:'Если отключить сообщения, изменения погоды также не будут объявляться.'})[currentLanguage]||'';$('weatherQuietHint').textContent=({de:'Ruhezeit: 22:00 bis 07:00 Uhr. In dieser Zeit wird nichts gesprochen.',en:'Quiet hours: 22:00–07:00. No speech during this time.',fr:'Silence : de 22 h à 7 h. Aucune annonce pendant cette période.',pl:'Cisza: 22:00–07:00. W tym czasie komunikaty nie są odtwarzane.',tr:'Sessiz saatler: 22.00–07.00. Bu saatlerde konuşma yapılmaz.',nl:'Stille uren: 22.00–07.00. Dan worden geen berichten uitgesproken.',ro:'Ore de liniște: 22:00–07:00. Nu se vorbește în acest interval.',hr:'Vrijeme tišine: 22:00–07:00. Nema govornih obavijesti.',bs:'Vrijeme tišine: 22:00–07:00. Nema govornih obavijesti.',sr:'Време тишине: 22:00–07:00. Нема говорних обавештења.',uk:'Тихий час: 22:00–07:00. У цей час повідомлення не озвучуються.',ru:'Тихие часы: 22:00–07:00. В это время объявления не звучат.'})[currentLanguage]||'';weatherTranslateControls();}
 function weatherLanguageRefresh(){if($('weatherCard'))initWeatherModerator()}
 function weatherTranslateControls(){
  const packs={
@@ -1490,9 +1481,9 @@ function weatherTranslateControls(){
  uk:{button:'⚙️ Налаштування погоди',close:'Закрити',off:'Вимкнено',one:'1 прогнозa на день',two:'2 прогнози на день',three:'3 прогнози на день',four:'4 прогнози на день',five:'5 прогноз на день',ten:'10 прогноз на день',twenty:'20 прогноз на день',fun:'Ведучий замовкає, коли ти захочеш, і не ображається.'},
  ru:{button:'⚙️ Настройки погоды',close:'Закрыть',off:'Выключено',one:'1 прогноз в день',two:'2 прогноза в день',three:'3 прогноза в день',four:'4 прогноза в день',five:'5 прогнозов в день',ten:'10 прогнозов в день',twenty:'20 прогнозов в день',fun:'Ведущий замолкает, когда ты захочешь, и не обижается.'}
  };
- const x=packs[currentLanguage]||packs.de,sel=$('weatherDailyLimit');const changeLabel=$('weatherChangeLabel');if(changeLabel)changeLabel.textContent=({de:'Bei deutlichem Wetterwechsel automatisch einen neuen Bericht sprechen',en:'Automatically announce a new report when the weather changes significantly',fr:'Annoncer automatiquement un nouveau bulletin en cas de changement météo important',pl:'Automatycznie odtwarzaj nowy komunikat przy znacznej zmianie pogody',tr:'Hava belirgin şekilde değiştiğinde otomatik yeni duyuru yap',nl:'Automatisch een nieuw bericht bij een duidelijke weersverandering',ro:'Anunță automat un nou buletin la schimbări importante ale vremii',hr:'Automatski najavi novu prognozu pri značajnoj promjeni vremena',bs:'Automatski najavi novu prognozu pri značajnoj promjeni vremena',sr:'Аутоматски објави нову прогнозу при значајној промени времена',uk:'Автоматично оголошувати новий прогноз за значної зміни погоди',ru:'Автоматически сообщать новый прогноз при заметном изменении погоды'})[currentLanguage]||'Bei deutlichem Wetterwechsel automatisch einen neuen Bericht sprechen';const weatherButton=$('weatherSettingsBtn');if(weatherButton){weatherButton.textContent='⚙️';weatherButton.title=currentLanguage==='de'?'Wetterbericht-Einstellungen':'Weather settings'}const directButton=$('weatherDirectBtn');if(directButton)directButton.innerHTML=currentLanguage==='de'?'<span class="weather-show-kicker">🎙️ EXKLUSIV AUS DEM WETTERSTUDIO</span><span class="weather-show-title">KALLE KRAWALLO</span><span class="weather-show-main">🌦️ Was Petrus heute wieder treibt …</span><span class="weather-show-sub">Freche Sprüche · echte Wetterdaten · täglich anders</span><span class="weather-show-cta">▶ JETZT ANHÖREN – LACHEN GARANTIERT!</span><span class="weather-show-spark" aria-hidden="true">✨☀️🌧️</span>':'<span class="weather-show-kicker">🎙️ LIVE FROM THE WEATHER STUDIO</span><span class="weather-show-title">KALLE KRAWALLO</span><span class="weather-show-main">🌦️ What is the weather up to today?</span><span class="weather-show-sub">Cheeky jokes · real weather · a new show every day</span><span class="weather-show-cta">▶ LISTEN NOW!</span><span class="weather-show-spark" aria-hidden="true">✨☀️🌧️</span>';$('weatherSettingsClose').textContent=x.close;const heading=$('weatherHeading');if(heading)heading.textContent=({de:'Wetterbericht',en:'Weather report',fr:'Bulletin météo',pl:'Prognoza pogody',tr:'Hava durumu',nl:'Weerbericht',ro:'Buletin meteo',hr:'Vremenska prognoza',bs:'Vremenska prognoza',sr:'Временска прогноза',uk:'Прогноз погоди',ru:'Прогноз погоды'})[currentLanguage]||'Wetterbericht';
+ const x=packs[currentLanguage]||packs.de,sel=$('weatherDailyLimit');const changeLabel=$('weatherChangeLabel');if(changeLabel)changeLabel.textContent=({de:'Bei deutlichem Wetterwechsel automatisch einen neuen Bericht sprechen',en:'Automatically announce a new report when the weather changes significantly',fr:'Annoncer automatiquement un nouveau bulletin en cas de changement météo important',pl:'Automatycznie odtwarzaj nowy komunikat przy znacznej zmianie pogody',tr:'Hava belirgin şekilde değiştiğinde otomatik yeni duyuru yap',nl:'Automatisch een nieuw bericht bij een duidelijke weersverandering',ro:'Anunță automat un nou buletin la schimbări importante ale vremii',hr:'Automatski najavi novu prognozu pri značajnoj promjeni vremena',bs:'Automatski najavi novu prognozu pri značajnoj promjeni vremena',sr:'Аутоматски објави нову прогнозу при значајној промени времена',uk:'Автоматично оголошувати новий прогноз за значної зміни погоди',ru:'Автоматически сообщать новый прогноз при заметном изменении погоды'})[currentLanguage]||'Bei deutlichem Wetterwechsel automatisch einen neuen Bericht sprechen';const weatherButton=$('weatherSettingsBtn');if(weatherButton){weatherButton.textContent='⚙️';weatherButton.title=currentLanguage==='de'?'Wetterbericht-Einstellungen':'Weather settings'}const directButton=$('weatherDirectBtn');if(directButton)directButton.innerHTML=currentLanguage==='de'?'<span class="weather-show-kicker">🎙️ EXKLUSIV AUS DEM WETTERSTUDIO</span><span class="weather-show-title">NEUTRALER WETTERBERICHT</span><span class="weather-show-main">🌦️ Was das Wetter heute macht …</span><span class="weather-show-sub">Abwechslungsreiche Moderation · aktuelle Wetterdaten</span><span class="weather-show-cta">▶ JETZT WETTERBERICHT ANHÖREN</span><span class="weather-show-spark" aria-hidden="true">✨☀️🌧️</span>':'<span class="weather-show-kicker">🎙️ LIVE FROM THE WEATHER STUDIO</span><span class="weather-show-title">WEATHER REPORT</span><span class="weather-show-main">🌦️ What is the weather like today?</span><span class="weather-show-sub">Neutral update · real weather data</span><span class="weather-show-cta">▶ LISTEN TO THE WEATHER</span><span class="weather-show-spark" aria-hidden="true">✨☀️🌧️</span>';$('weatherSettingsClose').textContent=x.close;const heading=$('weatherHeading');if(heading)heading.textContent=({de:'Wetterbericht',en:'Weather report',fr:'Bulletin météo',pl:'Prognoza pogody',tr:'Hava durumu',nl:'Weerbericht',ro:'Buletin meteo',hr:'Vremenska prognoza',bs:'Vremenska prognoza',sr:'Временска прогноза',uk:'Прогноз погоди',ru:'Прогноз погоды'})[currentLanguage]||'Wetterbericht';
  if(sel){const labels={0:x.off,1:x.one,2:x.two,3:x.three,4:x.four,5:x.five,10:x.ten,20:x.twenty};[...sel.options].forEach(o=>{if(labels[o.value])o.textContent=labels[o.value]})}
- let fun=$('weatherFunHint');if(!fun){fun=document.createElement('p');fun.id='weatherFunHint';fun.className='small';$('weatherSettingsDescription').after(fun)}fun.textContent=currentLanguage==='de'?'😎 Kalle Krawallo liefert den Wetterbericht mit wechselnden Sprüchen, frechen Kommentaren zu Petrus und den echten Wetterdaten. Kein Tag klingt wie der andere.':x.fun;
+ let fun=$('weatherFunHint');if(!fun){fun=document.createElement('p');fun.id='weatherFunHint';fun.className='small';$('weatherSettingsDescription').after(fun)}fun.textContent=currentLanguage==='de'?'Der Wetterbericht bleibt neutral und abwechslungsreich. Alle genannten Wetterwerte stammen aus den tatsächlich geladenen Daten.':x.fun;
 }
 
 function scrollReminderAboveCalendar(){const reminder=$('reminderNav');if(!reminder)return;requestAnimationFrame(()=>{const top=reminder.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});});}
@@ -1919,6 +1910,6 @@ $('unlockBtn').onclick=()=>{if($('unlockPin').value===state.pin){sessionStorage.
 $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
-render();initWeatherModerator();weatherReport('startup');reminderCheck();birthdayReminderCheck();if(getDueReminderAlerts().length){startReminderFireworks(false);showReminderToast(getDueReminderAlerts()[getDueReminderAlerts().length-1])}updateReminderNav();applyLanguage(currentLanguage);window.scrollTo({top:0,left:0,behavior:"auto"});checkIncomingShare();
+render();initWeatherModerator();weatherPreload();weatherReport('startup');reminderCheck();birthdayReminderCheck();if(getDueReminderAlerts().length){startReminderFireworks(false);showReminderToast(getDueReminderAlerts()[getDueReminderAlerts().length-1])}updateReminderNav();applyLanguage(currentLanguage);window.scrollTo({top:0,left:0,behavior:"auto"});checkIncomingShare();
 </script>
 </body></html>
