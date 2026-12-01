@@ -350,17 +350,25 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 .shift-plan-picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px #0002}
 .shift-plan-picker button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:420px){.shift-plan-picker{gap:6px}.shift-plan-picker button{min-height:46px;font-size:14px}}
-/* Eigenständiger Scrollbereich: etwa zwei Tageszeilen kürzer, damit die Navigation darunter sichtbar wird */
-#monthDayList.day-list{height:max(190px,calc(min(68vh,720px) - 116px))!important;max-height:max(190px,calc(min(68vh,720px) - 116px))!important;min-height:190px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-width:thin!important;padding:3px 5px 3px 3px!important;}
+/* Eigenständiger, dauerhaft scrollbarerer Schichtkalender */
+#monthDayList.day-list{height:min(68vh,720px)!important;max-height:min(68vh,720px)!important;min-height:300px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-width:thin!important;padding:3px 5px 3px 3px!important;}
 #monthDayList .day-row{min-height:58px!important;padding:7px 8px!important;gap:7px!important;}
 #monthDayList .day-row .shift-marker{width:36px!important;height:36px!important;font-size:18px!important;}
 #monthDayList .day-row .weekday-date{font-size:12px!important;}
 #monthDayList .day-row .shift-info{font-size:11px!important;padding:3px 6px!important;}
-@media(max-width:650px){#monthDayList.day-list{height:max(180px,calc(min(68vh,680px) - 108px))!important;max-height:max(180px,calc(min(68vh,680px) - 108px))!important;min-height:180px!important;}#monthDayList .day-row{min-height:54px!important;padding:6px 7px!important;}#monthDayList .day-row .shift-marker{width:34px!important;height:34px!important;font-size:17px!important;}}
-/* Navigation unter dem Kalender sichtbarer hervorheben */
-.tabs{margin-top:14px!important;padding-top:12px!important;border-top:2px solid var(--accent)!important;gap:10px!important;}
-.tabs::before{content:'Weitere Funktionen';display:block;flex:0 0 100%;font-size:15px;font-weight:900;color:var(--text);padding:0 2px 2px;}
-.tabs button{min-height:78px!important;border:1px solid var(--accent)!important;box-shadow:0 2px 7px #00000012!important;font-weight:800!important;}
+@media(max-width:650px){#monthDayList.day-list{height:min(68vh,680px)!important;max-height:min(68vh,680px)!important;min-height:260px!important;}#monthDayList .day-row{min-height:54px!important;padding:6px 7px!important;}#monthDayList .day-row .shift-marker{width:34px!important;height:34px!important;font-size:17px!important;}}
+
+/* Kompakte automatische Schichtübersicht unter A/B/C/D */
+.shift-status-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
+.shift-status-item{min-width:0;padding:10px 8px;border:1px solid var(--line);border-radius:11px;background:var(--panel);display:flex;flex-direction:column;gap:5px;text-align:center}
+.shift-status-item span{font-size:11px;line-height:1.25;color:var(--muted);font-weight:650}
+.shift-status-item strong{font-size:14px;line-height:1.25;overflow-wrap:anywhere}
+.shift-status-item.current{border:2px solid var(--accent);background:var(--soft)}
+@media(max-width:420px){.shift-status-board{gap:5px}.shift-status-item{padding:9px 4px}.shift-status-item span{font-size:10px}.shift-status-item strong{font-size:12px}}
+/* Der alte Wetter-Kasten unter dem Kalender entfällt; das Einstellungsfenster bleibt über das Zahnrad erreichbar. */
+#weatherCard{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;margin:0!important}
+#weatherCard>.row,#weatherCard>#weatherLoading,#weatherCard>.small{display:none!important}
+
 </style>
 
 
@@ -378,6 +386,11 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
     <button type="button" data-view-plan="B" aria-pressed="false">B-Schicht</button>
     <button type="button" data-view-plan="C" aria-pressed="true">C-Schicht</button>
     <button type="button" data-view-plan="D" aria-pressed="false">D-Schicht</button>
+   </div>
+   <div id="shiftStatusBoard" class="shift-status-board" aria-live="polite" aria-label="Aktuelle Schichtübersicht">
+    <div class="shift-status-item"><span>Wer war vorher da?</span><strong id="shiftStatusPrevious">–</strong></div>
+    <div class="shift-status-item current"><span>Wer arbeitet momentan?</span><strong id="shiftStatusCurrent">–</strong></div>
+    <div class="shift-status-item"><span>Wer kommt nach uns?</span><strong id="shiftStatusNext">–</strong></div>
    </div>
    <div class="calendar-layout"><div class="month-side" aria-hidden="true"><div class="month-picker" id="monthPicker"></div></div><div class="days-side"><h3 class="title shift-plan-heading" id="shiftPlanHeading">C-Schicht</h3><p class="hint">F = Früh · S = Spät · N = Nacht · 🙂 = Frei. Lange drücken (2 Sekunden) und über die Tage ziehen, um einen Zeitraum zu markieren.</p><div id="monthDayList" class="day-list compact"></div></div></div>
   </div>
@@ -1023,6 +1036,7 @@ function makeDayRow(d){
 }
 function render(){
  document.documentElement.dataset.theme=state.theme;
+ updateShiftStatus();
  const planHeading=$('shiftPlanHeading');if(planHeading)planHeading.textContent=activePlan+'-Schicht';
  document.querySelectorAll('[data-view-plan]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.viewPlan===activePlan)));
  updateMonthControls(true);
@@ -1612,6 +1626,7 @@ $('openDay').onclick=()=>tab('day');$('dayDate').onchange=e=>{selected=e.target.
 $('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';sessionStorage.setItem('nordlandThemeChosen','1');save();render()};
 function chooseViewPlan(plan){if(!['A','B','C','D'].includes(plan))return;activePlan=plan;$('planSelect').value=plan;render();if(!$('year').classList.contains('hidden'))renderYearOverview();if(!$('bridge').classList.contains('hidden'))renderBridgePlanner()}
 document.querySelectorAll('[data-view-plan]').forEach(btn=>btn.addEventListener('click',()=>chooseViewPlan(btn.dataset.viewPlan)));
+updateShiftStatus();setInterval(updateShiftStatus,30000);
 $('planSelect').onchange=e=>chooseViewPlan(e.target.value);
 $('saveSettings').onclick=()=>{let vals={};for(const k of ['A','B','C','D']){vals[k]=$('anchor'+k).value;if(!vals[k]||parseDate(vals[k]).getDay()!==1){alert('Bitte für Plan '+k+' einen gültigen Montag auswählen.');return}}state.anchors=vals;state.activePlan='C';save();render();if(!$('year').classList.contains('hidden'))renderYearOverview();if(!$('bridge').classList.contains('hidden'))renderBridgePlanner();alert('Alle vier Schichtpläne wurden gespeichert.')};
 $('addEvent').onclick=()=>openEvent();
@@ -1867,6 +1882,29 @@ $('backupBtn').onclick=()=>tab('settings');
 $('exportAll').onclick=()=>download(exportPayload(true),'nordland-datensicherung.json');
 $('exportICS').onclick=()=>{const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nordland//Schichtplan//DE','CALSCALE:GREGORIAN'];const esc=x=>String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');const dt=x=>x.replace(/-/g,'');for(const k of ['A','B','C','D']){const anchor=state.anchors[k];if(!anchor)continue;for(let i=0;i<365;i++){const d=plus(parseDate(anchor),i),date=iso(d),sh=shiftForForPlan(date,k);if(sh.code==='X')continue;const end=plus(d,1);lines.push('BEGIN:VEVENT','UID:'+k+'-'+date+'@nordland-schichtplan','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;VALUE=DATE:'+dt(date),'DTEND;VALUE=DATE:'+dt(iso(end)),'SUMMARY:'+esc('Plan '+k+' – '+sh.name),'DESCRIPTION:'+esc(sh.name+' '+shiftHoursFor(date,sh.code)),'END:VEVENT')}}state.events.forEach(e=>{lines.push('BEGIN:VEVENT','UID:event-'+e.id+'@nordland-schichtplan','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;VALUE=DATE:'+dt(e.date),'DTEND;VALUE=DATE:'+dt(iso(plus(parseDate(e.date),1))),'SUMMARY:'+esc(e.title),'DESCRIPTION:'+esc(e.note||''),'END:VEVENT')});lines.push('END:VCALENDAR');const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Nordland-Kalender.ics';a.click();URL.revokeObjectURL(url)};
 function shiftForForPlan(dateStr,plan){const old=activePlan;activePlan=plan;const result=shiftFor(dateStr);activePlan=old;return result;}
+function shiftStatusEvents(now){
+ const events=[];const base=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ for(let offset=-3;offset<=3;offset++){
+  const day=new Date(base);day.setDate(day.getDate()+offset);const dateStr=iso(day);
+  for(const plan of ['A','B','C','D']){
+   const code=shiftForForPlan(dateStr,plan).code;if(!['F','S','N'].includes(code))continue;
+   let startText=code==='F'?'05:30':code==='S'?'13:30':'21:30';
+   if(day.getDay()===0&&code==='N')startText='17:30';
+   const [hh,mm]=startText.split(':').map(Number);const start=new Date(day.getFullYear(),day.getMonth(),day.getDate(),hh,mm,0,0);
+   let end=new Date(start);if(day.getDay()===0&&(code==='F'||code==='N'))end.setMinutes(end.getMinutes()+725);else end.setMinutes(end.getMinutes()+485);
+   events.push({plan,code,start,end});
+  }
+ }
+ return events.sort((a,b)=>a.start-b.start);
+}
+function updateShiftStatus(){
+ const prevEl=$('shiftStatusPrevious'),curEl=$('shiftStatusCurrent'),nextEl=$('shiftStatusNext');if(!prevEl||!curEl||!nextEl)return;
+ const now=new Date(),events=shiftStatusEvents(now);
+ let currentIndex=-1;for(let i=0;i<events.length;i++){if(events[i].start<=now&&now<events[i].end)currentIndex=i;}
+ const label=e=>e?e.plan+'-Schicht':'Keine Zuordnung';
+ if(currentIndex<0){let prior=-1,next=-1;for(let i=0;i<events.length;i++){if(events[i].end<=now)prior=i;if(next<0&&events[i].start>now)next=i;}prevEl.textContent=label(prior>=0?events[prior]:null);curEl.textContent='Zwischen den Schichten';nextEl.textContent=label(next>=0?events[next]:null);return;}
+ prevEl.textContent=label(events[currentIndex-1]);curEl.textContent=label(events[currentIndex]);nextEl.textContent=label(events[currentIndex+1]);
+}
 // Übernahmelink: Die ausgewählten Daten liegen komprimiert im Link (ohne Server).
 function bytesToB64url(bytes){let bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64urlToBytes(str){str=str.replace(/-/g,'+').replace(/_/g,'/');while(str.length%4)str+='=';const bin=atob(str);return Uint8Array.from(bin,c=>c.charCodeAt(0))}
