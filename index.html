@@ -343,6 +343,24 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
   opacity:1!important;
 }
 
+
+/* Schichtauswahl direkt oberhalb des Kalenders */
+.shift-plan-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px}
+.shift-plan-picker button{min-height:48px;padding:9px 5px;font-weight:800;font-size:15px;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--text);touch-action:manipulation}
+.shift-plan-picker button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 2px 8px #0002}
+.shift-plan-picker button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:420px){.shift-plan-picker{gap:6px}.shift-plan-picker button{min-height:46px;font-size:14px}}
+/* Eigenständiger Scrollbereich: etwa zwei Tageszeilen kürzer, damit die Navigation darunter sichtbar wird */
+#monthDayList.day-list{height:max(190px,calc(min(68vh,720px) - 116px))!important;max-height:max(190px,calc(min(68vh,720px) - 116px))!important;min-height:190px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-width:thin!important;padding:3px 5px 3px 3px!important;}
+#monthDayList .day-row{min-height:58px!important;padding:7px 8px!important;gap:7px!important;}
+#monthDayList .day-row .shift-marker{width:36px!important;height:36px!important;font-size:18px!important;}
+#monthDayList .day-row .weekday-date{font-size:12px!important;}
+#monthDayList .day-row .shift-info{font-size:11px!important;padding:3px 6px!important;}
+@media(max-width:650px){#monthDayList.day-list{height:max(180px,calc(min(68vh,680px) - 108px))!important;max-height:max(180px,calc(min(68vh,680px) - 108px))!important;min-height:180px!important;}#monthDayList .day-row{min-height:54px!important;padding:6px 7px!important;}#monthDayList .day-row .shift-marker{width:34px!important;height:34px!important;font-size:17px!important;}}
+/* Navigation unter dem Kalender sichtbarer hervorheben */
+.tabs{margin-top:14px!important;padding-top:12px!important;border-top:2px solid var(--accent)!important;gap:10px!important;}
+.tabs::before{content:'Weitere Funktionen';display:block;flex:0 0 100%;font-size:15px;font-weight:900;color:var(--text);padding:0 2px 2px;}
+.tabs button{min-height:78px!important;border:1px solid var(--accent)!important;box-shadow:0 2px 7px #00000012!important;font-weight:800!important;}
 </style>
 
 
@@ -352,6 +370,42 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 <div id="reminderFireworks" aria-hidden="true"></div>
 <div id="reminderToast" role="status" aria-live="assertive"></div>
 <main>
+ <section id="calendar">
+  <div class="card">
+   <div class="monthhead"><button id="prevMonth" aria-label="Vorheriger Monat">‹</button><div style="display:flex;align-items:center;justify-content:center;gap:10px;min-width:0"><strong id="monthLabel"></strong><button id="dayTodayBtn" class="primary" type="button" style="padding:7px 12px;font-size:12px;white-space:nowrap">Heute</button></div><button id="nextMonth" aria-label="Nächster Monat">›</button></div>
+   <div class="shift-plan-picker" role="group" aria-label="Anzuzeigende Schicht auswählen">
+    <button type="button" data-view-plan="A" aria-pressed="false">A-Schicht</button>
+    <button type="button" data-view-plan="B" aria-pressed="false">B-Schicht</button>
+    <button type="button" data-view-plan="C" aria-pressed="true">C-Schicht</button>
+    <button type="button" data-view-plan="D" aria-pressed="false">D-Schicht</button>
+   </div>
+   <div class="calendar-layout"><div class="month-side" aria-hidden="true"><div class="month-picker" id="monthPicker"></div></div><div class="days-side"><h3 class="title shift-plan-heading" id="shiftPlanHeading">C-Schicht</h3><p class="hint">F = Früh · S = Spät · N = Nacht · 🙂 = Frei. Lange drücken (2 Sekunden) und über die Tage ziehen, um einen Zeitraum zu markieren.</p><div id="monthDayList" class="day-list compact"></div></div></div>
+  </div>
+  <div class="card" id="weatherCard">
+   <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><div style="font-size:22px">🌦️</div><div style="flex:1;min-width:130px"><div class="title" id="weatherHeading">Wetterbericht</div><div id="weatherSummary" class="weather-sr-status" aria-live="polite"></div></div></div>
+   <div id="weatherLoading" role="status" aria-live="polite"><span class="weather-spinner" aria-hidden="true"></span><span id="weatherLoadingText">Wetterbericht startet – einen Moment bitte …</span></div>
+   <div id="weatherSettingsPanel" class="notice hidden" style="margin-top:12px">
+    <strong id="weatherSettingsTitle">Automatische Wetteransagen</strong>
+    <p class="small" id="weatherSettingsDescription">Der Wetterbericht startet auf Wunsch direkt mit deiner gespeicherten Stimme. Anfangseinstellung: höchstens 5 automatische Wetterberichte pro Tag. Über das Zahnrad kannst du Stimme und Häufigkeit jederzeit ändern.</p>
+    <div class="field"><label for="weatherDailyLimit" id="weatherLimitLabel">Maximale Wetterberichte pro Tag</label><select id="weatherDailyLimit"><option value="0">Ausgeschaltet</option><option value="1">1 pro Tag</option><option value="2">2 pro Tag</option><option value="3">3 pro Tag</option><option value="4">4 pro Tag</option><option value="5" selected>5 pro Tag</option><option value="10">10 pro Tag</option><option value="20">20 pro Tag</option></select></div>
+    <div class="field" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="weatherChangeEnabled" checked style="width:20px;height:20px;flex:0 0 20px"><label for="weatherChangeEnabled" id="weatherChangeLabel" style="margin:0">Bei deutlichem Wetterwechsel automatisch einen neuen Bericht sprechen</label></div>
+    <p class="small" id="weatherOffHint">Wenn du die Ansagen ausschaltest, erhältst du auch bei Wetterveränderungen keine gesprochenen Hinweise.</p>
+    <p class="small" id="weatherQuietHint">Ruhezeit: 22:00 bis 07:00 Uhr. In dieser Zeit wird nichts gesprochen.</p>
+    <div class="notice" style="margin:12px 0;padding:12px">
+     <strong>🔊 Stimme für den Wetterbericht</strong>
+     <p class="small" id="weatherVoiceHelp">Wähle eine auf deinem Gerät installierte Stimme aus. Du kannst sie probehören und jederzeit wechseln. Die Auswahl bleibt auf diesem Gerät gespeichert.</p>
+     <div class="field"><label for="weatherVoiceSelect">Stimme auswählen</label><select id="weatherVoiceSelect"><option value="">Stimmen werden gesucht …</option></select></div>
+     <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="weatherVoicePreview">▶ Stimme probehören</button><button type="button" id="weatherVoiceSave">Stimme übernehmen</button></div>
+     <p class="small" id="weatherVoiceStatus" aria-live="polite">Die App verwendet die ausgewählte Originalstimme deines Geräts.</p>
+    </div>
+    <button type="button" id="weatherPlayNow">🌤️ Wetterbericht jetzt anhören</button>
+    <button type="button" id="weatherSettingsClose">Schließen</button>
+   </div>
+   <div class="small muted" style="margin-top:7px">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
+  </div>
+  <div class="card"><div class="row"><div><div class="title" id="selectedTitle">Ausgewählter Tag</div><div class="sub shift-summary" id="selectedShift"></div></div><button id="openDay">Details</button></div><div id="selectedEvents" class="muted small"></div></div>
+ </section>
+
  <div class="admin-top-actions" aria-label="Fragen und Verbesserungsvorschläge sowie Admin-Bereich">
   <button type="button" id="contactAdminBtn">💬 Fragen &amp; Verbesserungsvorschläge<small>Ideen, Fragen oder Anregungen per WhatsApp senden</small></button>
   <button type="button" id="openAdminBtn">🔐 Admin-Bereich<small>Separater Admin-PIN</small></button>
@@ -417,35 +471,7 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
   </div>
   <div class="card"><p class="muted small">Datenschutz und technische Grenze: Admin-PIN, Benutzername und Support-Arbeitskopie werden lokal in diesem Browser verwaltet. Ohne gemeinsamen Server gilt die PIN nicht automatisch auf anderen Geräten und schützt nicht vor technisch versierten Nutzern, die den Browser lokal verändern können.</p></div>
  </section>
- <section id="calendar">
-  <div class="card">
-   <div class="monthhead"><button id="prevMonth" aria-label="Vorheriger Monat">‹</button><div style="display:flex;align-items:center;justify-content:center;gap:10px;min-width:0"><strong id="monthLabel"></strong><button id="dayTodayBtn" class="primary" type="button" style="padding:7px 12px;font-size:12px;white-space:nowrap">Heute</button></div><button id="nextMonth" aria-label="Nächster Monat">›</button></div>
-   <div class="calendar-layout"><div class="month-side" aria-hidden="true"><div class="month-picker" id="monthPicker"></div></div><div class="days-side"><h3 class="title shift-plan-heading" id="shiftPlanHeading">C-Schicht</h3><p class="hint">F = Früh · S = Spät · N = Nacht · 🙂 = Frei. Lange drücken (2 Sekunden) und über die Tage ziehen, um einen Zeitraum zu markieren.</p><div id="monthDayList" class="day-list"></div></div></div>
-  </div>
-  <div class="card" id="weatherCard">
-   <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><div style="font-size:22px">🌦️</div><div style="flex:1;min-width:130px"><div class="title" id="weatherHeading">Wetterbericht</div><div id="weatherSummary" class="weather-sr-status" aria-live="polite"></div></div></div>
-   <div id="weatherLoading" role="status" aria-live="polite"><span class="weather-spinner" aria-hidden="true"></span><span id="weatherLoadingText">Wetterbericht startet – einen Moment bitte …</span></div>
-   <div id="weatherSettingsPanel" class="notice hidden" style="margin-top:12px">
-    <strong id="weatherSettingsTitle">Automatische Wetteransagen</strong>
-    <p class="small" id="weatherSettingsDescription">Der Wetterbericht startet auf Wunsch direkt mit deiner gespeicherten Stimme. Anfangseinstellung: höchstens 5 automatische Wetterberichte pro Tag. Über das Zahnrad kannst du Stimme und Häufigkeit jederzeit ändern.</p>
-    <div class="field"><label for="weatherDailyLimit" id="weatherLimitLabel">Maximale Wetterberichte pro Tag</label><select id="weatherDailyLimit"><option value="0">Ausgeschaltet</option><option value="1">1 pro Tag</option><option value="2">2 pro Tag</option><option value="3">3 pro Tag</option><option value="4">4 pro Tag</option><option value="5" selected>5 pro Tag</option><option value="10">10 pro Tag</option><option value="20">20 pro Tag</option></select></div>
-    <div class="field" style="display:flex;align-items:center;gap:10px"><input type="checkbox" id="weatherChangeEnabled" checked style="width:20px;height:20px;flex:0 0 20px"><label for="weatherChangeEnabled" id="weatherChangeLabel" style="margin:0">Bei deutlichem Wetterwechsel automatisch einen neuen Bericht sprechen</label></div>
-    <p class="small" id="weatherOffHint">Wenn du die Ansagen ausschaltest, erhältst du auch bei Wetterveränderungen keine gesprochenen Hinweise.</p>
-    <p class="small" id="weatherQuietHint">Ruhezeit: 22:00 bis 07:00 Uhr. In dieser Zeit wird nichts gesprochen.</p>
-    <div class="notice" style="margin:12px 0;padding:12px">
-     <strong>🔊 Stimme für den Wetterbericht</strong>
-     <p class="small" id="weatherVoiceHelp">Wähle eine auf deinem Gerät installierte Stimme aus. Du kannst sie probehören und jederzeit wechseln. Die Auswahl bleibt auf diesem Gerät gespeichert.</p>
-     <div class="field"><label for="weatherVoiceSelect">Stimme auswählen</label><select id="weatherVoiceSelect"><option value="">Stimmen werden gesucht …</option></select></div>
-     <div class="row" style="gap:8px;flex-wrap:wrap"><button type="button" id="weatherVoicePreview">▶ Stimme probehören</button><button type="button" id="weatherVoiceSave">Stimme übernehmen</button></div>
-     <p class="small" id="weatherVoiceStatus" aria-live="polite">Die App verwendet die ausgewählte Originalstimme deines Geräts.</p>
-    </div>
-    <button type="button" id="weatherPlayNow">🌤️ Wetterbericht jetzt anhören</button>
-    <button type="button" id="weatherSettingsClose">Schließen</button>
-   </div>
-   <div class="small muted" style="margin-top:7px">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>
-  </div>
-  <div class="card"><div class="row"><div><div class="title" id="selectedTitle">Ausgewählter Tag</div><div class="sub shift-summary" id="selectedShift"></div></div><button id="openDay">Details</button></div><div id="selectedEvents" class="muted small"></div></div>
- </section>
+
  <section id="leave" class="hidden">
   <div class="card">
    <h2 class="title">Urlaubsplaner – Zeiträume direkt eintragen</h2>
@@ -613,7 +639,7 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
     <div class="field"><label for="birthdayMonth">Monat</label><select id="birthdayMonth"></select></div>
    </div>
    <div class="actions"><button class="primary" id="saveBirthday">Geburtstag speichern</button><button id="cancelBirthdayEdit" class="hidden">Abbrechen</button></div>
-   <p class="hint">Erinnerung: am Vortag und am Geburtstag jeweils um 08:00 Uhr. Dafür müssen Benachrichtigungen im Browser erlaubt sein. Der 29. Februar wird in normalen Jahren am 28. Februar berücksichtigt.</p>
+   <p class="hint">Die Erinnerung erscheint beim ersten Öffnen der App am Vortag und am Geburtstag automatisch. Browser-Benachrichtigungen werden zusätzlich angezeigt, wenn sie erlaubt sind. Der 29. Februar wird in normalen Jahren am 28. Februar berücksichtigt.</p>
   </div>
   <div class="card"><h3 class="title" style="font-size:17px">Gespeicherte Geburtstage</h3><div id="birthdayList"></div></div>
  </section>
@@ -830,7 +856,9 @@ state.birthdays=Array.isArray(state.birthdays)?state.birthdays:[];
 state.tasks=Array.isArray(state.tasks)?state.tasks:[];
 state.reminderRead=(state.reminderRead&&typeof state.reminderRead==='object')?state.reminderRead:{};
 state.anchors={...defaultState.anchors,...(state.anchors||{}),...(state.anchor?{A:state.anchor}:{})};
-let activePlan=state.activePlan||'A';
+// Die persönliche Startansicht ist immer C. Andere Schichten können oben jederzeit nur zur Ansicht gewählt werden.
+state.activePlan='C';
+let activePlan='C';
 let leaveDrafts=[];
 let selected=todayISO(), month=new Date(new Date().getFullYear(),new Date().getMonth(),1), overviewYear=new Date().getFullYear(); let pendingImport=null, editingId=null, rangeStart=null, rangeEnd=null, dragSelecting=false, suppressDayClick=false;
 function save(){localStorage.setItem('nordlandState',JSON.stringify(state));if(typeof updateReminderNav==='function')updateReminderNav()}
@@ -879,15 +907,42 @@ function renderBirthdays(){
  document.querySelectorAll('[data-birthday-del]').forEach(btn=>btn.onclick=()=>{if(!confirm('Diesen Geburtstag wirklich löschen?'))return;state.birthdays=state.birthdays.filter(x=>x.id!==btn.dataset.birthdayDel);save();renderBirthdays();render()});
 }
 let editingBirthdayId=null;
-function birthdayReminderCheck(){const now=new Date();for(const b of state.birthdays){for(const year of [now.getFullYear(),now.getFullYear()+1]){const day=birthdayDateFor(b,year);for(const [slot,offset] of [['Vortag',-1],['Geburtstag',0]]){const target=plus(day,offset);target.setHours(8,0,0,0);const delta=now-target;if(delta>=0&&delta<600000){const key=`birthday_notice_${b.id}_${year}_${slot}`;if(!localStorage.getItem(key)){const lang=currentLanguage, birthday=slot==='Vortag';const words={de:birthday?['Morgen ist Geburtstag','Morgen wird gefeiert!']:['Heute ist Geburtstag','Heute wird gefeiert!'],en:birthday?['Birthday tomorrow','The party is tomorrow!']:['Birthday today','It’s celebration time today!'],fr:birthday?['Anniversaire demain','La fête, c’est demain !']:['Anniversaire aujourd’hui','C’est le moment de faire la fête !'],pl:birthday?['Urodziny jutro','Jutro świętujemy!']:['Urodziny dzisiaj','Dziś świętujemy!'],tr:birthday?['Yarın doğum günü','Yarın kutlama var!']:['Bugün doğum günü','Bugün kutlama zamanı!'],nl:birthday?['Morgen jarig','Morgen is het feest!']:['Vandaag jarig','Vandaag is het feest!'],ro:birthday?['Mâine este ziua de naștere','Mâine sărbătorim!']:['Astăzi este ziua de naștere','Astăzi sărbătorim!'],hr:birthday?['Rođendan je sutra','Sutra slavimo!']:['Danas je rođendan','Danas slavimo!'],bs:birthday?['Rođendan je sutra','Sutra slavimo!']:['Danas je rođendan','Danas slavimo!'],sr:birthday?['Рођендан је сутра','Сутра славимо!']:['Данас је рођендан','Данас славимо!'],uk:birthday?['Завтра день народження','Завтра святкуємо!']:['Сьогодні день народження','Сьогодні святкуємо!'],ru:birthday?['Завтра день рождения','Завтра праздник!']:['Сегодня день рождения','Сегодня праздник!']};const w=words[lang]||words.de;const title=w[0];const body=`${b.first} ${b.last} — ${w[1]}`;const id=slot==='Vortag'?`birthday-${b.id}-${iso(plus(day,-1))}-before`:`birthday-${b.id}-${iso(day)}-day`;const alert={id,title,body,type:'Geburtstag'};addDueReminderAlert(id,title,body,'Geburtstag');if('Notification'in window&&Notification.permission==='granted'){const copy=reminderLocalizedNotification(alert);new Notification(copy.title,{body:copy.body,tag:id})}localStorage.setItem(key,'1')}}}}}}
+function birthdayReminderCheck(){
+ const today=todayISO();
+ const now=new Date();
+ for(const b of state.birthdays){
+  for(const year of [now.getFullYear(),now.getFullYear()+1]){
+   const day=birthdayDateFor(b,year);
+   for(const [slot,offset] of [['Vortag',-1],['Geburtstag',0]]){
+    const target=plus(day,offset);
+    // Keine feste Uhrzeit mehr: Beim ersten App-Start an diesem Kalendertag melden.
+    if(iso(target)!==today)continue;
+    const key=`birthday_notice_${b.id}_${year}_${slot}`;
+    if(localStorage.getItem(key))continue;
+    const lang=currentLanguage, birthday=slot==='Vortag';
+    const words={de:birthday?['Morgen ist Geburtstag','Morgen wird gefeiert!']:['Heute ist Geburtstag','Heute wird gefeiert!'],en:birthday?['Birthday tomorrow','The party is tomorrow!']:['Birthday today','It’s celebration time today!'],fr:birthday?['Anniversaire demain','La fête, c’est demain !']:['Anniversaire aujourd’hui','C’est le moment de faire la fête !'],pl:birthday?['Urodziny jutro','Jutro świętujemy!']:['Urodziny dzisiaj','Dziś świętujemy!'],tr:birthday?['Yarın doğum günü','Yarın kutlama var!']:['Bugün doğum günü','Bugün kutlama zamanı!'],nl:birthday?['Morgen jarig','Morgen is het feest!']:['Vandaag jarig','Vandaag is het feest!'],ro:birthday?['Mâine este ziua de naștere','Mâine sărbătorim!']:['Astăzi este ziua de naștere','Astăzi sărbătorim!'],hr:birthday?['Rođendan je sutra','Sutra slavimo!']:['Danas je rođendan','Danas slavimo!'],bs:birthday?['Rođendan je sutra','Sutra slavimo!']:['Danas je rođendan','Danas slavimo!'],sr:birthday?['Рођендан је сутра','Сутра славимо!']:['Данас је рођендан','Данас славимо!'],uk:birthday?['Завтра день народження','Завтра святкуємо!']:['Сьогодні день народження','Сьогодні святкуємо!'],ru:birthday?['Завтра день рождения','Завтра праздник!']:['Сегодня день рождения','Сегодня праздник!']};
+    const w=words[lang]||words.de;
+    const title=w[0], body=`${b.first} ${b.last} — ${w[1]}`;
+    const id=slot==='Vortag'?`birthday-${b.id}-${iso(plus(day,-1))}-before`:`birthday-${b.id}-${iso(day)}-day`;
+    const alert={id,title,body,type:'Geburtstag'};
+    addDueReminderAlert(id,title,body,'Geburtstag');
+    if('Notification'in window&&Notification.permission==='granted'){
+     const copy=reminderLocalizedNotification(alert);
+     new Notification(copy.title,{body:copy.body,tag:id});
+    }
+    localStorage.setItem(key,'1');
+   }
+  }
+ }
+}
 function collectReminderItems(){
  const today=parseDate(todayISO()), end=plus(today,30), items=[];
  const add=(id,date,time,type,title,detail)=>{if(date<iso(today)||date>iso(end))return;items.push({id,date,time:type==='Geburtstag'?'08:00':(time||''),type,title,detail:detail||''})};
  for(const b of state.birthdays){
   for(let year=today.getFullYear();year<=end.getFullYear();year++){
    const bd=birthdayDateFor(b,year), birthdayISO=iso(bd), before=iso(plus(bd,-1));
-   add(`birthday-${b.id}-${birthdayISO}-before`,before,'08:00','Geburtstag','Morgen Geburtstag: '+b.first+' '+b.last,'Geburtstag ist morgen. Browser-Erinnerung um 08:00 Uhr.');
-   add(`birthday-${b.id}-${birthdayISO}-day`,birthdayISO,'08:00','Geburtstag','Heute Geburtstag: '+b.first+' '+b.last,'Heute ist der Geburtstag. Browser-Erinnerung um 08:00 Uhr.');
+   add(`birthday-${b.id}-${birthdayISO}-before`,before,'','Geburtstag','Morgen Geburtstag: '+b.first+' '+b.last,'Die Erinnerung erscheint beim ersten Öffnen der App an diesem Tag.');
+   add(`birthday-${b.id}-${birthdayISO}-day`,birthdayISO,'','Geburtstag','Heute Geburtstag: '+b.first+' '+b.last,'Die Erinnerung erscheint beim ersten Öffnen der App an diesem Tag.');
   }
  }
  for(const e of state.events){add(`event-${e.id}-${e.date}`,e.date,e.time||'','Termin',e.title,e.note||'Persönlicher Termin');}
@@ -934,7 +989,7 @@ function renderReminders(){
  $('reminderSummary').textContent=due?`${due} jetzt fällige Erinnerung(en) · ${items.length} weitere Einträge in den nächsten 30 Tagen`:`Keine jetzt fälligen Erinnerungen · ${items.length} geplante Einträge in den nächsten 30 Tagen`;
  const permission=$('reminderPermission');
  if(!('Notification'in window))permission.textContent='Dieser Browser unterstützt keine Browser-Benachrichtigungen. Die Erinnerungsübersicht in der App funktioniert trotzdem.';
- else if(Notification.permission==='granted')permission.textContent='Browser-Benachrichtigungen sind erlaubt. Geburtstage werden zusätzlich am Vortag und am Geburtstag um 08:00 Uhr gemeldet, sofern die App bzw. der Browser die Prüfung ausführen kann.';
+ else if(Notification.permission==='granted')permission.textContent='Browser-Benachrichtigungen sind erlaubt. Geburtstage werden beim ersten Öffnen der App am Vortag und am Geburtstag zusätzlich als Browser-Hinweis gemeldet.';
  else permission.textContent='Browser-Benachrichtigungen sind noch nicht erlaubt. Du kannst sie in den Einstellungen des Browsers freigeben. Die Übersicht in der App bleibt unabhängig davon verfügbar.';
  if(!items.length){$('reminderList').innerHTML='<p class="muted">In den nächsten 30 Tagen sind keine wichtigen Einträge vorhanden.</p>';updateReminderNav();return}
  $('reminderList').innerHTML=items.map(x=>{const read=!!state.reminderRead[x.id];return `<div class="item" style="padding:13px 0"><div class="row" style="align-items:flex-start"><div style="min-width:0;flex:1"><div class="row" style="justify-content:flex-start;flex-wrap:wrap;gap:6px"><span class="pill">${escapeHtml(x.type)}</span><span class="pill">${parseDate(x.date).toLocaleDateString('de-DE',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'})}${x.time?' · '+escapeHtml(x.time)+' Uhr':''}</span>${getDueReminderAlerts().some(a=>a.id===x.id)?'<span class="pill" style="background:#ffb300;color:#3b2500">JETZT FÄLLIG</span>':(read?'<span class="pill" style="background:#c8e6c9;color:#1b5e20">GELESEN</span>':'<span class="pill">GEPLANT</span>')}</div><strong style="display:block;margin-top:5px">${escapeHtml(x.title)}</strong><div class="muted small">${escapeHtml(x.detail)}</div></div><button data-reminder-toggle="${escapeHtml(x.id)}">${read?'Als ungelesen markieren':'Ansehen / gelesen'}</button></div></div>`}).join('');
@@ -969,8 +1024,9 @@ function makeDayRow(d){
 function render(){
  document.documentElement.dataset.theme=state.theme;
  const planHeading=$('shiftPlanHeading');if(planHeading)planHeading.textContent=activePlan+'-Schicht';
+ document.querySelectorAll('[data-view-plan]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.viewPlan===activePlan)));
  updateMonthControls(true);
- const list=$('monthDayList');list.innerHTML='';
+ const list=$('monthDayList');list.innerHTML='';list.classList.remove('compact');
  // Start mit drei Monaten. Beim Scrollen werden davor und danach fortlaufend
  // weitere Monate ergänzt; die vorhandenen Tageszeilen bleiben dabei erhalten.
  const first=new Date(month.getFullYear(),month.getMonth()-1,1);
@@ -1554,8 +1610,10 @@ $('prevMonth').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-
 $('nextMonth').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);selected=iso(new Date(month.getFullYear(),month.getMonth(),1));render()};
 $('openDay').onclick=()=>tab('day');$('dayDate').onchange=e=>{selected=e.target.value;render()};
 $('themeBtn').onclick=()=>{state.theme=state.theme==='dark'?'light':'dark';sessionStorage.setItem('nordlandThemeChosen','1');save();render()};
-$('planSelect').onchange=e=>{activePlan=e.target.value;state.activePlan=activePlan;save();render();if(!$('year').classList.contains('hidden'))renderYearOverview();if(!$('bridge').classList.contains('hidden'))renderBridgePlanner()};
-$('saveSettings').onclick=()=>{let vals={};for(const k of ['A','B','C','D']){vals[k]=$('anchor'+k).value;if(!vals[k]||parseDate(vals[k]).getDay()!==1){alert('Bitte für Plan '+k+' einen gültigen Montag auswählen.');return}}state.anchors=vals;state.activePlan=activePlan;save();render();if(!$('year').classList.contains('hidden'))renderYearOverview();if(!$('bridge').classList.contains('hidden'))renderBridgePlanner();alert('Alle vier Schichtpläne wurden gespeichert.')};
+function chooseViewPlan(plan){if(!['A','B','C','D'].includes(plan))return;activePlan=plan;$('planSelect').value=plan;render();if(!$('year').classList.contains('hidden'))renderYearOverview();if(!$('bridge').classList.contains('hidden'))renderBridgePlanner()}
+document.querySelectorAll('[data-view-plan]').forEach(btn=>btn.addEventListener('click',()=>chooseViewPlan(btn.dataset.viewPlan)));
+$('planSelect').onchange=e=>chooseViewPlan(e.target.value);
+$('saveSettings').onclick=()=>{let vals={};for(const k of ['A','B','C','D']){vals[k]=$('anchor'+k).value;if(!vals[k]||parseDate(vals[k]).getDay()!==1){alert('Bitte für Plan '+k+' einen gültigen Montag auswählen.');return}}state.anchors=vals;state.activePlan='C';save();render();if(!$('year').classList.contains('hidden'))renderYearOverview();if(!$('bridge').classList.contains('hidden'))renderBridgePlanner();alert('Alle vier Schichtpläne wurden gespeichert.')};
 $('addEvent').onclick=()=>openEvent();
 $('eventDatePicker').onclick=()=>{const field=$('eventDate');if(typeof field.showPicker==='function'){try{field.showPicker();}catch(_){field.focus();}}else{field.focus();field.click();}};
 function openEvent(e){editingId=e?.id||null;$('eventDate').value=e?.date||selected;$('eventTitle').value=e?.title||'';$('eventTime').value=e?.time||'';$('eventNote').value=e?.note||'';$('reminderOne').value=e?.reminderOne??(e?.reminder?'1d':'off');$('reminderOneTime').value=e?.reminderOneTime||'09:00';$('reminderTwo').value=e?.reminderTwo??'off';$('reminderTwoTime').value=e?.reminderTwoTime||'07:00';$('eventDialog').showModal()}
@@ -1801,7 +1859,7 @@ function shuffledNameDeck(source){const deck=source.slice();for(let i=deck.lengt
 $('drawName').onclick=()=>{if(nameRolling)return;const entered=$('randomNames').value.split(/[\n,;]+/).map(x=>x.trim()).filter(Boolean);const seen=new Set(),names=entered.filter(n=>{const key=n.toLocaleLowerCase('de-DE');if(seen.has(key))return false;seen.add(key);return true});if(!names.length){alert('Bitte zuerst mindestens einen Namen eingeben.');return}try{localStorage.setItem(namesStorageKey,$('randomNames').value)}catch(e){}nameRolling=true;const btn=$('drawName');btn.disabled=true;const duration=5200,totalTicks=48,stage=showRollStage('',makeNameDie(names[0]));updateNameStage(stage,names[0]);playDiceSound('roll');let ticks=0,active=true,deck=[],lastShown='';const nextMixedName=()=>{if(!deck.length){deck=shuffledNameDeck(names);if(deck.length>1&&deck[0]===lastShown){const swap=1+secureRandomIndex(deck.length-1);[deck[0],deck[swap]]=[deck[swap],deck[0]]}}lastShown=deck.shift();return lastShown};const soundTick=()=>{if(!active)return;updateNameStage(stage,nextMixedName());ticks++;playDiceSound([4,9,14,19,24,29,34,39,44].includes(ticks)?'wall':'roll');if(ticks<totalTicks)setTimeout(soundTick,Math.max(65,duration/totalTicks));};soundTick();const finish=()=>{active=false;const winner=names[secureRandomIndex(names.length)];updateNameStage(stage,winner);finishRollStage(stage,'',null,true);speakRollResult(winner,1.4);btn.textContent='Neu würfeln';btn.disabled=false;nameRolling=false};animateNameDie(stage,duration).then(finish).catch(finish);};
 $('savePin').onclick=()=>{let p=$('pinInput').value;if(p&& !/^\d{4}$/.test(p)){alert('Der PIN muss genau 4 Ziffern haben.');return}state.pin=p;save();alert(p?'PIN auf diesem Gerät aktiviert.':'PIN-Schutz ausgeschaltet.');};
 $('refreshReminders').onclick=()=>renderReminders();
-$('enableNotifications').onclick=async()=>{if(!('Notification'in window)){alert('Dieser Browser unterstützt keine Benachrichtigungen.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Benachrichtigungen erlaubt. Geburtstage werden zusätzlich am Vortag und am Geburtstag um 08:00 Uhr gemeldet.':'Benachrichtigungen nicht erlaubt. Die Erinnerungsübersicht in der App bleibt verfügbar.');birthdayReminderCheck();renderReminders()};
+$('enableNotifications').onclick=async()=>{if(!('Notification'in window)){alert('Dieser Browser unterstützt keine Benachrichtigungen.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Benachrichtigungen erlaubt. Geburtstage werden beim ersten Öffnen der App am Vortag und am Geburtstag zusätzlich als Browser-Hinweis gemeldet.':'Benachrichtigungen nicht erlaubt. Die Erinnerungsübersicht in der App bleibt verfügbar.');birthdayReminderCheck();renderReminders()};
 $('reminderToggle').onchange=e=>{state.reminders=e.target.checked;save()};
 function exportPayload(include){return {app:'Nordland-Schichtplan',version:2,exportedAt:new Date().toISOString(),anchors:state.anchors,activePlan,theme:state.theme,events:include?state.events:undefined,periods:include?state.periods:undefined,birthdays:include?state.birthdays:undefined,tasks:include?state.tasks:undefined,reminders:include?state.reminders:undefined}}
 function download(obj,name){let blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
