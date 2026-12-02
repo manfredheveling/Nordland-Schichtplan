@@ -11,7 +11,7 @@
 :root{--bg:#f2f5f9;--panel:#fff;--text:#172334;--muted:#66758a;--line:#dce3ec;--blue:#173b63;--accent:#2874b9;--soft:#eaf2fb;--shadow:0 8px 24px #173b6312}
 [data-theme=dark]{--bg:#111923;--panel:#1b2735;--text:#edf3fa;--muted:#a9b7c8;--line:#344355;--blue:#8db9e8;--accent:#69a9e7;--soft:#263b52;--shadow:0 8px 24px #0003}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:#173b63;color:white;padding:18px max(18px,calc((100vw - 980px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.header-owner{text-align:right}.header-owner .copyright{display:block;font-size:10px;opacity:.82;margin-top:3px}
+header{background:#173b63;color:white;padding:18px max(18px,calc((100vw - 980px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.header-owner{text-align:right}
 .brand{font-weight:800;font-size:20px;letter-spacing:.2px}.brand small{display:block;font-size:11px;font-weight:500;opacity:.8;letter-spacing:1.3px}
 main{max-width:980px;margin:0 auto;padding:18px 14px 90px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 button,.btn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}
@@ -378,7 +378,7 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 
 /* Dezente Jahreszeiten-Hintergründe – bewusst ohne 3D-Szenen oder Figuren */
 #seasonWorld{
- position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+ position:fixed;inset:0;z-index:9996;pointer-events:none;overflow:hidden;
  background:linear-gradient(180deg,rgba(226,239,250,.28),rgba(255,255,255,0) 58%,rgba(190,211,224,.18));
  transition:background 1.2s ease;
 }
@@ -444,9 +444,9 @@ header,main{position:relative;z-index:1}
 
 </head>
 <body>
-<div id="seasonWorld" aria-hidden="true" data-season="winter"></div><div class="season-lights"></div><div class="sleigh">🎅🛷🦌🦌</div><div class="gift">🎁</div><div class="elf">🌲🧝</div><div class="elf e2">🌲🧝‍♀️</div><div class="sledder">🛷⛄</div><div class="story">👧🏻❄️👦🏻</div></div>
+<div id="seasonWorld" aria-hidden="true" data-season="winter"></div>
 
-<header><div class="brand">NORDLAND <small>SCHICHTPLAN</small></div><div class="header-owner"><div class="small">Manfred Heveling</div><small class="copyright">© 2026 Manfred Heveling · Alle Rechte vorbehalten</small></div></header>
+<header><div class="brand">NORDLAND <small>SCHICHTPLAN</small></div><div class="header-owner"><div class="small">Manfred Heveling</div></div></header>
 <div id="reminderFireworks" aria-hidden="true"></div>
 <div id="reminderToast" role="status" aria-live="assertive"></div>
 <main>
@@ -2190,7 +2190,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
  function setup(){
   if(canvas)return;
   canvas=document.createElement('canvas');canvas.id='nordlandWeatherForeground';
-  Object.assign(canvas.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',zIndex:'2147483000',pointerEvents:'none',display:'block'});
+  Object.assign(canvas.style,{position:'fixed',inset:'0',width:'100vw',height:'100vh',zIndex:'9997',pointerEvents:'none',display:'block'});
   canvas.setAttribute('aria-hidden','true');document.body.appendChild(canvas);ctx=canvas.getContext('2d',{alpha:true});resize();window.addEventListener('resize',resize,{passive:true});
  }
  function resize(){const d=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);seed();}
