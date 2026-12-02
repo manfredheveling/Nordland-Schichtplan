@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
+<title>Nordland – Schichtplan – Saisonmodus 2026/27 · Arbeitsstand 03.12.2026</title>
 <style>
 :root{--bg:#f2f5f9;--panel:#fff;--text:#172334;--muted:#66758a;--line:#dce3ec;--blue:#173b63;--accent:#2874b9;--soft:#eaf2fb;--shadow:0 8px 24px #173b6312}
 [data-theme=dark]{--bg:#111923;--panel:#1b2735;--text:#edf3fa;--muted:#a9b7c8;--line:#344355;--blue:#8db9e8;--accent:#69a9e7;--soft:#263b52;--shadow:0 8px 24px #0003}
@@ -375,6 +375,13 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 #weatherCard>.row,#weatherCard>#weatherLoading,#weatherCard>.small{display:none!important}
 
 
+/* Admin-Steuerung der Saison- und Festtagswelten */
+#seasonAdminControls{display:grid;gap:12px;margin:12px 0}
+.season-admin-group{border:1px solid var(--line);border-radius:13px;padding:12px;background:var(--soft)}
+.season-admin-group h4{margin:0 0 8px;font-size:15px}
+.season-admin-row{display:grid;grid-template-columns:minmax(0,1fr)  minmax(110px,1.1fr) 42px;gap:8px;align-items:center;margin:9px 0}
+.season-admin-row label{font-size:13px;font-weight:650}.season-admin-row input{width:100%;min-width:0}.season-admin-row output{text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+@media(max-width:430px){.season-admin-row{grid-template-columns:1fr 90px 36px;gap:6px}.season-admin-row label{font-size:12px}}
 /* Saisonwelt 2026/27 – dekorativ, klickdurchlässig und kalenderfreundlich */
 #seasonWorld{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:strict}
 #seasonWorld .season-top{position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,transparent 0 20px,#e6c46a 21px 24px,transparent 25px 42px);opacity:.65}
@@ -493,6 +500,16 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
    <div class="field"><label for="adminUsername">WhatsApp-Benutzername (optional)</label><input id="adminUsername" value="@Tweety0017" maxlength="40" autocomplete="off"></div>
    <div class="field"><label for="adminPhone">Admin-WhatsApp-Nummer (nur für Kontaktlinks)</label><input id="adminPhone" value="015233948659" inputmode="tel" autocomplete="off"></div>
    <button class="primary" type="button" id="saveAdminContact">Admin-Kontakt speichern</button>
+  </div>
+  <div class="card" id="seasonAdminCard">
+   <h3 class="title" style="font-size:18px">🌍 Jahreszeiten, Festtage & Szenensteuerung</h3>
+   <p class="sub">Hier stellst du als Administrator ein, wie oft die vier Jahreszeitenwelten und die Festtagsszenen erscheinen. Änderungen werden sofort auf diesem Gerät gespeichert.</p>
+   <div class="notice"><strong>Wichtig zur Synchronisierung:</strong> Diese Index-Version speichert die Regler zunächst lokal im Browser. Eine automatische Übertragung an alle Kollegengeräte benötigt zusätzlich einen gemeinsamen Server. Ohne diesen Server werden Änderungen nicht zentral verteilt.</div>
+   <div class="field"><label for="seasonMaster">Gesamtintensität der Landschaften <output id="seasonMasterOut">60 %</output></label><input id="seasonMaster" type="range" min="0" max="100" step="5" value="60"></div>
+   <div class="field"><label for="seasonOpacity">Deckkraft der Dekoration <output id="seasonOpacityOut">35 %</output></label><input id="seasonOpacity" type="range" min="0" max="100" step="5" value="35"></div>
+   <div class="field"><label for="seasonBrightness">Helligkeit der Szenen <output id="seasonBrightnessOut">70 %</output></label><input id="seasonBrightness" type="range" min="25" max="125" step="5" value="70"></div>
+   <div id="seasonAdminControls"></div>
+   <div class="actions"><button type="button" id="seasonAdminReset">Standardwerte wiederherstellen</button><span class="small" id="seasonAdminSaved" aria-live="polite">Einstellungen werden automatisch gespeichert.</span></div>
   </div>
   <div class="card">
    <h3 class="title" style="font-size:17px">Admin-PIN verwalten</h3>
@@ -2107,37 +2124,325 @@ $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
 
-// Saisonmodus: lokale deutsche Kalenderzeit; Szenen wechseln automatisch.
-(function initSeasonWorld(){
- const world=document.getElementById('seasonWorld'); if(!world)return;
- const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate(), hm=now.getHours()*60+now.getMinutes();
- const christmas=(y===2026&&m===12&&d>=1&&d<=26);
- const newYear=(y===2026&&m===12&&d===31)||(y===2027&&m===1&&d<=3);
- if(!christmas&&!newYear)return;
- world.hidden=false;
- const snowChars=['❄','❅','❆','✧'];
- for(let i=0;i<24;i++){const f=document.createElement('span');f.className='snow';f.textContent=snowChars[i% snowChars.length];f.style.left=(Math.random()*100)+'%';f.style.fontSize=(10+Math.random()*18)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';world.appendChild(f)}
- if(christmas){
-  const scenes=[['🛷','⛷️','🏂'],['⛄','🧤','🧣'],['🦌','🌟','🎄'],['🧝','🎁','❄️'],['👧🏻','👦🏻','🛷'],['🏘️','🕯️','🎄'],['🐇','🌲','❄️']];
-  let n=0;const story=world.querySelector('.story');
-  setInterval(()=>{const a=scenes[n++%scenes.length];story.textContent=a.join(' ');},9500);
-  setInterval(()=>{const e=document.createElement('span');e.className='scene';e.textContent=['🛷','⛸️','⛄','🦊','🐇','🎄','🎁','🧝‍♂️'][Math.floor(Math.random()*8)];e.style.left=(Math.random()*88)+'%';e.style.bottom=(Math.random()*13)+'%';world.appendChild(e);setTimeout(()=>e.remove(),7500)},6200);
- }else{
-  world.querySelector('.sleigh').hidden=true;world.querySelector('.gift').hidden=true;world.querySelectorAll('.elf,.sledder,.story').forEach(e=>e.hidden=true);
-  const mark=document.createElement('div');mark.className='yearmark';mark.textContent='✨ 2027 ✨';world.appendChild(mark);
-  const startNewYearCelebration=()=>{
-   if(localStorage.getItem('nordlandNewYear2027Shown')==='1')return;
-   localStorage.setItem('nordlandNewYear2027Shown','1');
-   const msg=document.createElement('div');msg.className='yearmark';msg.style.top='34%';msg.style.fontSize='clamp(16px,4vw,34px)';msg.textContent='Frohes neues Jahr 2027!';world.appendChild(msg);
-   const conf=['🎉','🎊','🍀','🐷','🥂','✨'];for(let i=0;i<34;i++){const c=document.createElement('span');c.className='confetti';c.textContent=conf[i%conf.length];c.style.left=(Math.random()*100)+'%';c.style.animationDelay=(Math.random()*2)+'s';c.style.animationDuration=(4+Math.random()*5)+'s';world.appendChild(c)}
-   for(let i=0;i<12;i++){const f=document.createElement('span');f.className='firework';f.textContent=['🎆','🎇','✨'][i%3];f.style.left=(5+Math.random()*88)+'%';f.style.top=(8+Math.random()*38)+'%';f.style.animationDelay=(Math.random()*1.5)+'s';world.appendChild(f)}
-   setTimeout(()=>{world.querySelectorAll('.firework,.confetti').forEach(e=>e.remove());msg.remove()},40000);
-  };
-  const checkMidnight=()=>{const t=new Date();if(t.getFullYear()===2027&&t.getMonth()===0&&t.getDate()===1&&t.getHours()<12)startNewYearCelebration();};
-  checkMidnight();setInterval(checkMidnight,10000);
+// Einheitliche Kalender- und Adminsteuerung für Jahreszeiten und Sonderwelten.
+(function installWorldCalendarAndAdmin(){
+ const host=document.getElementById('seasonWorld'); if(!host)return;
+ const KEY='nordlandWorldCalendar_v3';
+ const names={spring:'Frühling',summer:'Sommer',autumn:'Herbst',winter:'Winter',winterSnowball:'Winter: Schneeballschlacht',winterVillage:'Winter: Dorf & Schlitten',winterSauna:'Winter: Sauna & Abkühlbereich',summerLake:'Sommer: Naturbadesee',christmas:'Weihnachten',newyear:'Silvester & Neujahr',easter:'Ostern',carnival:'Karneval',mayday:'1. Mai',ascension:'Christi Himmelfahrt',pentecost:'Pfingsten',unity:'Tag der Deutschen Einheit',reformation:'Reformationstag',halloween:'Halloween',nikolaus:'Nikolaus',goodfriday:'Karfreitag',christmas2:'Weihnachtsfeiertage',mothersday:'Muttertag',martin:'Martinstag'};
+ const defs={master:65,opacity:38,brightness:100,worlds:{}};
+ Object.keys(names).forEach(k=>defs.worlds[k]={frequency:({winter:70,christmas:85,newyear:85,winterSnowball:70,winterVillage:55,winterSauna:45,summerLake:35}[k]??55),duration:({christmas:60,newyear:45,winterSauna:45}[k]??40)});
+ let cfg;try{cfg=JSON.parse(localStorage.getItem(KEY)||'null')||JSON.parse(JSON.stringify(defs));cfg.worlds=cfg.worlds||{};Object.keys(defs.worlds).forEach(k=>cfg.worlds[k]=Object.assign({},defs.worlds[k],cfg.worlds[k]||{}));}catch(e){cfg=JSON.parse(JSON.stringify(defs))}
+ const easter=(Y)=>{const a=Y%19,b=Math.floor(Y/100),c=Y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),day=(h+l-7*m+114)%31+1;return new Date(Y,mo-1,day)};
+ const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+ const dayStart=d=>new Date(d.getFullYear(),d.getMonth(),d.getDate());
+ const between=(d,a,b)=>dayStart(d)>=dayStart(a)&&dayStart(d)<=dayStart(b);
+ function getHoliday(d){
+  const y=d.getFullYear(),E=easter(y), dec=d.getMonth()===11, jan=d.getMonth()===0;
+  // Zeiträume mit höherer Priorität zuerst, damit Nikolaus und die Weihnachtstage
+  // nicht von einer allgemeinen Advents-/Weihnachtsperiode verschluckt werden.
+  if((dec&&d.getDate()===31)||(jan&&d.getDate()<=3))return {key:'newyear',name:'Silvester- und Neujahrswelt'};
+  if(dec&&d.getDate()>=24&&d.getDate()<=30)return {key:'christmas2',name:'Weihnachtsfeiertage'};
+  if(dec&&d.getDate()===6)return {key:'nikolaus',name:'Nikolaus'};
+  if(dec&&d.getDate()>=1&&d.getDate()<=23)return {key:'christmas',name:'Advents- und Weihnachtswelt'};
+  if(between(d,plus(E,-2),plus(E,-2)))return {key:'goodfriday',name:'Karfreitag'};
+  if(between(d,plus(E,-1),plus(E,1)))return {key:'easter',name:'Osterwelt'};
+  if(between(d,plus(E,48),plus(E,50)))return {key:'pentecost',name:'Pfingstwelt'};
+  const secondSundayMay=new Date(y,4,1);secondSundayMay.setDate(1+((7-secondSundayMay.getDay())%7)+7);
+  const fixed=[['mayday',new Date(y,4,1),'Tag der Arbeit'],['mothersday',secondSundayMay,'Muttertag'],['martin',new Date(y,10,11),'Martinstag'],['unity',new Date(y,9,3),'Tag der Deutschen Einheit'],['reformation',new Date(y,9,31),'Reformationstag'],['halloween',new Date(y,9,31),'Halloween']];
+  const movable=[['ascension',plus(E,39),'Christi Himmelfahrt'],['carnival',plus(E,-48),'Rosenmontag']];
+  for(const [k,date,label] of [...fixed,...movable])if(between(d,date,date))return {key:k,name:label};
+  return null;
  }
+ function season(d){const m=d.getMonth();return m>=2&&m<=4?'spring':m>=5&&m<=7?'summer':m>=8&&m<=10?'autumn':'winter'};
+ const motifs={spring:['🌷','🦋','🐝','🌱','🌼','🐞'],summer:['☀️','🌻','🦋','🏖️','🌊','🐦'],autumn:['🍂','🍁','🌰','🦔','🍄','🦊'],winter:['❄️','⛄','🛷','🦌','🌨️','🌲'],winterSnowball:['🧝‍♂️','❄️','☃️','🥶','⛄','🧝‍♀️'],winterVillage:['🏘️','🎄','🕯️','🛷','❄️','🏠'],winterSauna:['♨️','🧖‍♂️','🪵','🛁','❄️','🧖‍♀️'],summerLake:['🌳','🏞️','🌊','🩱','☀️','🛶'],christmas:['🎅','🦌','🛷','🎄','🎁','🧝'],newyear:['🎆','🎇','🎉','🥂','✨','🎊'],easter:['🐣','🐰','🥚','🌷','🐇','🌼'],carnival:['🎭','🎊','🎉','🎈','🎺'],mayday:['🌼','🌿','🌞','🌷'],ascension:['🌤️','🌳','🕊️','🌼'],pentecost:['🌺','🌿','🕊️','🌸'],unity:['🇩🇪','🎉','🌟','🕊️'],reformation:['📜','🕯️','🍂','📖'],halloween:['🎃','🦇','👻','🕸️','🦉'],nikolaus:['🎅','🥾','🍫','⭐','🎁'],goodfriday:['🕯️','🌿','🕊️','🌄'],christmas2:['🎄','⭐','🎁','🕯️','❄️'],mothersday:['💐','🌷','❤️','🌼'],martin:['🏮','🐴','🔥','⭐','🧣']};
+ const captions={spring:'Blüten, Schmetterlinge und erwachende Natur',summer:'Sonnige Landschaft, Wasser und Sommeraktivitäten',autumn:'Bunte Wälder, Ernte und Waldtiere',winter:'Schnee, Eis und wechselnde Wintergeschichten',winterSnowball:'Wichtel und Kinder spielen Schneeballschlacht, ducken sich und werfen zurück',winterVillage:'Verschneites Dorf, Rodeln, Schlitten und Schneemannbauen',winterSauna:'Erwachsenen-Saunabereich: finnischer Aufguss, Tauchbecken, Schneebad, Banja und Ruhezone',summerLake:'Separater Naturbadesee: Schwimmen, Baden und Entspannen',christmas:'Weihnachtsmann, Rudi, Schlitten, Wichtel und winterliche Geschichten',newyear:'Silvester und Neujahr – Jahreswechsel-Feuerwerk',easter:'Osterhasen, Ostereiersuche und Frühlingsgeschichten',carnival:'Karnevalsumzug und bunte Kostüme',mayday:'Frühlingsfest zum Tag der Arbeit',ascension:'Himmelfahrt in der Natur',pentecost:'Pfingstliche Frühlingsszenerie',unity:'Tag der Deutschen Einheit',reformation:'Reformationstag – herbstliche Lichter und Geschichten',halloween:'Kürbisse, Laternen und freundliche Gruselgestalten',nikolaus:'Nikolaus, Stiefel und kleine Überraschungen',goodfriday:'Ruhige Karfreitagsszene',christmas2:'Weihnachtliche Festtage',mothersday:'Blumen, kleine Überraschungen und ein liebevoller Muttertag',martin:'Laternenumzug, Martinsfeuer und die Geschichte vom Teilen'};
+ function choose(){const now=new Date(),h=getHoliday(now),s=season(now);let key=h?.key||s;if(h&&h.key==='reformation'&&now.getMonth()===9&&now.getDate()===31){const rf=cfg.worlds.reformation.frequency||0,hf=cfg.worlds.halloween.frequency||0;if(rf===0&&hf>0)key='halloween';else if(hf===0)key='reformation';else{const slot=Math.max(1,Math.min(cfg.worlds.reformation.duration||30,cfg.worlds.halloween.duration||30));key=Math.floor(now.getHours()*60/slot)%2===0?'reformation':'halloween'}}
+  if(!h&&s==='winter'){const variants=['winterSnowball','winterVillage','winterSauna'];const cycle=Math.floor(Date.now()/60000/Math.max(1,cfg.worlds.winter.duration));const eligible=variants.filter(k=>cfg.worlds[k].frequency>0);if(eligible.length&&cycle%Math.max(1,Math.round(100/Math.max(1,Math.max(...eligible.map(k=>cfg.worlds[k].frequency)))))===0)key=eligible[Math.floor(cycle/Math.max(1,Math.round(100/Math.max(...eligible.map(k=>cfg.worlds[k].frequency)))))%eligible.length];}
+  if(!h&&s==='summer'&&cfg.worlds.summerLake.frequency>0){const c=Math.floor(Date.now()/60000/Math.max(1,cfg.worlds.summerLake.duration));if(c%Math.max(1,Math.round(100/cfg.worlds.summerLake.frequency))===0)key='summerLake';}
+  if(cfg.worlds[key]&&cfg.worlds[key].frequency===0)key=s;
+  // Feiertagsfenster bleiben kalendergeführt; 0 % deaktiviert nur die jeweilige Szene.
+  // Der Fallback ist immer die laufende Jahreszeit.
+  if(!motifs[key])key=s;
+  return {key,season:s,holiday:h,now};
+ }
+ let activeKey='',lastRender=0;
+ function render(){const data=choose();if(data.key===activeKey&&Date.now()-lastRender<30000)return;activeKey=data.key;lastRender=Date.now();host.hidden=false;host.innerHTML='';host.style.opacity=String(Math.max(0,Math.min(1,cfg.opacity/100)));host.style.filter=`brightness(${Math.max(.25,cfg.brightness/100)})`;
+  const badge=document.createElement('div');badge.className='nl-world-label';badge.textContent='🌍 '+(names[data.key]||names[data.season])+' · automatisch';host.append(badge);
+  const stage=document.createElement('div');stage.className='nl-world-stage';stage.setAttribute('aria-hidden','true');host.append(stage);
+  const arr=motifs[data.key]||motifs[data.season];arr.forEach((v,i)=>{const el=document.createElement('span');el.className='nl-world-motif';el.textContent=v;el.style.left=(5+i*17)+'%';el.style.animationDelay=(i*.7)+'s';el.style.animationDuration=(4.5+i*.35)+'s';stage.append(el)});
+  const caption=document.createElement('div');caption.className='nl-world-caption';caption.textContent=captions[data.key]||captions[data.season];stage.append(caption);
+  if(data.key==='newyear')startNewYearWatcher();
+ }
+ let nyWatcherStarted=false,nyFireworksDone=false;
+ function startNewYearWatcher(){if(nyWatcherStarted)return;nyWatcherStarted=true;const check=()=>{const n=new Date();if(n.getFullYear()===2027&&n.getMonth()===0&&n.getDate()===1&&n.getHours()===0&&n.getMinutes()===0&&n.getSeconds()<=2&&!nyFireworksDone&&!sessionStorage.getItem('nlNY27')){nyFireworksDone=true;sessionStorage.setItem('nlNY27','1');const stage=host.querySelector('.nl-world-stage');if(stage){const fw=document.createElement('div');fw.className='nl-world-fireworks';fw.textContent='🎆 ✨ 🎇 ✨ 🎆';stage.append(fw);window.dispatchEvent(new CustomEvent('nl-newyear-fireworks',{detail:{duration:40000}}));setTimeout(()=>fw.remove(),40000)}}};check();setInterval(check,250)}
+ const style=document.createElement('style');style.textContent=`#seasonWorld{z-index:3;pointer-events:none}.nl-world-label{position:absolute;top:30px;left:50%;transform:translateX(-50%);padding:6px 12px;border-radius:20px;background:#10283dcc;color:white;font:700 12px system-ui;white-space:nowrap;box-shadow:0 2px 12px #0004}.nl-world-stage{position:absolute;inset:0;overflow:hidden}.nl-world-motif{position:absolute;bottom:4%;font-size:clamp(24px,5vw,52px);filter:drop-shadow(0 3px 4px #0005);animation:nlWorldFloat 5s ease-in-out infinite alternate}.nl-world-caption{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);max-width:90%;padding:7px 12px;border-radius:12px;background:#10283dbb;color:white;font:600 12px system-ui;text-align:center}.nl-world-fireworks{position:absolute;top:25%;left:50%;transform:translateX(-50%);font-size:clamp(30px,8vw,70px);animation:nlWorldBurst 1s ease-in-out infinite alternate}@keyframes nlWorldFloat{to{transform:translateY(-28px) rotate(9deg)}}@keyframes nlWorldBurst{to{transform:translateX(-50%) scale(1.25);filter:brightness(1.7)}}`;document.head.append(style);
+ // Admin-Steuerung: sämtliche Jahreszeiten und Sonderwelten, lokal gespeichert.
+ const root=document.getElementById('seasonAdminControls');if(root){root.innerHTML='';const group=(title)=>{const box=document.createElement('div');box.className='season-admin-group';const h=document.createElement('h4');h.textContent=title;box.append(h);root.append(box);return box};
+  function slider(box,key,label,field,max=100,unit=' %'){const wrap=document.createElement('div');wrap.className='season-admin-row';const l=document.createElement('label');l.textContent=label;const inp=document.createElement('input');inp.type='range';inp.min='0';inp.max=String(max);inp.step=field==='duration'?'5':'5';inp.value=cfg.worlds[key][field];const out=document.createElement('output');out.textContent=inp.value+unit;inp.addEventListener('input',()=>{cfg.worlds[key][field]=+inp.value;out.textContent=inp.value+unit;save()});wrap.append(l,inp,out);box.append(wrap)}
+  const a=group('🌍 Jahreszeiten – Häufigkeit und Szenendauer');['spring','summer','autumn','winter'].forEach(k=>{const h=document.createElement('h4');h.style.marginTop='12px';h.textContent=names[k];a.append(h);slider(a,k,'Häufigkeit','frequency');slider(a,k,'Szenendauer','duration',120,' Min')});
+  const b=group('❄️ Winter- und Sommer-Sonderbereiche');['winterSnowball','winterVillage','winterSauna','summerLake'].forEach(k=>{const h=document.createElement('h4');h.style.marginTop='12px';h.textContent=names[k];b.append(h);slider(b,k,'Häufigkeit','frequency');slider(b,k,'Szenendauer','duration',120,' Min')});
+  const c=group('🎉 Feiertags- und Sonderwelten');['christmas','newyear','easter','carnival','mayday','ascension','pentecost','unity','reformation','halloween','nikolaus','goodfriday','christmas2','mothersday','martin'].forEach(k=>{const h=document.createElement('h4');h.style.marginTop='12px';h.textContent=names[k];c.append(h);slider(c,k,'Häufigkeit','frequency');slider(c,k,'Szenendauer','duration',120,' Min')});
+ }
+ const master=document.getElementById('seasonMaster'),opacity=document.getElementById('seasonOpacity'),brightness=document.getElementById('seasonBrightness');
+ [[master,'master','seasonMasterOut'],[opacity,'opacity','seasonOpacityOut'],[brightness,'brightness','seasonBrightnessOut']].forEach(([el,k,outId])=>{if(!el)return;el.value=cfg[k];const out=document.getElementById(outId);if(out)out.textContent=cfg[k]+' %';el.addEventListener('input',()=>{cfg[k]=+el.value;if(out)out.textContent=el.value+' %';save()})});
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(cfg));const n=document.getElementById('seasonAdminSaved');if(n)n.textContent='Gespeichert · '+new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});host.dataset.sceneIntensity=String(cfg.master/100);render()}catch(e){const n=document.getElementById('seasonAdminSaved');if(n)n.textContent='Speichern nicht möglich – Gerätespeicher prüfen.'}}
+ const reset=document.getElementById('seasonAdminReset');if(reset)reset.addEventListener('click',()=>{cfg=JSON.parse(JSON.stringify(defs));save();location.reload()});
+ render();setInterval(render,15000);
 })();
-
 render();initWeatherModerator();weatherPreload();weatherReport('startup');reminderCheck();birthdayReminderCheck();if(getDueReminderAlerts().length){startReminderFireworks(false);showReminderToast(getDueReminderAlerts()[getDueReminderAlerts().length-1])}updateReminderNav();applyLanguage(currentLanguage);requestAnimationFrame(()=>{const picker=document.getElementById('shift-plan-picker');if(picker){const y=picker.getBoundingClientRect().top+window.scrollY-10;window.scrollTo({top:Math.max(0,y),left:0,behavior:'auto'});}});checkIncomingShare();
 </script>
-</body></html>
+
+<style id="nlWinterWorldStyles">
+/* Die alte 2D-Winterillustration bleibt als Rückfallcode erhalten, wird aber nicht mehr als zweite Welt angeboten. */
+#nlWinterLaunch,#nlWinterWorld{display:none!important}
+
+#nlWinterLaunch{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:9998;border:1px solid rgba(255,255,255,.55);border-radius:999px;padding:12px 17px;background:linear-gradient(135deg,#164b70,#1c7890);color:#fff;font-weight:800;font-size:15px;box-shadow:0 8px 26px #001c3680;cursor:pointer}
+#nlWinterWorld{position:fixed;inset:0;z-index:99999;background:#071727;color:#fff;display:none;font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+#nlWinterWorld.open{display:block}
+#nlWinterWorld canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#nlWinterHud{position:absolute;left:0;right:0;top:0;padding:calc(12px + env(safe-area-inset-top)) 14px 12px;display:flex;align-items:center;gap:10px;justify-content:space-between;background:linear-gradient(#061523c9,transparent);pointer-events:none}
+#nlWinterHud strong{font-size:clamp(16px,3vw,23px);text-shadow:0 2px 8px #000}
+#nlWinterHud small{display:block;color:#d9edf7;font-size:12px;margin-top:3px}
+#nlWinterControls{position:absolute;left:0;right:0;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 10px}
+#nlWinterControls button,#nlWinterClose{border:1px solid #ffffff70;border-radius:999px;background:#0b2949d9;color:white;padding:10px 15px;font-weight:700;font-size:14px;box-shadow:0 3px 12px #0006}
+#nlWinterClose{pointer-events:auto;background:#ffffff20;font-size:20px;padding:6px 13px}
+#nlWinterCaption{position:absolute;bottom:76px;left:50%;transform:translateX(-50%);width:max-content;max-width:90%;text-align:center;background:#061a2bc9;border:1px solid #ffffff30;border-radius:18px;padding:8px 14px;font-size:13px;color:#f4fbff}
+@media(max-width:520px){#nlWinterLaunch{right:10px;bottom:calc(12px + env(safe-area-inset-bottom));font-size:13px;padding:10px 13px}#nlWinterCaption{bottom:116px;font-size:12px}}
+</style>
+<button id="nlWinterLaunch" type="button" aria-label="Winterwelt live öffnen">❄️ Winter-Illustration (2D)</button>
+<section id="nlWinterWorld" aria-label="Nordland Winterillustration in 2D" role="dialog" aria-modal="true">
+ <canvas id="nlWinterCanvas"></canvas>
+ <div id="nlWinterHud"><div><strong>❄️ Nordland – Winterabenteuer</strong><small>2D-Canvas-Illustration · Schneeballschlacht im Zauberwald</small></div><button id="nlWinterClose" type="button" aria-label="Winterwelt schließen">✕</button></div>
+ <div id="nlWinterCaption">Die Kinder und Wichtel liefern sich eine fröhliche Schneeballschlacht!</div>
+ <div id="nlWinterControls"><button id="nlWinterPause" type="button">Ⅱ Pause</button><button id="nlWinterNext" type="button">⟳ Szene wechseln</button><button id="nlWinterThrow" type="button">❄ Schneeball werfen</button></div>
+</section>
+<script id="nlWinterWorldScript">
+(()=>{
+ const panel=document.getElementById('nlWinterWorld'), launch=document.getElementById('nlWinterLaunch'), canvas=document.getElementById('nlWinterCanvas');
+ if(!panel||!launch||!canvas) return;
+ const ctx=canvas.getContext('2d',{alpha:false}); let w=0,h=0,dpr=1,raf=0,last=0,elapsed=0,paused=false,scene=0,throwPulse=0,snow=[];
+ const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ function resize(){dpr=Math.min(window.devicePixelRatio||1,1.7);w=innerWidth;h=innerHeight;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);snow=Array.from({length:Math.min(150,Math.round(w*h/6500))},()=>({x:Math.random()*w,y:Math.random()*h,z:.4+Math.random()*.9,r:.7+Math.random()*2.2,v:12+Math.random()*35}))}
+ addEventListener('resize',resize,{passive:true});resize();
+ const mix=(a,b,t)=>a+(b-a)*t;
+ function path(points,fill,stroke=null,lw=1){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=lw;ctx.strokeStyle=stroke;ctx.stroke()}}
+ function ellipse(x,y,rx,ry,fill,stroke=null){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1.2;ctx.stroke()}}
+ function line(x1,y1,x2,y2,color,width){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.strokeStyle=color;ctx.lineWidth=width;ctx.lineCap='round';ctx.stroke()}
+ function background(){let g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,'#102d50');g.addColorStop(.48,'#678eae');g.addColorStop(1,'#e7f2f7');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+  ellipse(w*.78,h*.18,Math.min(w,h)*.07,Math.min(w,h)*.07,'#fff4d9');
+  for(let i=0;i<8;i++){let x=i*w/7-w*.08,y=h*(.38+(i%3)*.035);path([[x-w*.2,y+h*.22],[x,y-h*.13],[x+w*.22,y+h*.22]],i%2?'#a9c5d5':'#c3d6df')}
+  path([[0,h*.57],[w*.2,h*.42],[w*.42,h*.58],[w*.66,h*.43],[w,h*.57],[w,h],[0,h]],'#d9e8ef');
+  // forest depth layers
+  for(let layer=0;layer<3;layer++){let base=h*(.65+layer*.085), count=Math.ceil(w/85)+2;for(let i=0;i<count;i++){let x=i*95-(elapsed* (layer+1)*5%95),sz=(.38+layer*.23)*Math.min(w,h)*.18;tree(x,base,sz,layer)}}
+  // cabin
+  let cx=w*.78,cy=h*.56,cw=Math.min(w*.2,190),ch=cw*.55;ctx.fillStyle='#704b3a';ctx.fillRect(cx-cw/2,cy-ch*.45,cw,ch*.7);path([[cx-cw*.6,cy-ch*.45],[cx,cy-ch*1.05],[cx+cw*.6,cy-ch*.45]],'#563b36');ctx.fillStyle='#ffd98b';ctx.fillRect(cx-cw*.3,cy-ch*.28,cw*.18,ch*.25);ctx.fillRect(cx+cw*.12,cy-ch*.28,cw*.18,ch*.25);ctx.fillStyle='#fff';ctx.fillRect(cx-cw*.52,cy-ch*.5,cw*1.04,7);
+ }
+ function tree(x,y,s,layer){let shade=['#21465a','#1a3e50','#143447'][layer];ctx.fillStyle='#604c43';ctx.fillRect(x-s*.06,y-s*.12,s*.12,s*.42);path([[x,y-s],[x-s*.43,y-s*.22],[x+s*.43,y-s*.22]],shade);path([[x,y-s*.72],[x-s*.35,y-s*.02],[x+s*.35,y-s*.02]],shade);path([[x,y-s*.43],[x-s*.27,y+s*.12],[x+s*.27,y+s*.12]],shade);line(x-s*.27,y-s*.23,x,y-s*.88,'#b9d1da',Math.max(1,s*.025))}
+ function person(x,y,scale,kind,phase,action){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);let elf=kind==='elf',coat=elf?'#b52f45':kind==='girl'?'#9b4c83':'#24678e',trim=elf?'#f0d7a0':'#e8f3f6';let bob=Math.sin(phase*2.2)*2.5,step=Math.sin(phase*3.4),arm=Math.sin(phase*3.1+(action?1:0))*0.55,crouch=action&&Math.sin(phase*1.7)>.72?7:0;
+  // cast shadow and lively walk cycle
+  ellipse(0,5,34+Math.abs(step)*3,8,'#7895a45c');
+  // legs and boots move independently for a visible walking/running cycle
+  let legA=step*9,legB=-step*9;
+  line(-10,-35+crouch,-13+legA,-5,'#263847',12);line(10,-35+crouch,14+legB,-5,'#263847',12);ellipse(-17+legA,-3,11,5,'#26313b');ellipse(17+legB,-3,11,5,'#26313b');
+  // coat silhouette with shading
+  path([[-22,-91],[-30,-73],[-25,-35],[-16,-24],[17,-24],[27,-40],[25,-74],[17,-91]],coat,'#152c3b',1.5);
+  let cg=ctx.createLinearGradient(-24,0,25,0);cg.addColorStop(0,'#0005');cg.addColorStop(.48,'#ffffff25');cg.addColorStop(1,'#0004');path([[-22,-91],[-30,-73],[-25,-35],[-16,-24],[17,-24],[27,-40],[25,-74],[17,-91]],cg);
+  line(0,-88,0,-29,trim,2);ellipse(0,-72,3,3,trim);ellipse(0,-57,3,3,trim);ellipse(0,-42,3,3,trim);
+  // scarf
+  path([[-13,-91],[13,-91],[10,-80],[-10,-80]],trim);path([[7,-83],[16,-78],[12,-53],[5,-55]],trim);
+  // arms, hands
+  ctx.save();ctx.translate(-23,-78+crouch);ctx.rotate(-.25-arm*.35);line(0,0,-7,26,coat,12);line(-7,26,-11,42,trim,10);ellipse(-11,43,6,6,elf?'#e4b98e':'#d7a887');ctx.restore();
+  ctx.save();ctx.translate(23,-78+crouch);ctx.rotate(action?(-1.05+Math.sin(phase*4)*.22):(.25+arm));line(0,0,8,24,coat,12);line(8,24,13,39,trim,10);ellipse(13,40,6,6,elf?'#e4b98e':'#d7a887');if(action){ellipse(14,29,6,6,'#fff');}ctx.restore();
+  // neck and face
+  ctx.fillStyle=elf?'#e6b88e':'#d9a985';ctx.fillRect(-6,-103,12,16);ellipse(0,-119+bob+crouch,19,23,elf?'#edc39a':kind==='girl'?'#e7b995':'#d9a985','#6c5148');
+  // hair framing
+  if(!elf){ellipse(-16,-124+bob,7,17,kind==='girl'?'#4b3029':'#49362d');ellipse(16,-124+bob,7,17,kind==='girl'?'#4b3029':'#49362d')}
+  ellipse(-7,-121+bob+crouch,2.1,2.8,'#26323a');ellipse(7,-121+bob+crouch,2.1,2.8,'#26323a');line(-4,-110+bob+crouch,4,-110+bob+crouch,'#a85e59',1.6);ctx.beginPath();ctx.arc(0,-108+bob,5,.15,Math.PI-.15);ctx.strokeStyle='#8c4744';ctx.lineWidth=1.8;ctx.stroke();
+  // hat
+  if(elf){path([[-19,-134+bob],[0,-160+bob],[19,-134+bob]],'#c33c4c');ellipse(0,-159+bob,4,4,'#fff');}else{ellipse(0,-139+bob,20,9,kind==='girl'?'#9b4c83':'#23698e');ctx.fillStyle=trim;ctx.fillRect(-18,-139+bob,36,5);ellipse(0,-146+bob,4,4,trim)}
+  // cheeks
+  ellipse(-12,-112+bob+crouch,4,2.5,'#d98279aa');ellipse(12,-112+bob+crouch,4,2.5,'#d98279aa');ctx.restore();
+ }
+ function snowball(x,y,r){let g=ctx.createRadialGradient(x-r*.35,y-r*.4,1,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(1,'#a9cbdc');ellipse(x,y,r,r,g,'#f5fcff')}
+ function draw(t){if(!panel.classList.contains('open'))return;let dt=Math.min(.04,(t-last)/1000||0);last=t;if(!paused&&!reduced)elapsed+=dt;ctx.clearRect(0,0,w,h);background();
+  // distant drifting mist gives the landscape additional depth
+  for(let i=0;i<4;i++){let mx=((i*.31+elapsed*.006)%1.3-.15)*w;ellipse(mx,h*(.58+i*.045),w*.13,h*.018,'#ffffff18')}
+  // snow mounds foreground
+  ellipse(w*.2,h*.9,w*.34,h*.12,'#f5fbff');ellipse(w*.72,h*.91,w*.4,h*.13,'#fff');
+  let ground=h*.83;let base=Math.min(w,h)/600;
+  let p1={x:w*.31+Math.sin(elapsed*.8)*w*.025,y:ground};let p2={x:w*.47+Math.sin(elapsed*.75+2)*w*.018,y:ground+8};let p3={x:w*.59+Math.sin(elapsed*.7+4)*w*.02,y:ground+3};let pe={x:w*.43+Math.sin(elapsed*.6+1)*w*.02,y:ground-7};
+  person(p1.x,p1.y,base*1.1,'boy',elapsed,Math.sin(elapsed*1.7)>.55);person(p2.x,p2.y,base*1.02,'girl',elapsed+2,false);person(p3.x,p3.y,base*.96,'elf',elapsed+4,Math.sin(elapsed*1.9)>.3);person(pe.x,pe.y,base*.9,'elf',elapsed+1,false);
+  // little snowman beside the cabin, with scarf and coal buttons
+  let smx=w*.88,smy=h*.82;ellipse(smx,smy-17,17,17,'#f9fdff','#b6cbd6');ellipse(smx,smy-43,12,12,'#fff','#b6cbd6');ellipse(smx-4,smy-45,1.8,2,'#263746');ellipse(smx+4,smy-45,1.8,2,'#263746');path([[smx,smy-41],[smx+12,smy-38],[smx,smy-36]],'#df8b43');line(smx-10,smy-30,smx+10,smy-30,'#b83b48',4);
+  // moving snowballs, looping throw arcs
+  for(let i=0;i<3;i++){let phase=(elapsed*.42+i*.34)%1;let sx=mix(p1.x+20,p3.x-18,phase),sy=ground-95-Math.sin(phase*Math.PI)*h*.16;snowball(sx,sy,5+base*2)}
+  if(throwPulse>0){let q=1-throwPulse;snowball(mix(w*.35,w*.65,q),h*.58-Math.sin(q*Math.PI)*h*.2,8);throwPulse-=dt*.8}
+  // drifting flakes
+  for(const f of snow){if(!paused){f.y+=f.v*dt*f.z;f.x+=Math.sin(elapsed+f.y*.01)*8*dt;if(f.y>h+5){f.y=-5;f.x=Math.random()*w}}ellipse(f.x,f.y,f.r*f.z,f.r*f.z,'#ffffffc9')}
+  raf=requestAnimationFrame(draw)
+ }
+ function open(){panel.classList.add('open');launch.style.display='none';paused=false;last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(draw)}
+ function close(){panel.classList.remove('open');launch.style.display='block';cancelAnimationFrame(raf)}
+ launch.addEventListener('click',open);document.getElementById('nlWinterClose').addEventListener('click',close);
+ document.getElementById('nlWinterPause').addEventListener('click',e=>{paused=!paused;e.currentTarget.textContent=paused?'▶ Weiter':'Ⅱ Pause';if(!paused){last=performance.now();raf=requestAnimationFrame(draw)}});
+ document.getElementById('nlWinterNext').addEventListener('click',()=>{scene=(scene+1)%3;document.getElementById('nlWinterCaption').textContent=['Die Kinder und Wichtel liefern sich eine fröhliche Schneeballschlacht!','Ein Wichtel duckt sich hinter dem Schneehaufen – gleich kommt der Rückwurf!','Alle sammeln neue Schneebälle und starten die nächste Runde!'][scene];elapsed+=1.4});
+ document.getElementById('nlWinterThrow').addEventListener('click',()=>{throwPulse=1.2;document.getElementById('nlWinterCaption').textContent='Wurf! Der Schneeball fliegt quer durch den Winterwald!'});
+ addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('open'))close()});
+})();
+</script>
+
+<script type="module" id="nlProcedural3DWorld">
+// Prozedurale Echtzeit-3D-Szenen. Three.js wird nur für die 3D-Ansicht nachgeladen.
+(async()=>{
+ const host=document.getElementById('seasonWorld'); if(!host)return;
+ let THREE; try{THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js')}catch(e){host.dataset.threeStatus='offline';host.dataset.threeError=String(e&&e.message||e);return}
+ const {Scene,PerspectiveCamera,WebGLRenderer,Color,Fog,HemisphereLight,DirectionalLight,Group,Mesh,MeshStandardMaterial,PlaneGeometry,BoxGeometry,CylinderGeometry,SphereGeometry,ConeGeometry,TorusGeometry,Vector3,Clock}=THREE;
+ const scene=new Scene();scene.background=new Color('#b9d9ee');scene.fog=new Fog('#b9d9ee',24,75);
+ const camera=new PerspectiveCamera(43,1,.1,150);camera.position.set(13,10,19);camera.lookAt(0,1,0);
+ let renderer;try{renderer=new WebGLRenderer({antialias:true,alpha:true})}catch(e){host.dataset.threeStatus='webgl-unavailable';return}renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.35));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.domElement.className='nl-true3d-canvas';renderer.domElement.setAttribute('aria-label','Animierte 3D-Jahreszeitenwelt');host.prepend(renderer.domElement);
+ const hemi=new HemisphereLight(0xe8f5ff,0x59634a,2.1);scene.add(hemi);const sun=new DirectionalLight(0xfff0d7,2.6);sun.position.set(-8,16,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+ const root=new Group();scene.add(root);const clock=new Clock();let current='',snow=[],actors=[],balls=[],trees=[],sceneMaterials=[],whisks=[],specials=[],fireworkParticles=[];let trackSceneMaterials=false,fireworksUntil=0;
+ const mat=(c,r=.85,m=0)=>{const v=new MeshStandardMaterial({color:c,roughness:r,metalness:m});if(trackSceneMaterials)sceneMaterials.push(v);return v};
+ const mats={grass:mat('#668b4c'),snow:mat('#eaf4fb'),wood:mat('#795039'),darkwood:mat('#493126'),water:mat('#4ca9c8',.22,.15),ice:mat('#a8dce8',.25),leaf:mat('#397747'),autumn:mat('#bd682e'),trunk:mat('#65432c'),roof:mat('#493b37'),red:mat('#b64236'),blue:mat('#416d9a'),gold:mat('#e7b64f'),skin:mat('#d6a17e'),coat:mat('#365b83'),towel:mat('#eee7d9')};
+ function add(g,x,y,z,sx=1,sy=1,sz=1,ma){const o=new Mesh(g,ma);o.position.set(x,y,z);o.scale.set(sx,sy,sz);o.castShadow=true;o.receiveShadow=true;root.add(o);return o}
+ function box(x,y,z,sx,sy,sz,ma){return add(new BoxGeometry(sx,sy,sz),x,y,z,1,1,1,ma)}
+ function ball(x,y,z,r,ma){return add(new SphereGeometry(r,12,10),x,y,z,1,1,1,ma)}
+ function tree(x,z,leafmat){const t=new Group();t.position.set(x,0,z);root.add(t);const trunkMesh=new Mesh(new CylinderGeometry(.12,.2,1.5,7),mats.trunk);trunkMesh.position.y=.75;trunkMesh.castShadow=true;t.add(trunkMesh);for(let i=0;i<3;i++){const c=new Mesh(new ConeGeometry(1.05-i*.17,1.8,7),leafmat);c.position.y=1.6+i*.72;c.castShadow=true;t.add(c)}trees.push(t)}
+ function person(x,z,coat=t=>t){const p=new Group();p.position.set(x,0,z);root.add(p);const torso=new Mesh(new CylinderGeometry(.27,.34,.9,9),coat);torso.position.y=1.18;p.add(torso);const head=new Mesh(new SphereGeometry(.24,12,10),mats.skin);head.position.y=1.83;p.add(head);for(const dx of [-.14,.14]){const leg=new Mesh(new CylinderGeometry(.09,.11,.65,7),mats.blue);leg.position.set(dx,.42,0);p.add(leg)}const arm=new Mesh(new CylinderGeometry(.08,.1,.7,7),coat);arm.position.set(.35,1.25,0);arm.rotation.z=-.55;p.add(arm);actors.push({mesh:p,phase:Math.random()*6,arm});return p}
+ function saunaGuest(x,z,pose=0){
+  // Erwachsene, nicht-sexualisierte Naturkörper in der textilfreien Sauna- und FKK-Zone.
+  const g=new Group();g.position.set(x,0,z);root.add(g);const skin=mat('#d6a17e',.9);
+  const torso=new Mesh(new SphereGeometry(.31,14,12),skin);torso.position.y=1.18;torso.scale.set(.82,1.55,.62);g.add(torso);
+  const neck=new Mesh(new CylinderGeometry(.105,.13,.22,10),skin);neck.position.y=1.72;g.add(neck);
+  const head=new Mesh(new SphereGeometry(.22,14,12),skin);head.position.y=1.94;g.add(head);
+  for(const dx of [-.14,.14]){const leg=new Mesh(new CylinderGeometry(.105,.13,.72,10),skin);leg.position.set(dx,.43,0);g.add(leg);const foot=new Mesh(new SphereGeometry(.13,10,8),skin);foot.position.set(dx,.08,.08);foot.scale.set(1.35,.55,1.8);g.add(foot)}
+  const arms=[];for(const dx of [-1,1]){const pivot=new Group();pivot.position.set(dx*.25,1.48,0);g.add(pivot);const arm=new Mesh(new CylinderGeometry(.075,.105,.62,10),skin);arm.position.set(dx*.08,-.29,0);arm.rotation.z=dx*.12;pivot.add(arm);const hand=new Mesh(new SphereGeometry(.09,10,8),skin);hand.position.set(dx*.15,-.61,0);pivot.add(hand);arms.push(pivot)}
+  actors.push({mesh:g,phase:Math.random()*6,arm:arms[pose%2]});return g;
+}
+function clear(){for(const o of [...root.children]){root.remove(o);o.traverse?.(n=>{if(n.geometry)n.geometry.dispose()})}for(const m of sceneMaterials)m.dispose();sceneMaterials=[];snow=[];actors=[];balls=[];trees=[];whisks=[];specials=[];fireworkParticles=[];trackSceneMaterials=true}
+ function ground(color){const g=new Mesh(new PlaneGeometry(80,80),mat(color));g.rotation.x=-Math.PI/2;g.position.y=-.08;g.receiveShadow=true;root.add(g)}
+ function cabin(x,z){box(x,1.25,z,4.6,2.5,3.3,mats.wood);const roof=add(new ConeGeometry(3.2,1.5,4),x,3.1,z,1,1,1,mats.roof);roof.rotation.y=Math.PI/4;box(x,1,z+1.68,.9,1.8,.12,mats.darkwood);for(let i=0;i<3;i++)box(x-1.25+i*1.25,1.65,z+1.7,.55,.5,.1,mat('#b9d8e6',.3));}
+ function pool(x,z,w,d){box(x,.05,z,w,.18,d,mat('#777f83'));const water=add(new BoxGeometry(w-.25,.12,d-.25),x,.17,z,1,1,1,mats.water);water.userData.water=true;}
+ function sauna(){
+  // Finnischer Saunagarten: Saunahaus, Holzterrasse, zwei Wasserbecken und Ruhezone.
+  box(-1,.02,1,17,.16,13,mats.wood);cabin(-5,-1);
+  // Sichtbarer Saunaofen und Steine hinter der Glasfront.
+  box(-5,.75,.1,.75,1.15,.72,mat('#34383b',.55));for(let i=0;i<11;i++)ball(-5.3+(i%4)*.19,1.38+Math.floor(i/4)*.12,-.12+((i*7)%3)*.13,.12,mat('#aaa9a1'));
+  // Kalt-Tauchbecken und größeres Abkühlbecken mit umlaufendem Rand.
+  pool(-5,3.7,3.5,2.7);pool(2,3.7,4.8,3.2);box(2,.31,3.7,5.25,.25,3.65,mats.wood);
+  // Treppe, Handlauf, Liegen und Ruhebänke.
+  for(let i=0;i<3;i++)box(-2.8+i*.55,.18+i*.12,2.1,.52,.2,.9,mats.wood);
+  for(let i=0;i<3;i++){box(5.1,.48,-2+i*1.35,2.2,.22,.72,mats.darkwood);box(5.1,.88,-2+i*1.35,2.2,.65,.16,mats.wood)}
+  // Traditioneller Birkenzweig-Aufguss als sichtbares Ritualobjekt.
+  const whisk=new Group();whisk.position.set(-2.5,1.15,-2.8);root.add(whisk);whisks.push(whisk);const stem=new Mesh(new CylinderGeometry(.035,.05,1.25,7),mat('#8c6842'));stem.rotation.z=-.55;whisk.add(stem);for(let i=0;i<9;i++){const leaf=new Mesh(new SphereGeometry(.16,8,6),mat('#70934e'));leaf.position.set(Math.sin(i*2.4)*.36,.42+Math.cos(i*1.7)*.38,Math.cos(i*2.4)*.2);leaf.scale.set(1.3,.45,.65);whisk.add(leaf)}
+  // Ausschließlich erwachsene Saunagäste; dezente Handtuch-/Bademantel-Darstellung.
+  for(let i=0;i<3;i++)saunaGuest(-6.2+i*1.05,4.9,i);for(let i=0;i<2;i++)saunaGuest(1.1+i*1.5,1.2,i);saunaGuest(4.5,-1.7,1);
+  // Warme Dampfschwaden steigen aus dem Saunabereich auf.
+  for(let i=0;i<12;i++){const v=ball(-5.8+Math.random()*1.8,2.7+Math.random()*1.8,-1.5+Math.random()*1.3,.13,mat('#f4f6f3',.35));v.userData.steam=true;snow.push(v)}
+  // Banja-Gebäude mit kleinem Vorraum und eigenem Außenbereich.
+  box(-11,.9,-6,3.8,1.8,3.2,mat('#80543a'));const br=add(new ConeGeometry(2.8,1.2,4),-11,2.35,-6,1,1,1,mats.roof);br.rotation.y=Math.PI/4;box(-11,.65,-4.35,1,.95,.12,mats.darkwood);
+  for(let i=0;i<4;i++){const v=ball(-11.8+i*.5,2.8+Math.random()*.7,-6,.12,mat('#f2f3ef',.4));v.userData.steam=true;snow.push(v)}
+ }
+ function lake(){
+  // Separater, kleiner Naturbadesee mit Uferwiese, Holzsteg und Liegeplatz.
+  box(0,-.12,0,24,.2,22,mats.grass);const shore=add(new CylinderGeometry(8.3,8.3,.18,56),0,-.01,0,1,1,1,mat('#c5b58c'));
+  const water=add(new CylinderGeometry(7.5,7.5,.2,56),0,.12,0,1,1,1,mats.water);water.userData.water=true;
+  box(0,.27,7.1,2.1,.18,5.4,mats.wood);for(let i=0;i<4;i++)box(-.85+i*.57,.52,8.2,.12,.32,.12,mats.darkwood);
+  for(let i=0;i<12;i++)tree(Math.cos(i*Math.PI/6)*10,Math.sin(i*Math.PI/6)*9,mats.leaf);
+  for(let i=0;i<3;i++){box(7,.35,-4+i*2,2.4,.18,.8,mats.wood);box(7, .72,-4+i*2,2.4,.7,.14,mats.darkwood)}
+  // Erwachsene Badegäste im unaufdringlichen Naturbad; keine Kinder im Saunabereich.
+  for(let i=0;i<3;i++)saunaGuest(-3+i*2,5,i);
+  for(let i=0;i<8;i++){const reed=add(new CylinderGeometry(.025,.045,1.1,5),-8+i*.5,.55,2+Math.sin(i)*.7,1,1,1,mat('#78934d'));reed.rotation.z=(i%2?-.18:.18)}
+ }
+ function reindeer(x,z,scale=1){
+  const g=new Group();g.position.set(x,0,z);g.scale.setScalar(scale);root.add(g);const fur=mat('#79563e'),dark=mat('#49362d');
+  const body=new Mesh(new SphereGeometry(.38,12,10),fur);body.position.set(0,1.05,0);body.scale.set(1.35,.8,.72);g.add(body);
+  const neck=new Mesh(new CylinderGeometry(.16,.23,.62,9),fur);neck.position.set(.22,1.48,0);neck.rotation.z=-.42;g.add(neck);
+  const head=new Mesh(new SphereGeometry(.22,12,10),fur);head.position.set(.42,1.78,0);head.scale.set(1.1,1.15,.85);g.add(head);
+  const nose=new Mesh(new SphereGeometry(.09,10,8),mat('#a92f2b'));nose.position.set(.61,1.72,.02);g.add(nose);
+  for(const zside of [-.13,.13]){const ear=new Mesh(new ConeGeometry(.07,.28,7),fur);ear.position.set(.3,2.02,zside);ear.rotation.z=-.35;g.add(ear);const antler=new Group();antler.position.set(.35,2.02,zside);g.add(antler);const stem=new Mesh(new CylinderGeometry(.025,.035,.42,6),dark);stem.position.y=.2;antler.add(stem);for(let j=0;j<2;j++){const tine=new Mesh(new CylinderGeometry(.02,.028,.22,6),dark);tine.position.set(j?-.08:.08,.34,0);tine.rotation.z=j?-.55:.55;antler.add(tine)}}
+  const legs=[];for(const dx of [-.22,.22])for(const dz of [-.2,.2]){const leg=new Group();leg.position.set(dx,.82,dz);g.add(leg);const limb=new Mesh(new CylinderGeometry(.055,.07,.58,7),dark);limb.position.y=-.28;leg.add(limb);legs.push(leg)}
+  specials.push({type:'reindeer',mesh:g,legs,phase:Math.random()*6});return g;
+ }
+ function sleigh(){
+  const g=new Group();g.position.set(-4,0,-3);root.add(g);const red=mat('#a52e32'),gold=mat('#e5b64f');
+  const base=new Mesh(new BoxGeometry(2.4,.22,.85),red);base.position.y=.55;g.add(base);
+  const back=new Mesh(new BoxGeometry(.22,1.1,.9),red);back.position.set(-1.05,1.02,0);g.add(back);
+  for(const z of [-.34,.34]){const rail=new Mesh(new CylinderGeometry(.055,.055,2.7,8),gold);rail.rotation.z=Math.PI/2;rail.position.set(0,.18,z);g.add(rail);const curl=new Mesh(new TorusGeometry(.22,.05,7,14,Math.PI),gold);curl.position.set(1.15,.28,z);curl.rotation.z=Math.PI/2;g.add(curl)}
+  const santa=person(-.25,0,mat('#a83232'));root.remove(santa);g.add(santa);santa.position.set(-.2,.1,0);santa.scale.setScalar(.78);specials.push({type:'sleigh',mesh:g,phase:0});
+  reindeer(-1.9,-3.9,.78);reindeer(-.8,-3.65,.72);return g;
+ }
+ function easterBunny(x,z){
+  const g=new Group();g.position.set(x,0,z);root.add(g);const fur=mat('#eee5d7');
+  const body=new Mesh(new SphereGeometry(.36,14,12),fur);body.position.y=.52;body.scale.set(1.1,1,.85);g.add(body);
+  const head=new Mesh(new SphereGeometry(.27,14,12),fur);head.position.set(.18,1.02,0);g.add(head);
+  const ears=[];for(const dz of [-.12,.12]){const ear=new Group();ear.position.set(.12,1.2,dz);g.add(ear);const e=new Mesh(new SphereGeometry(.105,10,8),fur);e.position.y=.31;e.scale.set(.55,1.9,.55);ear.add(e);const pink=new Mesh(new SphereGeometry(.055,8,6),mat('#e8a5ae'));pink.position.set(.12,.31,dz*.08);pink.scale.set(.5,1.7,.4);ear.add(pink);ears.push(ear)}
+  const tail=new Mesh(new SphereGeometry(.13,10,8),mat('#fff'));tail.position.set(-.34,.54,0);g.add(tail);specials.push({type:'bunny',mesh:g,ears,phase:Math.random()*6});return g;
+ }
+ function snowman(x,z){
+  const g=new Group();g.position.set(x,0,z);root.add(g);const snowmat=mat('#f4f8fa');
+  const base=new Mesh(new SphereGeometry(.62,14,12),snowmat);base.position.y=.62;g.add(base);const middle=new Mesh(new SphereGeometry(.44,14,12),snowmat);middle.position.y=1.42;g.add(middle);const head=new Mesh(new SphereGeometry(.31,14,12),snowmat);head.position.y=2.08;g.add(head);
+  const nose=new Mesh(new ConeGeometry(.09,.42,8),mat('#e98235'));nose.position.set(.3,2.04,0);nose.rotation.z=-Math.PI/2;g.add(nose);
+  for(const zside of [-.12,.12]){const eye=new Mesh(new SphereGeometry(.045,8,6),mat('#24282b'));eye.position.set(.18,2.16,zside);g.add(eye)}
+  for(let i=0;i<3;i++){const button=new Mesh(new SphereGeometry(.055,8,6),mat('#34383c'));button.position.set(.41,1.35-i*.22,0);g.add(button)}
+  for(const side of [-1,1]){const arm=new Mesh(new CylinderGeometry(.045,.065,1.05,7),mats.trunk);arm.position.set(side*.68,1.48,0);arm.rotation.z=side*.85;g.add(arm)}
+  const hat=new Mesh(new CylinderGeometry(.26,.28,.18,10),mat('#a93632'));hat.position.y=2.39;g.add(hat);const crown=new Mesh(new CylinderGeometry(.18,.2,.4,10),mat('#a93632'));crown.position.y=2.66;g.add(crown);specials.push({type:'snowman',mesh:g,phase:Math.random()*6});return g;
+ }
+ function winterVillage(){
+  cabin(-6,-2);cabin(5,-4);cabin(0,-8);snowman(-1.5,1.5);
+  for(let i=0;i<3;i++){const x=-4+i*3;const sled=box(x,.24,4.5,1.5,.16,.58,i%2?mats.red:mats.blue);sled.rotation.y=-.12;const runner=box(x,.1,4.72,1.8,.07,.07,mats.gold);runner.rotation.y=-.12;const rider=person(x,4.5, i%2?mats.red:mats.blue);rider.position.y=.18;rider.rotation.z=.12;}
+  for(let i=0;i<8;i++){const lamp=ball(-7+i*2,2.7,-1,.1,mats.gold);lamp.material.emissive=new Color('#ffcb6a');lamp.material.emissiveIntensity=.65}
+ }
+ function summerPicnic(){
+  box(4,.55,-2,2.5,.16,1.5,mats.wood);for(const x of [3.1,4.9])for(const z of [-2.5,-1.5])box(x,.28,z,.12,.55,.12,mats.darkwood);
+  const cloth=box(4,.68,-2,1.4,.05,.95,mat('#d6e7c9'));cloth.rotation.y=.12;
+  for(let i=0;i<5;i++){const fruit=ball(3.55+i*.2,.82,-2+(i%2)*.25,.12,[mats.red,mat('#e8b64c'),mat('#8eb75d')][i%3]);fruit.scale.set(1,1.2,1)}
+  const umbrella=add(new ConeGeometry(1.35,.55,10),-5,2.4,-1,1,1,1,mat('#e6a14c'));umbrella.rotation.x=Math.PI;
+  const pole=add(new CylinderGeometry(.045,.055,2.1,7),-5,1.35,-1,1,1,1,mats.wood);
+ }
+ function pumpkin(x,z){const orange=mat('#e97820');const g=new Group();g.position.set(x,.38,z);root.add(g);const body=new Mesh(new SphereGeometry(.48,14,12),orange);body.scale.set(1,.82,.9);g.add(body);for(let i=0;i<5;i++){const rib=new Mesh(new TorusGeometry(.35,.035,6,14),mat('#c85b18'));rib.rotation.y=i*Math.PI/5;g.add(rib)}const stem=new Mesh(new CylinderGeometry(.055,.08,.28,7),mat('#52713d'));stem.position.y=.48;stem.rotation.z=-.2;g.add(stem);for(const dx of [-.16,.16]){const eye=new Mesh(new ConeGeometry(.075,.16,3),mat('#34251d'));eye.position.set(dx,.08,.39);eye.rotation.x=Math.PI;g.add(eye)}specials.push({type:'pumpkin',mesh:g,phase:Math.random()*6});return g}
+ function build(key){clear();const winter=key.toLowerCase().includes('winter')||/Weihnacht|Silvester|Neujahr|Nikolaus|Karfreitag/.test(key);const spring=/Frühling|Ostern|Karneval|Pfingsten|Himmelfahrt|1\. Mai/.test(key);const autumn=/Herbst|Halloween|Reformation|Einheit/.test(key);ground(winter?'#e7f0f3':spring?'#6c9c57':autumn?'#95653e':'#67904d');
+  const foliage=winter?mats.snow:spring?mat('#75ad62'):autumn?mats.autumn:mats.leaf;for(let i=0;i<18;i++)tree((i%6-2.5)*5,Math.floor(i/6)*-5-5,foliage);
+  if(key.includes('Sauna'))sauna();else if(key.includes('Naturbadesee'))lake();else if(key.includes('Dorf'))winterVillage();else {for(let i=0;i<4;i++)person(-3+i*2,2.7,winter?mats.coat:spring?mat('#d65f5a'):mats.blue);if(key.includes('Schneeballschlacht')){
+   // Zwei Gruppen spielen: Würfe fliegen sichtbar durch den Wald, Figuren ducken sich.
+   actors.forEach((a,i)=>{a.mesh.position.x=i<2?-4+i*.8:3.2+(i-2)*.8;a.mesh.position.z=i%2?2.5:4.2;a.team=i<2?0:1;a.mesh.rotation.y=a.team?Math.PI:0});
+   for(let i=0;i<5;i++){const b=ball(i%2?-4:4,1.55+i*.12,i%2?2.4:4.1,.16,mats.snow);b.userData.projectile={phase:i*.9,team:i%2,active:true};balls.push(b)}
+  }if(key.includes('Silvester')||key.includes('Neujahr'))for(let i=0;i<12;i++){const f=ball(-7+Math.random()*14,5+Math.random()*5,-5+Math.random()*5,.22,mats.gold);f.userData.firework=true;snow.push(f)}}
+  if(winter){for(let i=0;i<170;i++){const f=ball(-18+Math.random()*36,2+Math.random()*13,-18+Math.random()*36,.045,mats.snow);f.userData.flake=true;snow.push(f)}}
+  if(key.includes('Weihnacht')||key.includes('Nikolaus')){const t=add(new ConeGeometry(1.7,4,8),5,2,-2,1,1,1,mats.leaf);ball(5,4.1,-2,.35,mats.gold);sleigh()}
+  if(key.includes('Ostern')){easterBunny(-3.8,-1.8);easterBunny(3.9,-2.5)}
+  if(key.includes('Ostern'))for(let i=0;i<12;i++)ball(-5+Math.random()*10,.35,-5+Math.random()*10,.2,i%2?mats.gold:mats.red);
+  if(key.includes('Halloween')){for(let i=0;i<7;i++)pumpkin(-6+i*2,.4+(i%2)*1.5);for(let i=0;i<4;i++){const bat=ball(-5+i*3,3+i%2,-2,.16,mat('#282d3b'));bat.scale.set(1.7,.35,.8);bat.userData.bat={phase:i*1.4,originX:-5+i*3};snow.push(bat)}}
+  if(key==='Sommer'||key.includes('Sommer:'))summerPicnic();
+  if(key.includes('Karfreitag')){const cross=box(0,2.1,-1,.22,3.8,.22,mats.wood);box(0,2.7,-1,1.7,.22,.22,mats.wood);for(let i=0;i<8;i++)ball(-4+i*1.1,.3,3,.12,i%2?mat('#e4d8c0'):mat('#9aaf8a'))}
+  if(autumn){for(let i=0;i<8;i++){const x=-7+i*2;const cap=add(new SphereGeometry(.34,10,8),x,.42,3+(i%2),1,.55,1,mat(i%2?'#b85c32':'#d99b43'));const stem=add(new CylinderGeometry(.09,.12,.35,8),x,.2,3+(i%2),1,1,1,mat('#eee0c8'))}}
+  if(key.includes('Muttertag')){for(let i=0;i<14;i++){const f=ball(-6+Math.random()*12,.35,-5+Math.random()*10,.18,i%2?mat('#e68ab0'):mat('#f3d16b'));f.scale.set(1,.55,1)}}
+  if(key.includes('Martinstag')){for(let i=0;i<7;i++){const x=-6+i*2;const pole=add(new CylinderGeometry(.025,.025,.75,6),x,1.05,-2,1,1,1,mats.darkwood);const lantern=box(x,1.52,-2,.42,.48,.35,mat('#e4a83b',.4));const glow=ball(x,1.52,-2,.18,mats.gold);glow.material.emissive=new Color('#ffb52e');glow.material.emissiveIntensity=.9;specials.push({type:'lantern',mesh:glow,phase:i*.7})}for(let i=0;i<4;i++)person(-3+i*2,3,mat('#466c9b'))}
+  // Jahreszeitliche Details: Blüteninseln, Schmetterlinge und Herbstlaub.
+  if(spring||key.includes('Ostern')){for(let i=0;i<24;i++){const x=-8+Math.random()*16,z=-7+Math.random()*12;const stem=add(new CylinderGeometry(.025,.035,.42,5),x,.2,z,1,1,1,mat('#4f8746'));const flower=ball(x,.44,z,.13,i%2?mat('#f2b4cf'):mat('#f5df76'));flower.scale.set(1,.55,1)}for(let i=0;i<4;i++){const b=ball(-3+i*2,2.4+i*.35,-1,.12,mat('#f0b5d2'));b.scale.set(1.5,.35,.8);b.userData.butterfly={phase:i*1.7,originX:-3+i*2,originZ:-1};snow.push(b)}}
+  if(autumn){for(let i=0;i<34;i++){const leaf=add(new SphereGeometry(.12,7,5),-8+Math.random()*16,2+Math.random()*7,-8+Math.random()*15,1,.35,.75,i%2?mats.autumn:mat('#d49a35'));leaf.userData.leaf={phase:Math.random()*6};snow.push(leaf)}}
+  if(key.includes('Karneval')){for(let i=0;i<18;i++){const c=ball(-7+Math.random()*14,2+Math.random()*4,-5+Math.random()*8,.16,[mats.red,mats.gold,mats.blue][i%3]);c.userData.confetti=true;snow.push(c)}}
+  if(key.includes('Pfingsten')||key.includes('Himmelfahrt')||key.includes('1. Mai')){for(let i=0;i<18;i++)ball(-7+Math.random()*14,.32,-6+Math.random()*12,.16,i%2?mat('#e98aa8'):mat('#f2d36e'));for(let i=0;i<5;i++){const dove=ball(-4+i*2,4+i%2,-3,.18,mat('#f5f4ed'));dove.scale.set(1.45,.55,.7);dove.userData.bird={phase:i*1.3,originX:-4+i*2,originY:4+i%2};snow.push(dove)}}
+  current=key;
+ }
+ function resize(){const r=host.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}if('ResizeObserver' in window)new ResizeObserver(resize).observe(host);else addEventListener('resize',resize,{passive:true});resize();
+ let raf=0;function animate(){
+  raf=requestAnimationFrame(animate);if(document.hidden||host.hidden||host.getBoundingClientRect().height<2)return;
+  const t=clock.getElapsedTime();
+  for(const a of actors){const snowFight=current.includes('Schneeballschlacht');const duck=snowFight?Math.max(0,Math.sin(t*2.4+a.phase))*.34:0;a.mesh.position.y=Math.sin(t*1.7+a.phase)*.045-duck;a.mesh.rotation.y=snowFight?(a.team?Math.PI:0)+Math.sin(t*.9+a.phase)*.16:Math.sin(t*.6+a.phase)*.12;if(a.arm)a.arm.rotation.z=-.55+Math.sin(t*1.8+a.phase)*.55}
+  for(let i=0;i<balls.length;i++){const b=balls[i],q=b.userData.projectile;if(q){const phase=(t+q.phase)%3.2,dir=q.team?-1:1;b.position.x=(q.team?4:-4)+dir*phase*2.35;b.position.y=1.55+Math.sin(Math.min(1,phase/2.5)*Math.PI)*1.9;b.position.z=(q.team?4.1:2.4)+Math.sin(phase*2+q.phase)*.28}else{b.position.x+=Math.sin(t*2+i)*.012;b.position.y=1.3+Math.abs(Math.sin(t*2+i))*1.8;b.position.z+=Math.cos(t*2+i)*.009}}
+  for(const w of whisks)w.rotation.z=Math.sin(t*1.8)*.22;
+  for(const a of specials){if(a.type==='reindeer'){a.mesh.position.y=Math.sin(t*3+a.phase)*.035;a.legs.forEach((leg,i)=>leg.rotation.z=Math.sin(t*5+a.phase+i*Math.PI/2)*.28)}else if(a.type==='sleigh'){a.mesh.position.x=-4+Math.sin(t*.22)*1.1;a.mesh.position.y=.06+Math.sin(t*2)*.07;a.mesh.rotation.z=Math.sin(t*1.4)*.025}else if(a.type==='bunny'){a.mesh.position.y=Math.max(0,Math.sin(t*2+a.phase))*.16;a.ears.forEach((ear,i)=>ear.rotation.z=Math.sin(t*2.3+a.phase+i)*.22)}else if(a.type==='pumpkin'){a.mesh.rotation.y=Math.sin(t*.7+a.phase)*.08}else if(a.type==='lantern'){a.mesh.material.emissiveIntensity=.55+Math.abs(Math.sin(t*3+a.phase))*.65}else if(a.type==='snowman'){a.mesh.rotation.y=Math.sin(t*.8+a.phase)*.025}}
+  for(const o of snow){if(o.userData.butterfly){const q=o.userData.butterfly;o.position.x=q.originX+Math.sin(t*1.25+q.phase)*2.1;o.position.y=2.2+Math.sin(t*2+q.phase)*.55;o.position.z=q.originZ+Math.cos(t+q.phase)*1.2;o.rotation.y=Math.sin(t*2+q.phase)*.6}else if(o.userData.leaf){o.position.y-=.012;o.position.x+=Math.sin(t+o.userData.leaf.phase)*.012;o.rotation.z+=.012;if(o.position.y<.15)o.position.y=5+Math.random()*3}else if(o.userData.confetti){o.position.y-=.018;if(o.position.y<.2)o.position.y=5+Math.random()*2}else if(o.userData.flake){o.position.y-=.018;o.position.x+=Math.sin(t*.7+o.id)*.003;if(o.position.y<0)o.position.y=12}else if(o.userData.steam){o.position.y+=.008;if(o.position.y>5)o.position.y=3.5}else if(o.userData.firework){o.position.y+=Math.sin(t*3)*.012;o.scale.setScalar(.7+Math.abs(Math.sin(t*4))*.8)}else if(o.userData.water){o.scale.y=.12+Math.sin(t*1.6)*.018}else if(o.userData.bat){const q=o.userData.bat;o.position.x=q.originX+Math.sin(t*1.2+q.phase)*1.4;o.position.y=3.1+Math.sin(t*2+q.phase)*.65;o.rotation.z=Math.sin(t*3+q.phase)*.2}else if(o.userData.bird){const q=o.userData.bird;o.position.x=q.originX+Math.sin(t*.8+q.phase)*1.1;o.position.y=q.originY+Math.sin(t*2.8+q.phase)*.12;o.rotation.z=Math.sin(t*3+q.phase)*.13}}
+  if(fireworkParticles.length){const now=performance.now();if(now>fireworksUntil){for(const f of fireworkParticles){root.remove(f);f.geometry.dispose();f.material.dispose()}fireworkParticles=[]}else{for(const f of fireworkParticles){const q=f.userData.fireworkParticle;q.age+=.016;f.position.add(q.velocity);q.velocity.y-=.0018;f.material.opacity=Math.max(0,1-q.age/3.2);if(q.age>3.2){q.age=0;f.position.copy(q.origin);const angle=Math.random()*Math.PI*2,speed=.045+Math.random()*.075;q.velocity.set(Math.cos(angle)*speed,Math.sin(angle)*speed,(Math.random()-.5)*.045);f.material.opacity=1}}}}
+  renderer.render(scene,camera)
+ }
+ animate();
+ window.addEventListener('nl-newyear-fireworks',event=>{const duration=Math.max(30000,Math.min(45000,event.detail?.duration||40000));fireworksUntil=performance.now()+duration;for(const f of fireworkParticles){root.remove(f);f.geometry.dispose();f.material.dispose()}fireworkParticles=[];for(let i=0;i<150;i++){const group=i%6,origin=new Vector3(-7+group*2.8,5+(group%2)*2.1,-3+(group%3)*1.6),angle=Math.random()*Math.PI*2,speed=.045+Math.random()*.075;const material=new MeshStandardMaterial({color:[0xffd35a,0xff784e,0x8edcff,0xff8ad4,0xffffff][i%5],emissive:[0x8b5a00,0x772200,0x164477,0x772255,0x555555][i%5],emissiveIntensity:1.2,transparent:true,opacity:1,roughness:.35});const particle=new Mesh(new SphereGeometry(.065,7,6),material);particle.position.copy(origin);particle.userData.fireworkParticle={age:Math.random()*3.2,origin,velocity:new Vector3(Math.cos(angle)*speed,Math.sin(angle)*speed,(Math.random()-.5)*.045)};root.add(particle);fireworkParticles.push(particle)}});
+ function sync(){const label=host.querySelector('.nl-world-label');const key=label?.textContent?.replace(/^🌍\s*/,'').replace(/\s*· automatisch$/,'')||'Winter';if(key!==current)build(key)}new MutationObserver(sync).observe(host,{childList:true,subtree:true});sync();host.dataset.threeStatus='ready';
+ const style=document.createElement('style');style.textContent='.nl-true3d-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}.nl-world-stage{z-index:1}.nl-world-motif{display:none!important}.nl-world-caption{z-index:2}';document.head.append(style);
+})();
+</script>
+
+</body>
+</html>
