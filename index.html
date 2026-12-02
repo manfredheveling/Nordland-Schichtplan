@@ -375,37 +375,40 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 #weatherCard>.row,#weatherCard>#weatherLoading,#weatherCard>.small{display:none!important}
 
 
+/* Saisonwelt 2026/27 – dekorativ, klickdurchlässig und kalenderfreundlich */
+#seasonWorld{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;contain:strict}
+#seasonWorld .season-top{position:absolute;left:0;right:0;top:0;height:22px;background:repeating-linear-gradient(90deg,transparent 0 20px,#e6c46a 21px 24px,transparent 25px 42px);opacity:.65}
+#seasonWorld .season-lights{position:absolute;top:8px;left:2%;right:2%;height:13px;background:radial-gradient(circle at 5% 50%,#ff5252 0 4px,transparent 5px),radial-gradient(circle at 18% 50%,#ffe66d 0 4px,transparent 5px),radial-gradient(circle at 31% 50%,#62df9b 0 4px,transparent 5px),radial-gradient(circle at 44% 50%,#7bc7ff 0 4px,transparent 5px),radial-gradient(circle at 57% 50%,#ff83bc 0 4px,transparent 5px),radial-gradient(circle at 70% 50%,#ffe66d 0 4px,transparent 5px),radial-gradient(circle at 83% 50%,#62df9b 0 4px,transparent 5px),radial-gradient(circle at 96% 50%,#ff5252 0 4px,transparent 5px);animation:seasonBlink 1.4s infinite alternate}
+#seasonWorld .snow{position:absolute;top:-30px;color:#fff;text-shadow:0 0 5px #8acfff;animation:snowFall linear infinite}
+#seasonWorld .scene{position:absolute;bottom:2%;font-size:clamp(28px,5vw,58px);filter:drop-shadow(0 3px 3px #0005);animation:sceneBob 3s ease-in-out infinite}
+#seasonWorld .sleigh{position:absolute;top:17%;left:-35%;font-size:clamp(44px,8vw,88px);white-space:nowrap;animation:sleighFly 19s linear infinite;filter:drop-shadow(0 0 9px #ffe7a0)}
+#seasonWorld .sleigh:after{content:'✦ ✧ ✦ ✧ ✦';font-size:.35em;color:#ffe9a8;letter-spacing:.35em;position:absolute;right:92%;top:48%;width:180px;animation:twinkle .6s infinite alternate}
+#seasonWorld .gift{position:absolute;top:25%;left:58%;font-size:32px;animation:giftDrop 11s ease-in infinite;animation-delay:4s}
+#seasonWorld .elf{position:absolute;bottom:0;font-size:clamp(26px,4vw,48px);animation:elfPeek 8s ease-in-out infinite}
+#seasonWorld .elf.e2{animation-delay:3.7s}
+#seasonWorld .sledder{position:absolute;bottom:9%;left:-20%;font-size:42px;animation:sledRide 14s ease-in-out infinite 2s}
+#seasonWorld .story{position:absolute;bottom:1%;right:3%;font-size:clamp(28px,4vw,48px);animation:sceneBob 4s ease-in-out infinite 1s}
+#seasonWorld .firework{position:absolute;font-size:clamp(30px,7vw,72px);animation:firework 2s ease-out infinite}
+#seasonWorld .yearmark{position:absolute;top:18%;left:50%;transform:translateX(-50%);font-weight:900;font-size:clamp(34px,8vw,82px);letter-spacing:.08em;color:#ffe58a;text-shadow:0 0 12px #ff8c35,0 0 28px #ffdf73;animation:yearGlow 1.4s ease-in-out infinite alternate;white-space:nowrap}
+#seasonWorld .confetti{position:absolute;top:-15px;font-size:20px;animation:snowFall 5s linear infinite}
+@keyframes snowFall{to{transform:translate3d(35px,110vh,0) rotate(360deg)}}
+@keyframes seasonBlink{to{filter:brightness(1.7);opacity:1}}
+@keyframes sceneBob{50%{transform:translateY(-13px) rotate(3deg)}}
+@keyframes sleighFly{0%{left:-38%;top:17%}45%{top:9%}100%{left:115%;top:20%}}
+@keyframes giftDrop{0%,35%{transform:translateY(-15px) rotate(0);opacity:0}42%{opacity:1}78%{transform:translateY(58vh) rotate(480deg);opacity:1}90%,100%{opacity:0}}
+@keyframes elfPeek{0%,12%,75%,100%{transform:translateY(105%)}22%,65%{transform:translateY(0)}40%{transform:translateY(-8px) rotate(-8deg)}}
+@keyframes sledRide{0%,15%{left:-20%;transform:rotate(0)}48%{left:42%;transform:rotate(-9deg) translateY(-18px)}70%{left:72%;transform:rotate(5deg)}100%{left:120%}}
+@keyframes twinkle{to{opacity:.25;transform:scale(.7)}}
+@keyframes firework{0%{opacity:0;transform:scale(.2)}25%{opacity:1;transform:scale(1.1)}70%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+@keyframes yearGlow{to{filter:brightness(1.45);transform:translateX(-50%) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){#seasonWorld *{animation-duration:30s!important}}
 
-/* Leichter Saison- und Wetterhintergrund – ohne 3D und ohne Eingriff in Bedienelemente */
-#seasonWorld{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;contain:strict;background:linear-gradient(180deg,rgba(226,239,250,.24),transparent 62%,rgba(190,211,224,.12));transition:background 1.4s ease}
-#seasonWorld:before{content:"";position:absolute;inset:0;opacity:.34;background:radial-gradient(ellipse at 12% 12%,rgba(255,255,255,.55),transparent 42%),radial-gradient(ellipse at 88% 28%,rgba(255,255,255,.25),transparent 40%)}
-#seasonWorld:after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(50px,12vh,115px);opacity:.14;background:linear-gradient(180deg,transparent,rgba(80,110,91,.18)),radial-gradient(ellipse at 12% 100%,rgba(90,125,105,.3) 0 18%,transparent 19%),radial-gradient(ellipse at 72% 110%,rgba(90,125,105,.25) 0 20%,transparent 21%)}
-#seasonWorld[data-season="winter"]{background:linear-gradient(180deg,rgba(190,219,243,.34),rgba(235,244,251,.06) 58%,rgba(220,234,244,.28))}
-#seasonWorld[data-season="winter"]:after{opacity:.22;background:linear-gradient(180deg,transparent,rgba(255,255,255,.75)),radial-gradient(ellipse at 12% 100%,#dcebf5 0 18%,transparent 19%),radial-gradient(ellipse at 72% 110%,#e7f1f8 0 20%,transparent 21%)}
-#seasonWorld[data-season="spring"]{background:linear-gradient(180deg,rgba(229,246,230,.3),transparent 60%,rgba(225,242,219,.2))}
-#seasonWorld[data-season="summer"]{background:linear-gradient(180deg,rgba(255,239,196,.22),transparent 60%,rgba(221,240,207,.18))}
-#seasonWorld[data-season="autumn"]{background:linear-gradient(180deg,rgba(245,222,193,.3),transparent 60%,rgba(228,202,166,.2))}
-#seasonWorld .season-particle{position:absolute;top:-35px;left:var(--x);font-size:var(--size,16px);line-height:1;opacity:var(--o,.48);will-change:transform;animation:seasonDrift var(--duration,16s) linear var(--delay,0s) infinite;filter:drop-shadow(0 1px 2px rgba(40,55,70,.12))}
-#seasonWorld .snow{color:#fff;text-shadow:0 0 5px rgba(104,160,205,.7)}
-#seasonWorld .leaf{color:#b86b2c}
-#seasonWorld .petal{color:#e9a9bd}
-#seasonWorld .pollen{color:#e5c76d}
-#seasonWorld .rain{width:1px;height:17px;background:rgba(95,139,174,.36);font-size:0;animation-name:seasonRain;opacity:.38;filter:none}
-#seasonWorld .wind-leaf{animation-name:seasonWind;animation-timing-function:ease-in-out}
-@keyframes seasonDrift{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:var(--o,.48)}50%{transform:translate3d(25px,52vh,0) rotate(150deg)}88%{opacity:var(--o,.48)}100%{transform:translate3d(-18px,112vh,0) rotate(320deg);opacity:0}}
-@keyframes seasonRain{0%{transform:translate3d(0,-5vh,0) rotate(10deg);opacity:0}12%{opacity:.38}100%{transform:translate3d(-38px,112vh,0) rotate(10deg);opacity:0}}
-@keyframes seasonWind{0%{transform:translate3d(-8vw,-4vh,0) rotate(-35deg);opacity:0}15%{opacity:.65}55%{transform:translate3d(45vw,45vh,0) rotate(220deg)}100%{transform:translate3d(115vw,105vh,0) rotate(520deg);opacity:0}}
-header,main{position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){#seasonWorld .season-particle{animation-duration:35s!important}}
-@media(prefers-reduced-motion:reduce){
- #seasonWorld .season-particle{animation-duration:35s!important}
-}
 </style>
 
 
 </head>
 <body>
-<div id="seasonWorld" aria-hidden="true" data-season="winter"></div>
+<div id="seasonWorld" aria-hidden="true" hidden><div class="season-top"></div><div class="season-lights"></div><div class="sleigh">🎅🛷🦌🦌</div><div class="gift">🎁</div><div class="elf">🌲🧝</div><div class="elf e2">🌲🧝‍♀️</div><div class="sledder">🛷⛄</div><div class="story">👧🏻❄️👦🏻</div></div>
 
 <header><div class="brand">NORDLAND <small>SCHICHTPLAN</small></div><div class="header-owner"><div class="small">Manfred Heveling</div><small class="copyright">© 2026 Manfred Heveling · Alle Rechte vorbehalten</small></div></header>
 <div id="reminderFireworks" aria-hidden="true"></div>
@@ -1412,22 +1415,6 @@ const WEATHER_LANG={
 function weatherText(){return WEATHER_LANG[currentLanguage]||WEATHER_LANG.de}
 function weatherLimit(){const raw=localStorage.getItem(WEATHER_LIMIT_KEY);if(raw===null)return 5;const n=Number(raw);return Number.isFinite(n)?Math.max(0,Math.min(20,n)):5}
 function weatherCountKey(){return WEATHER_COUNT_KEY+todayISO()}
-/* Saisonhintergrund: Kalenderzeit plus aktuelle Open-Meteo-Wetterdaten */
-function seasonNameNow(){const m=new Date().getMonth();return m===11||m<=1?'winter':m>=2&&m<=4?'spring':m>=5&&m<=7?'summer':'autumn'}
-function seasonBackdrop(condition='cloud',wind=0){
- const root=document.getElementById('seasonWorld');if(!root)return;
- const season=seasonNameNow();root.dataset.season=season;root.dataset.weather=condition;root.replaceChildren();
- const add=(kind,count,emoji)=>{for(let i=0;i<count;i++){const el=document.createElement('span');el.className='season-particle '+kind;el.textContent=emoji||'';el.style.setProperty('--x',(Math.random()*100).toFixed(2)+'%');el.style.setProperty('--size',(kind==='rain'?1:10+Math.random()*11)+'px');el.style.setProperty('--o',(0.22+Math.random()*.38).toFixed(2));el.style.setProperty('--duration',(kind==='rain'?5+Math.random()*5:13+Math.random()*17)+'s');el.style.setProperty('--delay',(-Math.random()*24)+'s');root.appendChild(el)}};
- const windy=wind>=28||condition==='wind'||condition==='storm';
- if(condition==='rain'||condition==='storm'||condition==='wind')add('rain',condition==='storm'?38:condition==='rain'?25:12,'');
- if(condition==='snow'||(season==='winter'&&condition!=='sun'&&condition!=='rain'))add('snow',condition==='snow'?25:13,'❄');
- if(season==='autumn'){add(windy?'leaf wind-leaf':'leaf',windy?18:10,'🍂');if(condition==='rain')add('leaf wind-leaf',5,'🍁')}
- if(season==='spring'){add('petal',condition==='storm'?4:9,'🌸');if(condition==='sun'||condition==='cloud')add('pollen',5,'✦')}
- if(season==='summer'&&condition==='sun')add('pollen',7,'✦');
- if(windy&&season!=='autumn')add('leaf wind-leaf',condition==='storm'?12:6,'🍃');
-}
-function seasonBackdropFromData(data){const c=data&&data.current||{};const snap=weatherSnapshot(data);seasonBackdrop(snap.condition,Number(c.wind_gusts_10m)||Number(c.wind_speed_10m)||0)}
-(function initSeasonBackdrop(){const cached=(()=>{try{return JSON.parse(localStorage.getItem('nordlandWeatherCache_v2')||'null')}catch(e){return null}})();seasonBackdrop('cloud',0);if(cached&&cached.data)try{seasonBackdropFromData(cached.data)}catch(e){}})();
 function weatherCondition(code,wind,temp){if(code>=95)return 'storm';if(code>=71&&code<=77||code>=85)return 'snow';if(code>=51&&code<=67||code>=80&&code<=82)return 'rain';if(code===45||code===48)return 'fog';if(Number(temp)<=0)return 'frost';if(wind>=45)return 'wind';if(code===0||code===1)return 'sun';return 'cloud'}
 function weatherSpeechText(data,condition,changed){
  const lang=currentLanguage||'de',de=lang==='de',c=data.current||{},temp=Number(c.temperature_2m),feels=Number(c.apparent_temperature),wind=Number(c.wind_speed_10m),gust=Number(c.wind_gusts_10m),humidity=Number(c.relative_humidity_2m),rainMm=Number(c.precipitation);
@@ -1571,7 +1558,6 @@ async function weatherFetchLatest(){
   const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('api');
   const data=await response.json();if(!data.current||!Number.isFinite(Number(data.current.temperature_2m)))throw new Error('data');
   const saved={savedAt:Date.now(),data};try{localStorage.setItem(WEATHER_CACHE_KEY,JSON.stringify(saved))}catch(e){}
-  try{seasonBackdropFromData(data)}catch(e){}
   return saved;
  })();
  try{return await window.__nordlandWeatherFetchPromise}finally{window.__nordlandWeatherFetchPromise=null}
@@ -1589,7 +1575,6 @@ function weatherIsMajorChange(a,b){
 }
 function weatherRenderData(data,changed=false){
  const t=weatherText(),snap=weatherSnapshot(data),c=data.current||{},temp=Math.round(Number(c.temperature_2m)),wind=Math.round(Number(c.wind_speed_10m));
- try{seasonBackdropFromData(data)}catch(e){}
  const phrase=weatherSpeechText(data,snap.condition,changed);
  const summary=`${t[snap.condition]||t.cloud} · ${temp} °C · Wind ${wind} km/h`;
  weatherUIMessage('weatherSummary',summary);weatherLoading(false);
@@ -2122,50 +2107,37 @@ $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
 
-// Dezenter Jahreszeiten-Hintergrund: nur Wetterpartikel und sanfte Farbflächen, keine 3D-Welten.
-(function initSeasonBackground(){
- const world=document.getElementById('seasonWorld');
- if(!world)return;
- const getSeason=()=>{
-  const m=new Date().getMonth()+1;
-  return m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn';
- };
- const season=getSeason();
- world.dataset.season=season;
- const settings={
-  winter:{symbols:['❄','❅','❆','✧'],count:23,interval:950},
-  spring:{symbols:['🌸','✿','❀','🦋'],count:13,interval:1500},
-  summer:{symbols:['✧','☀','·','✦'],count:9,interval:1900},
-  autumn:{symbols:['🍂','🍁','🍃','💧'],count:17,interval:1150}
- };
- const cfg=settings[season];
- const makeParticle=()=>{
-  if(document.hidden)return;
-  const active=world.querySelectorAll('.season-particle');
-  if(active.length>34)return;
-  const p=document.createElement('span');
-  let kind='';let symbol=cfg.symbols[Math.floor(Math.random()*cfg.symbols.length)];
-  if(season==='winter')kind='snow';
-  if(season==='spring')kind=symbol==='🦋'?'butterfly':'petal';
-  if(season==='summer')kind='pollen';
-  if(season==='autumn')kind=symbol==='💧'?'rain':'leaf';
-  p.className='season-particle '+kind;
-  p.textContent=kind==='rain'?'':symbol;
-  p.style.setProperty('--x',(Math.random()*100)+'%');
-  p.style.setProperty('--size',(kind==='snow'?9+Math.random()*13:kind==='leaf'?13+Math.random()*9:10+Math.random()*10)+'px');
-  p.style.setProperty('--duration',(kind==='rain'?5+Math.random()*4:11+Math.random()*13)+'s');
-  p.style.setProperty('--delay','0s');
-  p.style.setProperty('--o',(kind==='snow'?.34+Math.random()*.38:.22+Math.random()*.28));
-  world.appendChild(p);
-  const duration=parseFloat(p.style.getPropertyValue('--duration'))*1000;
-  setTimeout(()=>p.remove(),duration+300);
- };
- for(let i=0;i<cfg.count;i++)setTimeout(makeParticle,i*180);
- setInterval(makeParticle,cfg.interval);
- document.addEventListener('visibilitychange',()=>{
-  if(!document.hidden)for(let i=0;i<5;i++)setTimeout(makeParticle,i*220);
- });
+// Saisonmodus: lokale deutsche Kalenderzeit; Szenen wechseln automatisch.
+(function initSeasonWorld(){
+ const world=document.getElementById('seasonWorld'); if(!world)return;
+ const now=new Date(), y=now.getFullYear(), m=now.getMonth()+1, d=now.getDate(), hm=now.getHours()*60+now.getMinutes();
+ const christmas=(y===2026&&m===12&&d>=1&&d<=26);
+ const newYear=(y===2026&&m===12&&d===31)||(y===2027&&m===1&&d<=3);
+ if(!christmas&&!newYear)return;
+ world.hidden=false;
+ const snowChars=['❄','❅','❆','✧'];
+ for(let i=0;i<24;i++){const f=document.createElement('span');f.className='snow';f.textContent=snowChars[i% snowChars.length];f.style.left=(Math.random()*100)+'%';f.style.fontSize=(10+Math.random()*18)+'px';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*18)+'s';world.appendChild(f)}
+ if(christmas){
+  const scenes=[['🛷','⛷️','🏂'],['⛄','🧤','🧣'],['🦌','🌟','🎄'],['🧝','🎁','❄️'],['👧🏻','👦🏻','🛷'],['🏘️','🕯️','🎄'],['🐇','🌲','❄️']];
+  let n=0;const story=world.querySelector('.story');
+  setInterval(()=>{const a=scenes[n++%scenes.length];story.textContent=a.join(' ');},9500);
+  setInterval(()=>{const e=document.createElement('span');e.className='scene';e.textContent=['🛷','⛸️','⛄','🦊','🐇','🎄','🎁','🧝‍♂️'][Math.floor(Math.random()*8)];e.style.left=(Math.random()*88)+'%';e.style.bottom=(Math.random()*13)+'%';world.appendChild(e);setTimeout(()=>e.remove(),7500)},6200);
+ }else{
+  world.querySelector('.sleigh').hidden=true;world.querySelector('.gift').hidden=true;world.querySelectorAll('.elf,.sledder,.story').forEach(e=>e.hidden=true);
+  const mark=document.createElement('div');mark.className='yearmark';mark.textContent='✨ 2027 ✨';world.appendChild(mark);
+  const startNewYearCelebration=()=>{
+   if(localStorage.getItem('nordlandNewYear2027Shown')==='1')return;
+   localStorage.setItem('nordlandNewYear2027Shown','1');
+   const msg=document.createElement('div');msg.className='yearmark';msg.style.top='34%';msg.style.fontSize='clamp(16px,4vw,34px)';msg.textContent='Frohes neues Jahr 2027!';world.appendChild(msg);
+   const conf=['🎉','🎊','🍀','🐷','🥂','✨'];for(let i=0;i<34;i++){const c=document.createElement('span');c.className='confetti';c.textContent=conf[i%conf.length];c.style.left=(Math.random()*100)+'%';c.style.animationDelay=(Math.random()*2)+'s';c.style.animationDuration=(4+Math.random()*5)+'s';world.appendChild(c)}
+   for(let i=0;i<12;i++){const f=document.createElement('span');f.className='firework';f.textContent=['🎆','🎇','✨'][i%3];f.style.left=(5+Math.random()*88)+'%';f.style.top=(8+Math.random()*38)+'%';f.style.animationDelay=(Math.random()*1.5)+'s';world.appendChild(f)}
+   setTimeout(()=>{world.querySelectorAll('.firework,.confetti').forEach(e=>e.remove());msg.remove()},40000);
+  };
+  const checkMidnight=()=>{const t=new Date();if(t.getFullYear()===2027&&t.getMonth()===0&&t.getDate()===1&&t.getHours()<12)startNewYearCelebration();};
+  checkMidnight();setInterval(checkMidnight,10000);
+ }
 })();
+
 render();initWeatherModerator();weatherPreload();weatherReport('startup');reminderCheck();birthdayReminderCheck();if(getDueReminderAlerts().length){startReminderFireworks(false);showReminderToast(getDueReminderAlerts()[getDueReminderAlerts().length-1])}updateReminderNav();applyLanguage(currentLanguage);requestAnimationFrame(()=>{const picker=document.getElementById('shift-plan-picker');if(picker){const y=picker.getBoundingClientRect().top+window.scrollY-10;window.scrollTo({top:Math.max(0,y),left:0,behavior:'auto'});}});checkIncomingShare();
 </script>
 </body></html>
