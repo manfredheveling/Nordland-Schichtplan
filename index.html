@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-advent-snow-20">>
+<meta name="nordland-build" content="2026-12-03-clear-view-21">>
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -418,6 +418,9 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 /* Schmale Schneedecke am unteren Rand des Adventskranz-Bildes */
 #adventHeader{position:relative!important;overflow:hidden!important;padding-bottom:34px!important}
 #adventHeader .advent-snow-edge{position:absolute!important;z-index:2!important;pointer-events:none;left:0;right:0;bottom:0;height:24px;background:linear-gradient(180deg,#f9fdff 0%,#e5f3fc 65%,#c8e0f0 100%);clip-path:polygon(0 28%,5% 16%,11% 34%,18% 10%,26% 28%,34% 15%,42% 31%,50% 12%,59% 30%,67% 17%,75% 35%,83% 12%,91% 27%,97% 13%,100% 26%,100% 100%,0 100%);box-shadow:inset 0 3px 4px #fff9}
+/* Klare Kalenderansicht: keine halbtransparenten Wetter- oder Jahreszeiten-Schleier */
+#seasonWorld,#seasonWorld[data-season="winter"],#seasonWorld[data-season="spring"],#seasonWorld[data-season="summer"],#seasonWorld[data-season="autumn"]{background:transparent!important}
+#seasonWorld::before,#seasonWorld::after{display:none!important}
 /* Adventskranz */
 #adventHeader{display:none;margin:0 0 14px;padding:10px;border-radius:19px;border:1px solid #b99b61;background:radial-gradient(ellipse,#28553c,#092f23);color:#fff1c9;text-align:center}
 #adventHeader .advent-title{font:bold 20px Georgia,serif}
@@ -3205,7 +3208,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   else if(kind==='sun'){
    for(const p of particles){p.y-=.25+p.v*.35;p.x+=Math.sin(t/1000+p.phase)*.3;if(p.y<0){p.y=h+5;p.x=rand(0,w)}ctx.globalAlpha=.18+p.a*.25;ctx.fillStyle='#ffe9a6';ctx.shadowColor='#fff0bd';ctx.shadowBlur=9;ctx.beginPath();ctx.arc(p.x,p.y,p.r*1.2,0,Math.PI*2);ctx.fill();}
   }else if(kind==='cloud'){
-   ctx.globalAlpha=.11;for(let i=0;i<3;i++){const x=((t/95+i*w/2.5)%(w+360))-180,y=h*(.12+i*.13);const g=ctx.createRadialGradient(x,y,5,x,y,150);g.addColorStop(0,'rgba(205,219,229,.5)');g.addColorStop(1,'rgba(205,219,229,0)');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);}
+   // Bewoelkung nur im Wetterbericht, ohne graue Flaechen ueber dem Kalender.
   }
   ctx.globalAlpha=1;ctx.shadowBlur=0;raf=requestAnimationFrame(draw);
  }
