@@ -480,6 +480,20 @@ header,main{position:relative;z-index:1}
 .world-scene[data-world-season="autumn"] .world-sky{background:linear-gradient(#8bb2c8,#f4d7ad 70%,#e8c78b)}
 .world-scene[data-world-season="autumn"] .world-hill{background:linear-gradient(#bd985c,#79583c)}
 .world-scene[data-world-season="autumn"] .world-forest i{border-bottom-color:#a75c25}
+
+.world-sauna-window,.world-sauna-steam,.world-sauna-sign{display:none}
+.world-scene[data-world-place="sauna"] .world-sauna-window{display:block;z-index:5;position:absolute;right:17%;bottom:39%;width:7%;height:8%;border:3px solid #513a2b;border-radius:3px;background:linear-gradient(135deg,#ffe4a1,#c47c42);box-shadow:0 0 15px #ffc16a99}
+.world-scene[data-world-place="sauna"] .world-sauna-sign{display:block;z-index:6;position:absolute;right:11%;bottom:53%;width:38px;height:17px;border-radius:4px;background:#563b2a;color:#fff;text-align:center;font-size:9px;line-height:17px}
+.world-scene[data-world-place="sauna"] .world-sauna-sign:after{content:"SAUNA"}
+.world-scene[data-world-place="sauna"][data-sauna-cabin="sanarium"] .world-sauna-window{background:linear-gradient(135deg,#d9e9a1,#83b66b);box-shadow:0 0 17px #bde68a}
+.world-scene[data-world-place="sauna"][data-sauna-cabin="steam"] .world-sauna-window{background:linear-gradient(135deg,#e2f2f4,#9ebfc7);box-shadow:0 0 20px #d8f8ff}
+.world-scene[data-world-place="sauna"][data-sauna-cabin="show"] .world-sauna-window{background:linear-gradient(135deg,#e8a4ff,#ffbd75);box-shadow:0 0 22px #d68cff}
+.world-scene[data-world-place="sauna"][data-sauna-cabin="steam"] .world-sauna-steam{display:block;position:absolute;z-index:7;right:18%;bottom:52%;width:18%;height:24%;background:radial-gradient(ellipse at 50% 80%,#fff9,transparent 65%);filter:blur(7px);animation:cabinSteam 3s ease-in-out infinite alternate}
+.world-scene[data-world-place="sauna"][data-sauna-cabin="show"] .world-sauna{box-shadow:0 0 24px #d98bff;filter:saturate(1.35)}
+.world-scene[data-world-place="sauna"][data-sauna-cabin="sanarium"] .world-sauna{filter:hue-rotate(18deg) brightness(1.08)}
+@keyframes cabinSteam{from{transform:translateY(7px) scale(.8);opacity:.35}to{transform:translateY(-8px) scale(1.15);opacity:.85}}
+.world-cabin-info{padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--soft);margin-top:10px}
+.world-cabin-info strong{display:block;font-size:16px}.world-cabin-info p{margin:6px 0 0;line-height:1.5}
 .world-scene[data-world-place="sauna"] .world-sauna{display:block}
 .world-scene[data-world-place="sauna"] .world-water{display:block;left:2%;right:44%;height:22%;bottom:0}
 .world-sauna-terrace,.world-sauna-shower,.world-sauna-lounger,.world-sauna-cool-pool{display:none}
@@ -646,7 +660,7 @@ header,main{position:relative;z-index:1}
   </div>
   <div class="card">
    <div class="world-scene-wrap"><div id="worldExperience" class="world-scene" data-world-season="winter" data-world-place="nature" role="img" aria-label="Räumliche Landschaftsvorschau">
-    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-sauna"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"></div><div class="world-visitor visitor-two"></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
+    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-sauna"></div><div class="world-sauna-window"></div><div class="world-sauna-steam"></div><div class="world-sauna-sign"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"></div><div class="world-visitor visitor-two"></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
    </div></div>
    <div class="world-move-controls"><button type="button" data-world-move="forward" aria-label="Vorwärts">▲</button><button type="button" data-world-move="left" aria-label="Nach links">◀</button><button type="button" data-world-move="back" aria-label="Zurück">▼</button><button type="button" data-world-move="right" aria-label="Nach rechts">▶</button><button type="button" data-world-move="reset">Blick zurücksetzen</button></div>
    <p class="hint">Mit den Pfeilen oder durch Ziehen in der Landschaft kannst du deinen Blick verändern.</p>
@@ -673,6 +687,17 @@ header,main{position:relative;z-index:1}
    <div class="world-event-stage" aria-live="polite"><strong id="worldAufgussStageTitle">Bereit für den Aufguss</strong><p id="worldAufgussStageText">Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf Schritt für Schritt zu erleben.</p><div class="world-event-progress"><span id="worldAufgussProgress"></span></div><small id="worldAufgussStep">Noch nicht gestartet</small></div>
    <div class="actions"><button class="primary" type="button" id="worldAufgussStart">▶ Start</button><button type="button" id="worldAufgussPause" disabled>Ⅱ Pause</button><button type="button" id="worldAufgussStop" disabled>■ Stopp</button></div>
    <p class="hint">Mit Begrüßung, Wasseraufguss, Wedelrunden, Abschluss, Abkühlung und Ruhephase.</p>
+  </div>
+  <div class="card world-cabin-panel" id="worldCabinPanel">
+   <h3 class="title" style="font-size:18px">🏡 Saunakabinen entdecken</h3>
+   <p class="hint">Wähle einen Kabinentyp. Die Vorschau zeigt die jeweilige Atmosphäre und erklärt die Unterschiede.</p>
+   <div class="field"><label for="worldSaunaCabin">Kabine auswählen</label><select id="worldSaunaCabin">
+    <option value="finnish">Finnische Sauna – heiß und trocken</option>
+    <option value="sanarium">Sanarium – mildes Klima</option>
+    <option value="steam">Dampfbad – warm und sehr feucht</option>
+    <option value="show">Show-Aufgussraum – Musik und Licht</option>
+   </select></div>
+   <div class="world-cabin-info" aria-live="polite"><strong id="worldCabinTitle">Finnische Sauna</strong><p id="worldCabinDescription">Ein klassischer heißer Saunaraum mit Holzverkleidung, mehreren Sitzebenen und einem Ofen mit heißen Steinen.</p></div>
   </div>
   <div class="notice"><strong>Ausbaustand:</strong> Dies ist die erste leichte, offlinefähige räumliche Grundlage. Eine vollständig begehbare 3D-Welt mit frei beweglicher Kamera, Figuren, Tieren und realistischen Abläufen ist damit noch nicht fertig. Sie wird schrittweise ergänzt und auf älteren Android-Geräten geprüft.</div>
  </section>
@@ -2428,6 +2453,23 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   function updateStopLabels(){document.querySelectorAll('[data-world-stop]').forEach(b=>{const n=Number(b.dataset.worldStop);b.textContent=stopLabels[place][n-1]||('Station '+n)})}
   scene.dataset.worldStop='1';
   document.querySelectorAll('[data-world-stop]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-world-stop]').forEach(x=>x.classList.toggle('active',x===b));scene.dataset.worldStop=b.dataset.worldStop;if(discovery)discovery.textContent=stopTexts[place][b.dataset.worldStop]}));
+
+  // Kabinen-Auswahl: lokale Szenenvariation ohne externe Daten.
+  const cabinSelect=document.getElementById('worldSaunaCabin');
+  const cabinTitle=document.getElementById('worldCabinTitle');
+  const cabinDescription=document.getElementById('worldCabinDescription');
+  const cabinData={
+   finnish:['Finnische Sauna','Klassischer heißer Saunaraum mit Holzverkleidung, mehreren Sitzebenen und einem Ofen mit heißen Steinen.'],
+   sanarium:['Sanarium','Milderes Saunaklima mit moderater Temperatur und höherer Luftfeuchtigkeit als in der klassischen finnischen Sauna.'],
+   steam:['Dampfbad','Warmer, sehr feuchter Raum mit dichterem Dampf und gefliesten oder steinernen Oberflächen statt klassischer Holzbank-Atmosphäre.'],
+   show:['Show-Aufgussraum','Ein Veranstaltungsraum für Themenaufgüsse mit abgestimmter Beleuchtung und Musik. Während des Aufgusses bleiben alle Gäste sitzen.']
+  };
+  function updateCabin(){
+   const info=cabinData[cabinSelect.value];
+   scene.dataset.saunaCabin=cabinSelect.value;
+   cabinTitle.textContent=info[0];cabinDescription.textContent=info[1];
+  }
+  cabinSelect.addEventListener('change',updateCabin);updateCabin();
 
   // Aufguss-Demo: lokale Vorschau ohne Netzwerk oder globale Einstellungen.
   const saunaPanel=document.getElementById('worldSaunaEvent');
