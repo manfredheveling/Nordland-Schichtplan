@@ -686,7 +686,7 @@ header,main{position:relative;z-index:1}
     <option value="event">Besonderes Event – Show- oder Themenaufguss</option>
    </select></div>
    <div class="field hidden" id="worldSpecialEventField"><label for="worldAufgussType">Besonderes Event auswählen</label><select id="worldAufgussType">
-    <option value="show">Show-Aufguss – Musik &amp; Wedelchoreografie</option><option value="fire">Eis und Feuer – Themenaufguss</option><option value="orient">Orientalische Nacht</option><option value="viking">Wikinger-Aufguss</option><option value="comedy">Comedy-Aufguss</option><option value="longnight">Lange Saunanacht – Abendprogramm</option>
+    <option value="show">Show-Aufguss – Musik &amp; Wedelchoreografie</option><option value="fire">Eis und Feuer – Themenaufguss</option><option value="orient">Orientalische Nacht</option><option value="viking">Wikinger-Aufguss</option><option value="comedy">Comedy-Aufguss</option><option value="longnight">Lange Saunanacht – Abendprogramm</option><option value="banja">Russisches Banja-Ritual – Wenik &amp; Dampf</option>
    </select></div>
    <div class="world-event-stage" aria-live="polite"><strong id="worldAufgussStageTitle">Bereit für den Aufguss</strong><p id="worldAufgussStageText">Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf Schritt für Schritt zu erleben.</p><div class="world-event-progress"><span id="worldAufgussProgress"></span></div><small id="worldAufgussStep">Noch nicht gestartet</small></div>
    <div class="actions"><button class="primary" type="button" id="worldAufgussStart">▶ Start</button><button type="button" id="worldAufgussPause" disabled>Ⅱ Pause</button><button type="button" id="worldAufgussStop" disabled>■ Stopp</button></div>
@@ -2488,7 +2488,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   const startBtn=document.getElementById('worldAufgussStart');
   const pauseBtn=document.getElementById('worldAufgussPause');
   const stopBtn=document.getElementById('worldAufgussStop');
-  const eventNames={show:'Show-Aufguss',fire:'Eis und Feuer',orient:'Orientalische Nacht',viking:'Wikinger-Aufguss',comedy:'Comedy-Aufguss',longnight:'Lange Saunanacht'};
+  const eventNames={show:'Show-Aufguss',fire:'Eis und Feuer',orient:'Orientalische Nacht',viking:'Wikinger-Aufguss',comedy:'Comedy-Aufguss',longnight:'Lange Saunanacht',banja:'Russisches Banja-Ritual'};
   const normalVisitSteps=[
    ['Ankommen & Umkleiden','Die Gäste kommen in Ruhe an, ziehen sich um und verstauen ihre Sachen.'],
    ['Duschen & vorbereiten','Vor dem Saunagang wird gründlich geduscht und das Handtuch vorbereitet.'],
@@ -2496,6 +2496,15 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    ['Klassischer Aufguss','Wenn gerade ein normaler Aufguss angeboten wird, kommt der Aufgussmeister mit rutschfesten Saunaschuhen herein. Wasser kommt auf die Steine; es folgen ruhige Wedelrunden ohne Showprogramm.'],
    ['Abkühlen','Nach dem Saunagang gehen die Gäste hinaus, duschen oder kühlen sich an der frischen Luft ab.'],
    ['Ruhepause','Die Gäste entspannen auf den Ruheliegen. Danach können sie einen weiteren Saunagang machen oder den Besuch beenden.']
+  ];
+  const banjaSteps=[
+   ['Banja-Abend & Begrüßung','Die Gäste kommen zum besonderen Banja-Angebot. Der Ablauf, die Hitze und die freiwillige Teilnahme am Wenik-Ritual werden vorher erklärt.'],
+   ['Aufwärmen','In der warmen Banja-Sauna sitzen die Gäste zunächst ruhig und gewöhnen sich an das feuchte, warme Klima. Niemand muss länger bleiben als angenehm.'],
+   ['Dampf vorbereiten','Der Banja-Meister gibt portionsweise Wasser auf die heißen Steine. Der Dampf wird langsam aufgebaut; die Gäste können jederzeit pausieren oder den Raum verlassen.'],
+   ['Wenik vorbereiten','Birken- oder Eichen-Wenik wird angefeuchtet und vorbereitet. Die Blätter werden sanft bewegt; das Ritual wird vorher erklärt und nur mit ausdrücklicher Zustimmung durchgeführt.'],
+   ['Sanftes Wenik-Ritual','Der Banja-Meister fächelt behutsam warme, duftende Luft mit dem Wenik zu. Falls vereinbart, folgen leichte, kontrollierte Berührungen mit den Zweigen – niemals schmerzhaft oder gegen den Willen eines Gastes.'],
+   ['Abkühlen & Erfrischen','Nach dem Ritual verlassen die Gäste die Hitze in ihrem eigenen Tempo, kühlen sich schonend ab und trinken Wasser.'],
+   ['Tee & Ruhe','Zum Abschluss gibt es eine längere Ruhepause, auf Wunsch Tee und Zeit zum Erholen.']
   ];
   const eventSteps=[
    ['Einlass & Platz nehmen','Die Gäste betreten die Sauna, wählen ihren Platz und legen ihr Handtuch vollständig unter den Körper.'],
@@ -2507,7 +2516,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    ['Abkühlen & Erholen','Die Gäste verlassen die Sauna, duschen oder kühlen sich ab und ruhen anschließend.']
   ];
   let eventTimer=null,eventIndex=0,eventRunning=false,eventPaused=false;
-  function currentVisitSteps(){return visitMode.value==='normal'?normalVisitSteps:eventSteps}
+  function currentVisitSteps(){return visitMode.value==='normal'?normalVisitSteps:(eventType.value==='banja'?banjaSteps:eventSteps)}
   function currentVisitName(){return visitMode.value==='normal'?'Normaler Saunabesuch':eventNames[eventType.value]}
   function paintVisitMode(){
    const special=visitMode.value==='event';
