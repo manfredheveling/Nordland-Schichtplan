@@ -690,7 +690,7 @@ header,main{position:relative;z-index:1}
    </select></div>
    <div class="world-event-stage" aria-live="polite"><strong id="worldAufgussStageTitle">Bereit für den Aufguss</strong><p id="worldAufgussStageText">Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf Schritt für Schritt zu erleben.</p><div class="world-event-progress"><span id="worldAufgussProgress"></span></div><small id="worldAufgussStep">Noch nicht gestartet</small></div>
    <div class="actions"><button class="primary" type="button" id="worldAufgussStart">▶ Start</button><button type="button" id="worldAufgussPause" disabled>Ⅱ Pause</button><button type="button" id="worldAufgussStop" disabled>■ Stopp</button></div>
-   <p class="hint">Mit Musik- und Lichtshow, Duftwechseln, kräftigen Wedelrunden, kontrolliertem Eis-Moment auf den heißen Steinen, großem Finale, Abkühlung und Ruhephase. Eis wird niemals in Richtung Gäste geworfen; offenes Feuer gibt es nicht.</p>
+   <p class="hint">Mit Musik- und Lichtshow, Duftwechseln, Handtuch-Akrobatik mit Achterfiguren und Drehungen, kräftigen Wedelrunden, kontrolliertem Eis-Moment auf den heißen Steinen, großem Finale, Abkühlung und Ruhephase. Eis wird niemals in Richtung Gäste geworfen; offenes Feuer gibt es nicht.</p>
   </div>
   <div class="card world-cabin-panel hidden" id="worldCabinPanel">
    <h3 class="title" style="font-size:18px">🏡 Saunakabinen entdecken</h3>
@@ -2523,6 +2523,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     ['Glutstimmung','Warme rot-orange Beleuchtung und kraftvolle Musik erzeugen eine Glut-Atmosphäre – ohne offene Flammen oder Brandstoffe.'],
     ['Erste Hitzewelle','Ein dosierter Duftaufguss steigt auf. Der Meister verteilt den Dampf mit kontrollierten, kräftigen Wedelbewegungen.'],
     ['Eiskugeln auf den Steinen','Vorbereitete Eis- oder Duftkugeln werden vorsichtig direkt auf die heißen Steine gelegt. Das Zischen und der zusätzliche Dampf bilden den Kältekontrast – nichts wird zu Gästen geworfen.'],
+    ['Handtuch-Figuren im Glutlicht','Der Meister verbindet schnelle Achter, diagonale Schwünge und fließende Drehungen mit dem Musikrhythmus. Die Bewegungen bleiben kontrolliert und mit Abstand zu Gästen und Ofen.'],
     ['Feuerfinale aus Licht','Die Lichtstimmung wechselt dynamisch zwischen warmem Glühen und kühlen Blautönen. Eine letzte abgestimmte Wedelrunde bildet das Finale.'],
     ['Abkühlen & Ruhe','Die Gäste verlassen die Kabine ohne Eile, kühlen sich ab, trinken Wasser und ruhen.']
    ],
@@ -2531,6 +2532,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     ['Stimmung & Klang','Sanfte orientalisch inspirierte Instrumentalmusik und warme Laternen-Lichtstimmung schaffen den Rahmen.'],
     ['Duftreise','Milde, vorher angekündigte Duftnoten – beispielsweise Orange oder Rose – werden sparsam und passend zur Verträglichkeit eingesetzt.'],
     ['Dampf & Fächer','Der Meister gibt dosiert Wasser auf die Steine und verteilt den Dampf in ruhigen, fließenden Wedelbewegungen.'],
+    ['Tuch-Tanz im Lichterglanz','Der Meister führt elegante Handtuch-Schleifen, fließende Achter und sanfte Drehungen passend zur Musik vor – ohne Gäste zu berühren.'],
     ['Finale im Lichterglanz','Musik und Licht steigern sich zu einer letzten Choreografie; ein sanfter Duftabschluss rundet das Erlebnis ab.'],
     ['Abkühlen & Teepause','Nach dem Verlassen der Sauna folgen Abkühlung, Wasser und eine längere Ruhepause.']
    ],
@@ -2539,6 +2541,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     ['Trommeln & Nordlicht','Rhythmische Trommelmusik trifft auf eine nordisch inspirierte Lichtstimmung.'],
     ['Waldduft','Eine passende, sparsam dosierte Nadelholz-Duftnote begleitet den ersten Aufguss.'],
     ['Kraftvolle Wedelrunde','Der Meister steigert die Dampfverteilung mit einer präzisen, rhythmischen Choreografie.'],
+    ['Wikinger-Handtuchshow','Zu den Trommeln zeigt der Meister kraftvolle, aber kontrollierte Handtuch-Achter, weite diagonale Schwünge und präzise Richtungswechsel.'],
     ['Eiszeichen & großes Finale','Eine vorbereitete Eis- oder Duftkugel wird sicher auf die Steine gelegt. Zischen, Dampf und Trommelrhythmus begleiten die letzte Wedelrunde.'],
     ['Ausklang','Die Gäste verlassen die Sauna in Ruhe, kühlen sich ab und erholen sich.']
    ],
@@ -2546,6 +2549,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     ['Comedy-Aufguss – Ansage','Der Meister begrüßt die Gäste mit einem lockeren Spruch und erklärt, dass niemand mitmachen oder aufstehen muss.'],
     ['Musik mit Überraschung','Ein überraschender, humorvoller Musikwechsel leitet die erste Runde ein.'],
     ['Dampf mit Augenzwinkern','Der erste Aufguss wird mit übertrieben ernster Moderation und sauberer Wedeltechnik begleitet.'],
+    ['Handtuch-Klamauk','Der Meister kombiniert übertriebene Verbeugungen mit sicheren Handtuch-Schleifen, kleinen Drehungen und überraschenden Stopps im Takt. Die Gäste bleiben sitzen.'],
     ['Der große Wedel-Moment','Ein geplanter Rhythmuswechsel sorgt für den Höhepunkt – die Gäste bleiben sicher sitzen.'],
     ['Eis-Pointe','Eine kleine Duft-Eiskugel landet vorsichtig auf den heißen Steinen und liefert das zischende Schluss-Gag-Geräusch.'],
     ['Verabschiedung','Der Meister beendet die Show mit einem letzten Spruch. Danach folgen Abkühlung und Ruhe.']
@@ -2555,6 +2559,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     ['Erste Runde: Sanfter Auftakt','Ein milderer Themenaufguss eröffnet den Abend. Die Gäste können die Intensität selbst einschätzen und jederzeit aussetzen.'],
     ['Lange Pause','Außerhalb der Sauna ist Zeit für Duschen, Abkühlung, Wasser und Ruhe. Es gibt keinen durchgehenden Hitzemarathon.'],
     ['Zweite Runde: Duft & Musik','Ein kräftigerer Show-Aufguss verbindet abgestimmte Düfte, Musik und mehrere Wedelrunden.'],
+    ['Handtuch-Showfinale','Eine längere Handtuch-Choreografie mit Achterfiguren, weiten Bögen und synchronen Bewegungen verbindet die Musik mit dem Dampf.'],
     ['Finale: Eis und Dampf','Als Höhepunkt wird eine vorbereitete Duft-Eiskugel vorsichtig auf die heißen Steine gelegt. Eine letzte Choreografie beendet das Programm.'],
     ['Nacht-Ausklang','Die Gäste kühlen sich in ihrem eigenen Tempo ab, trinken Wasser und können anschließend entspannen.']
    ]
