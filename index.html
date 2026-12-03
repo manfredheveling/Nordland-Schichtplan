@@ -3758,10 +3758,10 @@ var dt=Math.min((t-last)/1000,.06);last=t;
 var w=innerWidth,h=innerHeight,cw=Math.min(340,w*.76);
 /* Continuous flight: no mid-air pauses. */
 {
-x+=dir*(85+8*Math.sin(t/4500))*dt;
+x+=dir*(112+7*Math.sin(t/4500))*dt;
 /* Fly completely offscreen before returning at a new height. */
-if(dir===1&&x>w+cw){dir=-1;x=w+cw;phase++;turn=1;y=Math.max(35,Math.min(h-140,h*(.16+Math.random()*.62)))}
-if(dir===-1&&x< -cw){dir=1;x=-cw;phase++;turn=1;y=Math.max(35,Math.min(h-140,h*(.2+Math.random()*.55)))}
+if(dir===1&&x>w+12){dir=-1;x=w+8;phase++;turn=1;y=Math.max(35,Math.min(h-140,h*(.16+Math.random()*.62)))}
+if(dir===-1&&x< -cw-12){dir=1;x=-cw-8;phase++;turn=1;y=Math.max(35,Math.min(h-140,h*(.2+Math.random()*.55)))}
 }
 var targetY=h*(.35+.17*Math.sin(t/5500+phase*.7)+.08*Math.sin(t/9200));
 y+=Math.max(-35*dt,Math.min(35*dt,targetY-y));
