@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-advent10">
+<meta name="nordland-build" content="2026-12-03-advent-live10">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -385,6 +385,16 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 #adventHeader>*{position:relative;z-index:1}
 @keyframes nordlandAdventSnow{from{translate:0 -45px;opacity:0}15%{opacity:.85}85%{opacity:.85}to{translate:0 130px;opacity:0}}
 @media(prefers-reduced-motion:reduce){#adventHeader::before,#adventHeader::after{animation:none;opacity:.3}}
+
+/* Lebendiger Adventszauber: sanft schwebende Sterne, Lichtglanz und Schneeflocken */
+#adventHeader{background:radial-gradient(ellipse at 50% 25%,#3b684b,#102d23 72%,#092018)!important;box-shadow:0 0 28px #e3bd5440,inset 0 0 28px #f5d78b22!important}
+#adventHeader .advent-title{color:#ffe6a2;text-shadow:0 0 8px #ffd67b,0 0 19px #ffc14b88;animation:adventTitleGlow 3.6s ease-in-out infinite alternate}
+#adventHeader svg{filter:drop-shadow(0 0 9px #ffce6933);animation:adventWreathFloat 5s ease-in-out infinite alternate}
+#adventHeader::before{animation-duration:8s!important}
+#adventHeader::after{animation-duration:12s!important}
+@keyframes adventTitleGlow{from{text-shadow:0 0 5px #ffd67b55}to{text-shadow:0 0 12px #ffd67bcc,0 0 24px #ffb64088}}
+@keyframes adventWreathFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){#adventHeader .advent-title,#adventHeader svg{animation:none}}
 
 /* Adventskranz */
 #adventHeader{display:none;margin:0 0 14px;padding:10px;border-radius:19px;border:1px solid #b99b61;background:radial-gradient(ellipse,#28553c,#092f23);color:#fff1c9;text-align:center}
@@ -3516,7 +3526,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 (function nordlandAutomaticUpdates(){
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
 
-  const BUILD = '2026-12-03-advent10';
+  const BUILD = '2026-12-03-advent-live10';
   const CHECK_INTERVAL = 10 * 1000; // alle 10 Sekunden nach einer neuen Index suchen
   let checking = false;
   let updatePending = false;
