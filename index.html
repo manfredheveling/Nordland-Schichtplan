@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-santa-stories-31">
+<meta name="nordland-build" content="2026-12-04-santa-stories-32">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3765,6 +3765,10 @@ var actor=prop('g',{},scene);
 actor.innerHTML='<path d="M0 0 L-8 25 L-13 43 M-8 25 L7 43" stroke="#b52228" stroke-width="9" fill="none" stroke-linecap="round"/><ellipse cy="-5" rx="13" ry="17" fill="#d9292c" stroke="white" stroke-width="3"/><circle cy="-27" r="10" fill="#f4c39e"/><path d="M-10 -25 Q0 -5 10 -25" fill="white"/><path d="M-12 -34 L0 -49 L12 -34Z" fill="#d9292c" stroke="white"/><path class="repair-arm" d="M4 -9 L22 4" stroke="#d9292c" stroke-width="7" stroke-linecap="round"/>';
 actor.style.display='none';
 var wrap=prop('path',{d:'M24 111 l10 5 m-12 -1 l10 5 m-12 -1 l10 5',stroke:'#fff','stroke-width':5,fill:'none'},deer[2]);wrap.style.display='none';
+var sleigh=craft.querySelector('g[transform="translate(12 20)"]');
+var seated=prop('g',{},sleigh);Array.from(sleigh.children).filter(el=>el!==seated).slice(4,12).forEach(el=>seated.appendChild(el));
+var head=prop('g',{},seated);Array.from(seated.children).slice(1,6).forEach(el=>head.appendChild(el));
+var hand=actor.querySelector('.repair-arm');
 var runner=craft.querySelector('g[transform="translate(12 20)"] > path');
 var originalRunner=runner.getAttribute('d');
 var stories=[
@@ -3786,6 +3790,21 @@ if(['bird','owl','dove'].includes(k)){item.setAttribute('x',110+260*p);item.setA
 if(['gift','lostparcel','hat','lostbell','loststar'].includes(k)){item.setAttribute('x',95+45*q);item.setAttribute('y',65+75*q);}
 if(['sleep','yawn'].includes(k)){deer.forEach((d,i)=>d.setAttribute('transform',base[i]+' rotate('+(-8*q)+' 50 85)'));}
 if(p>=1&&arm)arm.style.transform='';
+var repairMotion=['break','repair','check','loosebolt','sparepart','rope','tangled','frozenrope'].includes(k);
+var step=Math.min(1,p*5,(1-p)*5);
+if(work){seated.style.opacity=String(1-step);if(hand)hand.setAttribute('transform','rotate('+(repairMotion?35*Math.sin(p*70):k==='bandage'||k==='checkleg'?22*Math.sin(p*35):12*Math.sin(p*20))+' 4 -9)');}
+else seated.style.opacity='1';
+if(k==='map'||k==='lostmap'||k==='compass'){head.setAttribute('transform','rotate('+(12*Math.sin(p*12)*q)+' 51 35)');if(arm)arm.style.transform='rotate('+(-65*Math.sin(Math.PI*Math.min(1,p*2)) + 25*Math.sin(p*24)*q)+'deg)';}
+if(k==='back'||k==='soreback'){actor.setAttribute('transform','translate(110 '+(105+25*q)+') rotate('+(-30*q)+')');if(hand)hand.setAttribute('transform','rotate(145 4 -9)');}
+if(k==='ice'){actor.setAttribute('transform','translate('+(90+65*q)+' '+(110+30*q)+') rotate('+(70*Math.sin(p*9)*q)+')');}
+if(k==='snowman'){item.setAttribute('font-size',String(12+28*p));item.setAttribute('y',140);}
+if(k==='snowball'){item.setAttribute('x',380-300*p);item.setAttribute('y',35-30*q);head.setAttribute('transform','rotate('+(-25*Math.sin(p*18)*q)+' 51 35)');}
+if(k==='glasses'){item.setAttribute('x',65);item.setAttribute('y',44+30*q);}
+if(k==='cookie'||k==='sandwich'||k==='coffee'||k==='tea'){item.setAttribute('x',80-15*q);item.setAttribute('y',75-35*q);head.setAttribute('transform','rotate('+(-12*q)+' 51 35)');}
+if(k==='sleep'||k==='yawn'){head.setAttribute('transform','rotate('+ (22*q)+' 51 35)');}
+if(k==='stretch'){seated.setAttribute('transform','translate(0 '+(-12*q)+')');}
+if(k==='sneeze'){head.setAttribute('transform','rotate('+(28*Math.sin(p*32)*q)+' 51 35)');}
+if(p>=1){seated.style.opacity='1';seated.removeAttribute('transform');head.removeAttribute('transform');item.setAttribute('font-size','32');if(hand)hand.removeAttribute('transform');}
 if(k==='break'&&p>.25){runner.setAttribute('d','M16 121 Q45 132 72 128 M83 125 Q145 120 155 104');}
 if(k==='repair'&&p>.65){runner.setAttribute('d',originalRunner);repaired=true;}
 if(k==='fall'){deer.forEach((d,i)=>d.setAttribute('transform',base[i]+' rotate('+(Math.sin(Math.PI*Math.min(1,p*1.6))* (i===2?65:35))+' 50 90)'));if(p>.7){bandage=true;wrap.style.display='';}}
