@@ -463,6 +463,15 @@ header,main{position:relative;z-index:1}
 .world-visitor{z-index:5;bottom:18%;width:13px;height:44px;border-radius:8px 8px 3px 3px;background:#33475b;transform:translateX(var(--move-x))}
 .world-visitor:before{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#d9aa83;top:-13px;left:-1px}
 .visitor-one{left:54%;bottom:18%}.visitor-two{left:66%;bottom:21%;transform:scale(.82) translateX(var(--move-x));background:#744c42}
+/* Sichtbare Handtuch-Choreografie während passender Show-Aufguss-Schritte */
+.world-towel-show{display:none;position:absolute;z-index:7;left:49%;bottom:36%;width:30%;height:34%;pointer-events:none;filter:drop-shadow(0 5px 5px #17202d66)}
+.world-scene.towel-show-active .world-towel-show{display:block}
+.world-towel-show i{position:absolute;left:34%;top:38%;width:48%;height:13%;border-radius:100% 12% 100% 12%;transform-origin:8% 50%;background:linear-gradient(180deg,#fff7d6,#e8a94b 48%,#9a552e);box-shadow:inset 0 2px 3px #fff9,0 2px 5px #39231666;animation:towelAerialOne 1.15s ease-in-out infinite}
+.world-towel-show i+ i{left:28%;top:53%;width:43%;height:11%;background:linear-gradient(180deg,#f6f7fa,#8eb6d9 55%,#355b83);animation:towelAerialTwo 1.35s ease-in-out infinite}
+.world-scene.towel-show-active .world-sauna{box-shadow:0 0 30px #ffc47a;filter:brightness(1.2) saturate(1.15)}
+@keyframes towelAerialOne{0%{transform:rotate(-38deg) scaleX(.55) translateY(8px)}25%{transform:rotate(28deg) scaleX(1.08) translateY(-12px)}50%{transform:rotate(78deg) scaleX(.72) translateY(4px)}75%{transform:rotate(5deg) scaleX(1.12) translateY(-8px)}100%{transform:rotate(-38deg) scaleX(.55) translateY(8px)}}
+@keyframes towelAerialTwo{0%{transform:rotate(42deg) scaleX(.65) translateY(-5px)}25%{transform:rotate(-25deg) scaleX(1.05) translateY(10px)}50%{transform:rotate(-72deg) scaleX(.72) translateY(-8px)}75%{transform:rotate(-4deg) scaleX(1.1) translateY(6px)}100%{transform:rotate(42deg) scaleX(.65) translateY(-5px)}}
+@media(prefers-reduced-motion:reduce){.world-scene.towel-show-active .world-towel-show i{animation:none;transform:rotate(-15deg)}}
 .world-scene-caption{z-index:8;position:absolute!important;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#102638bb;color:#fff;backdrop-filter:blur(5px)}
 .world-scene-caption strong{font-size:17px}.world-scene-caption span{font-size:12px}
 .world-cloud{z-index:1;top:19%;width:95px;height:25px;border-radius:30px;background:#fff9;filter:blur(1px)}.cloud-one{left:16%}.cloud-two{left:62%;top:29%;transform:scale(.7)}
@@ -660,7 +669,7 @@ header,main{position:relative;z-index:1}
   </div>
   <div class="card">
    <div class="world-scene-wrap"><div id="worldExperience" class="world-scene" data-world-season="winter" data-world-place="nature" role="img" aria-label="Räumliche Landschaftsvorschau">
-    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-sauna"></div><div class="world-sauna-window"></div><div class="world-sauna-steam"></div><div class="world-sauna-sign"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"></div><div class="world-visitor visitor-two"></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
+    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-sauna"></div><div class="world-sauna-window"></div><div class="world-sauna-steam"></div><div class="world-sauna-sign"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"></div><div class="world-visitor visitor-two"></div><div class="world-towel-show" aria-hidden="true"><i></i><i></i></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
    </div></div>
    <div class="world-move-controls"><button type="button" data-world-move="forward" aria-label="Vorwärts">▲</button><button type="button" data-world-move="left" aria-label="Nach links">◀</button><button type="button" data-world-move="back" aria-label="Zurück">▼</button><button type="button" data-world-move="right" aria-label="Nach rechts">▶</button><button type="button" data-world-move="reset">Blick zurücksetzen</button></div>
    <p class="hint">Mit den Pfeilen oder durch Ziehen in der Landschaft kannst du deinen Blick verändern.</p>
@@ -2575,6 +2584,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   }
   function paintEvent(){
    const steps=currentVisitSteps(),data=steps[eventIndex];
+   scene.classList.toggle('towel-show-active',/handtuch|wedelshow|wedel-choreografie/i.test(data[0]));
    stageTitle.textContent=data[0];stageText.textContent=data[1];
    stageStep.textContent=(eventIndex+1)+' von '+steps.length+' · '+currentVisitName();
    stageProgress.style.width=((eventIndex+1)/steps.length*100)+'%';
@@ -2584,6 +2594,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    stopBtn.disabled=!eventRunning&&!eventPaused;
   }
   function stopEvent(){
+   scene.classList.remove('towel-show-active');
    if(eventTimer){clearInterval(eventTimer);eventTimer=null}
    eventRunning=false;eventPaused=false;eventIndex=0;
    stageTitle.textContent=visitMode.value==='normal'?'Normaler Saunabesuch bereit':'Besonderes Event bereit';
@@ -2593,7 +2604,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   }
   function advanceEvent(){
    if(eventIndex<currentVisitSteps().length-1){eventIndex++;paintEvent()}
-   else{clearInterval(eventTimer);eventTimer=null;eventRunning=false;eventPaused=false;stageTitle.textContent=visitMode.value==='normal'?'Saunabesuch abgeschlossen':'Event beendet';stageText.textContent=visitMode.value==='normal'?'Der normale Saunabesuch ist durchlaufen. Jetzt folgen weitere Ruhe oder ein weiterer Saunagang.':'Das besondere Programm ist abgeschlossen. Jetzt folgen Abkühlung und Ruhephase.';stageStep.textContent='Alle Schritte durchlaufen';startBtn.disabled=false;pauseBtn.disabled=true;stopBtn.disabled=false}
+   else{clearInterval(eventTimer);eventTimer=null;eventRunning=false;eventPaused=false;scene.classList.remove('towel-show-active');stageTitle.textContent=visitMode.value==='normal'?'Saunabesuch abgeschlossen':'Event beendet';stageText.textContent=visitMode.value==='normal'?'Der normale Saunabesuch ist durchlaufen. Jetzt folgen weitere Ruhe oder ein weiterer Saunagang.':'Das besondere Programm ist abgeschlossen. Jetzt folgen Abkühlung und Ruhephase.';stageStep.textContent='Alle Schritte durchlaufen';startBtn.disabled=false;pauseBtn.disabled=true;stopBtn.disabled=false}
   }
   startBtn.addEventListener('click',()=>{
    if(eventRunning&&!eventPaused)return;
