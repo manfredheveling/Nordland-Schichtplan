@@ -1180,6 +1180,15 @@ header,main{position:relative;z-index:1}
 @keyframes flumeRide{0%,100%{transform:translateY(-3px) translateX(-4px)}45%{transform:translateY(12px) translateX(7px)}70%{transform:translateY(-8px) translateX(2px)}}
 @keyframes carouselRide{from{transform:rotate(-1deg) scale(1.02)}to{transform:rotate(1deg) scale(1.02)}}
 @media(prefers-reduced-motion:reduce){.world-zoo-creatures span,.world-scene.is-riding-coaster,.world-scene.is-riding-wheel>div:not(.world-scene-caption),.world-scene.is-riding-flume>div:not(.world-scene-caption),.world-scene.is-riding-carousel>div:not(.world-scene-caption){animation:none!important}}
+
+/* Zusammenhängende Erlebniswelt: Wege statt Bereichs-Menüs */
+.world-place-picker,.world-move-controls,.world-explore-tools,.world-discovery-stops,.world-fkk-controls{display:none!important}
+.world-scene{touch-action:pan-y;cursor:grab}
+.world-scene.is-dragging{cursor:grabbing}
+.world-scene.is-dragging .world-path{filter:brightness(1.12) saturate(1.12)}
+.world-scene-caption{pointer-events:none}
+.world-explore-note{font-weight:600;padding:10px 12px;border-radius:10px;background:var(--soft)}
+@media(prefers-reduced-motion:no-preference){.world-scene.is-dragging .world-hill,.world-scene.is-dragging .world-forest,.world-scene.is-dragging .world-water{transition:transform .12s ease-out}}
 </style>
 
 
@@ -1304,7 +1313,7 @@ header,main{position:relative;z-index:1}
     <button type="button" id="worldExploreExit" class="hidden">↩ Gebäude verlassen</button>
     <button type="button" id="worldExploreNight">🌙 Nacht ansehen</button>
    </div>
-   <p class="hint world-explore-note" id="worldExploreStatus" aria-live="polite">Du kannst die Richtungstasten oder Ziehen zum freien Umschauen nutzen. Wähle ein Ziel oder betrete ein Gebäude.</p>
+   <p class="hint world-explore-note" id="worldExploreStatus" aria-live="polite">Wische oder ziehe direkt in der Landschaft: links/rechts für verbundene Wege, nach oben/unten für Abzweigungen. Die Bereiche gehen ohne Menü ineinander über.</p>
 
    <div class="world-discovery card" aria-live="polite">
     <h3 class="title" style="font-size:17px">🧭 Was möchtest du entdecken?</h3>
@@ -3115,9 +3124,59 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.worldPlace;if(next==='sauna'){requestAdultAccess('Sauna & Wellness',()=>{place=next;paint()});return}place=next;paint()}));
   document.querySelectorAll('[data-world-move]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.worldMove;if(v==='reset'){x=0;y=0;if(fkkInside){fkkX=50;fkkY=14;fkkDestination='path'}}else if(v==='left'){x=Math.max(-90,x-24);if(fkkInside){fkkX=Math.max(8,fkkX-6);fkkDestination='path'}}else if(v==='right'){x=Math.min(90,x+24);if(fkkInside){fkkX=Math.min(92,fkkX+6);fkkDestination='path'}}else if(v==='forward'){y=Math.max(-45,y-12);if(fkkInside){fkkY=Math.min(50,fkkY+6);fkkDestination='path'}}else if(v==='back'){y=Math.min(45,y+12);if(fkkInside){fkkY=Math.max(7,fkkY-6);fkkDestination='path'}}updateFkkExplorer();paint()}));
   let drag=null;
+  const walkRoutes={
+   nature:{left:'lake',up:'zoo'},
+   lake:{right:'nature',left:'sauna'},
+   sauna:{right:'lake',left:'amusement'},
+   amusement:{right:'sauna',up:'zoo'},
+   zoo:{down:'nature',right:'amusement'}
+  };
+  function announceWalk(message){if(exploreStatus)exploreStatus.textContent=message}
+  function moveToConnectedArea(direction){
+   if(interior){announceWalk('Verlasse zuerst das Gebäude über den Ausgang, bevor du den Weg weitergehst.');return}
+   if(fkkInside){
+    if(direction==='down'){
+     fkkInside=false;fkkDestination='path';paint();
+     announceWalk('Du gehst über den geschützten Zugangsweg zurück zum allgemeinen Seeufer.');
+    }else if(direction==='left'||direction==='right'){
+     fkkX=Math.max(12,Math.min(88,fkkX+(direction==='left'?12:-12)));fkkDestination='path';updateFkkExplorer();paint();
+     announceWalk('Du gehst auf dem Rundweg durch die separate FKK-Bucht. Der Familien- und Kinderbereich bleibt räumlich getrennt.');
+    }else announceWalk('Hier endet der Weg am geschützten Ufer. Mit einer Wischbewegung nach unten kommst du zurück zum allgemeinen Seeufer.');
+    return;
+   }
+   if(place==='lake'&&direction==='up'){
+    requestAdultAccess('FKK-Bereich',()=>{fkkInside=true;fkkX=50;fkkY=14;fkkDestination='path';x=0;y=0;updateFkkExplorer();paint();announceWalk('Du hast den getrennten, ausschließlich Erwachsenen vorbehaltenen FKK-Bereich betreten. Nach unten wischst du zurück zum allgemeinen Seeufer.')});
+    return;
+   }
+   const next=walkRoutes[place]?.[direction];
+   if(!next){announceWalk('In diese Richtung führt hier kein Weg weiter. Wische in eine andere Richtung, um den verbundenen Weg zu erkunden.');return}
+   const arrive=()=>{
+    place=next;x=0;y=0;interior=false;
+    if(next!=='lake')fkkInside=false;
+    paint();
+    const descriptions={
+     nature:'Du erreichst die Naturlichtung mit Waldwegen, Spiel- und Picknickbereich.',
+     lake:'Der Waldweg öffnet sich direkt zum Strand und zum Natursee.',
+     sauna:'Vom Uferweg kommst du über einen bepflanzten Gartenweg in die Sauna- und Wellnesslandschaft.',
+     amusement:'Der Gartenweg führt dich weiter zum Freizeitpark mit Riesenrad und Fahrgeschäften.',
+     zoo:'Du erreichst den Tierpark über einen begrünten Familienweg mit Gehegen und Volieren.'
+    };
+    announceWalk(descriptions[next]+' Wische weiter, um den nächsten verbundenen Bereich zu erreichen.');
+   };
+   if(next==='sauna')requestAdultAccess('Sauna & Wellness',arrive);else arrive();
+  }
   scene.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,baseX:x,baseY:y};scene.classList.add('is-dragging');try{scene.setPointerCapture(e.pointerId)}catch(_){}});
   scene.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;x=Math.max(-90,Math.min(90,drag.baseX+(e.clientX-drag.x)*.5));y=Math.max(-45,Math.min(45,drag.baseY+(e.clientY-drag.y)*.28));paint()});
-  const stopDrag=()=>{drag=null;scene.classList.remove('is-dragging')};scene.addEventListener('pointerup',stopDrag);scene.addEventListener('pointercancel',stopDrag);scene.addEventListener('lostpointercapture',stopDrag);
+  const stopDrag=()=>{drag=null;scene.classList.remove('is-dragging')};
+  scene.addEventListener('pointerup',e=>{
+   if(!drag||drag.id!==e.pointerId)return;
+   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+   stopDrag();
+   if(Math.max(Math.abs(dx),Math.abs(dy))<72)return;
+   if(Math.abs(dx)>Math.abs(dy)*1.25)moveToConnectedArea(dx<0?'left':'right');
+   else if(Math.abs(dy)>Math.abs(dx)*1.25)moveToConnectedArea(dy<0?'up':'down');
+  });
+  scene.addEventListener('pointercancel',stopDrag);scene.addEventListener('lostpointercapture',stopDrag);
   // Freie Erkundung: Ziele ansteuern, Gebäude betreten und Tag-/Nachtstimmung umschalten.
   const exploreSelect=document.getElementById('worldExploreDestination'),exploreGo=document.getElementById('worldExploreGo'),exploreDoor=document.getElementById('worldExploreDoor'),exploreExit=document.getElementById('worldExploreExit'),exploreNight=document.getElementById('worldExploreNight'),exploreStatus=document.getElementById('worldExploreStatus');
   let interior=false,nightMode=false,interiorLightOn=false,interiorWindowOpen=false,interiorSeatSelected=false,interiorDetailFocused=false;
