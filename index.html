@@ -690,7 +690,7 @@ header,main{position:relative;z-index:1}
    </select></div>
    <div class="world-event-stage" aria-live="polite"><strong id="worldAufgussStageTitle">Bereit für den Aufguss</strong><p id="worldAufgussStageText">Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf Schritt für Schritt zu erleben.</p><div class="world-event-progress"><span id="worldAufgussProgress"></span></div><small id="worldAufgussStep">Noch nicht gestartet</small></div>
    <div class="actions"><button class="primary" type="button" id="worldAufgussStart">▶ Start</button><button type="button" id="worldAufgussPause" disabled>Ⅱ Pause</button><button type="button" id="worldAufgussStop" disabled>■ Stopp</button></div>
-   <p class="hint">Mit Begrüßung, Wasseraufguss, Wedelrunden, Abschluss, Abkühlung und Ruhephase.</p>
+   <p class="hint">Mit Musik- und Lichtshow, Duftwechseln, kräftigen Wedelrunden, kontrolliertem Eis-Moment auf den heißen Steinen, großem Finale, Abkühlung und Ruhephase. Eis wird niemals in Richtung Gäste geworfen; offenes Feuer gibt es nicht.</p>
   </div>
   <div class="card world-cabin-panel hidden" id="worldCabinPanel">
    <h3 class="title" style="font-size:18px">🏡 Saunakabinen entdecken</h3>
@@ -2507,13 +2507,14 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    ['Tee & Ruhe','Zum Abschluss gibt es eine längere Ruhepause, auf Wunsch Tee und Zeit zum Erholen.']
   ];
   const eventSteps=[
-   ['Einlass & Platz nehmen','Die Gäste betreten die Sauna, wählen ihren Platz und legen ihr Handtuch vollständig unter den Körper.'],
-   ['Begrüßung','Der Aufgussmeister kommt mit rutschfesten Saunaschuhen herein, begrüßt die Gäste und erklärt den Ablauf.'],
-   ['Vorbereitung','Wasser und passende Düfte werden vorbereitet. Bei Themenaufgüssen beginnt die abgestimmte Musik- und Lichtstimmung.'],
-   ['Erste Aufgussrunde','Wasser wird auf die heißen Steine gegeben. Der Dampf steigt auf und der Meister beginnt mit ruhigen Wedelbewegungen.'],
-   ['Weitere Wedelrunden','Die Intensität steigert sich in mehreren Runden. Beim Show-Aufguss wechseln Choreografie und Musik passend zum Thema.'],
-   ['Abschluss','Der Meister beendet den Aufguss, verabschiedet die Gäste und gibt den Weg zum Abkühlen frei.'],
-   ['Abkühlen & Erholen','Die Gäste verlassen die Sauna, duschen oder kühlen sich ab und ruhen anschließend.']
+   ['Einlass & Platz nehmen','Die Gäste betreten die Sauna, wählen ihren Platz und legen ihr Handtuch vollständig unter den Körper. Für die Show bleiben alle sitzen; wer sich unwohl fühlt, kann jederzeit hinausgehen.'],
+   ['Show-Begrüßung','Der Aufgussmeister kommt mit rutschfesten Saunaschuhen herein, begrüßt die Gäste und erklärt Thema, Duftfolge und sichere Abläufe.'],
+   ['Licht, Musik & Düfte','Die Musik startet passend zum gewählten Thema. Die Beleuchtung wechselt stimmungsvoll; mehrere abgestimmte Düfte werden für die Runden vorbereitet.'],
+   ['Erste Aufgussrunde','Der Meister gibt kontrolliert Wasser mit Duft auf die heißen Steine. Eine kräftige Dampfwolke steigt auf, dazu beginnt die erste passende Wedel-Choreografie.'],
+   ['Der Eis-Moment','Als besonderer Höhepunkt legt der Meister vorsichtig vorbereitete Eisstücke oder Duft-Eiskugeln auf die heißen Steine – kein Werfen in Richtung Gäste. Es zischt, schmilzt und erzeugt einen eindrucksvollen zusätzlichen Dampf- und Dufteffekt.'],
+   ['Finale: Wedelshow','Musik, Licht und mehrere Wedelrunden steigern sich zum Finale. Je nach Thema kommen rhythmische Choreografie, überraschende Musikwechsel und weitere Duftakzente hinzu. Effekte bleiben kontrolliert; echtes offenes Feuer gibt es nicht.'],
+   ['Abschluss & Verlassen','Der Meister beendet die Show klar und gibt den Gästen Zeit, die Sauna ruhig und ohne Gedränge zu verlassen.'],
+   ['Abkühlen & Erholen','Die Gäste duschen oder kühlen sich an der frischen Luft ab, trinken Wasser und gönnen sich eine Ruhepause.'] 
   ];
   let eventTimer=null,eventIndex=0,eventRunning=false,eventPaused=false;
   function currentVisitSteps(){return visitMode.value==='normal'?normalVisitSteps:(eventType.value==='banja'?banjaSteps:eventSteps)}
