@@ -644,6 +644,33 @@ header,main{position:relative;z-index:1}
 @keyframes world-leaf-fall{0%{translate:0 -10px;rotate:0;opacity:0}12%{opacity:.9}100%{translate:45px 360px;rotate:280deg;opacity:0}}
 @media(prefers-reduced-motion:reduce){.world-nature-life i{animation:none!important}}
 
+
+/* Zusätzliche räumliche Ufer- und Aufenthaltsbereiche für Natursee und Naturpark */
+.world-shore,.world-pier,.world-lakeside-lawn,.world-beach-umbrella,.world-bench{display:none;position:absolute;pointer-events:none}
+.world-shore{z-index:3;left:-4%;bottom:23%;width:63%;height:13%;background:linear-gradient(180deg,#d9c99e,#a88d62);clip-path:polygon(0 42%,22% 10%,48% 28%,70% 0,100% 34%,86% 100%,0 100%);filter:drop-shadow(0 3px 4px #20352c55)}
+.world-lakeside-lawn{z-index:3;left:0;bottom:0;width:54%;height:24%;background:linear-gradient(160deg,#91ad68,#547b4d 70%,#355d43);clip-path:polygon(0 12%,100% 0,86% 100%,0 100%)}
+.world-pier{z-index:4;left:41%;bottom:17%;width:34%;height:9%;background:linear-gradient(180deg,#b58a59,#765638);clip-path:polygon(0 12%,100% 0,100% 100%,0 85%);transform:rotate(-7deg);box-shadow:0 6px 9px #172b2540}
+.world-pier i{position:absolute;top:5%;bottom:0;width:5px;background:#60472f;box-shadow:0 0 0 1px #e0bd8a55}
+.world-pier i:nth-child(1){left:12%}.world-pier i:nth-child(2){left:38%}.world-pier i:nth-child(3){left:65%}.world-pier i:nth-child(4){left:90%}
+.world-beach-umbrella{z-index:5;left:16%;bottom:24%;width:13%;height:19%}
+.world-beach-umbrella:before{content:"";position:absolute;left:48%;top:24%;height:76%;width:3px;background:#624a32}
+.world-beach-umbrella:after{content:"";position:absolute;left:0;top:0;width:100%;height:42%;background:conic-gradient(from 180deg at 50% 100%,#e8e0c8 0 45deg,#d96f55 45deg 90deg,#f4e7c9 90deg 135deg,#d96f55 135deg 180deg);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:50% 50% 8% 8%}
+.world-bench{z-index:5;left:5%;bottom:12%;width:20%;height:8%;border-top:5px solid #8a5e3b;border-bottom:4px solid #68462e;transform:skewX(-9deg)}
+.world-bench i{position:absolute;top:0;bottom:-12px;width:4px;background:#62452f}
+.world-bench i:first-child{left:18%}.world-bench i:last-child{right:18%}
+.world-scene[data-world-place="lake"] .world-shore,
+.world-scene[data-world-place="lake"] .world-pier,
+.world-scene[data-world-place="lake"] .world-lakeside-lawn,
+.world-scene[data-world-place="lake"] .world-beach-umbrella,
+.world-scene[data-world-place="lake"] .world-bench{display:block}
+.world-scene[data-world-place="nature"] .world-bench,
+.world-scene[data-world-place="nature"] .world-lakeside-lawn{display:block;opacity:.9}
+.world-scene[data-world-place="lake"] .world-pier{animation:world-pier-rock 5s ease-in-out infinite alternate}
+.world-scene[data-world-place="lake"] .world-beach-umbrella{filter:drop-shadow(0 4px 3px #20352c55)}
+@keyframes world-pier-rock{from{translate:0 0}to{translate:0 2px}}
+@media(max-width:560px){.world-pier{left:43%;width:37%;bottom:17%}.world-beach-umbrella{left:13%;width:16%}.world-shore{width:68%}}
+@media(prefers-reduced-motion:reduce){.world-scene[data-world-place="lake"] .world-pier{animation:none}}
+
 </style>
 
 
@@ -738,7 +765,7 @@ header,main{position:relative;z-index:1}
   </div>
   <div class="card">
    <div class="world-scene-wrap"><div id="worldExperience" class="world-scene" data-world-season="winter" data-world-place="nature" role="img" aria-label="Räumliche Landschaftsvorschau">
-    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-nature-life" aria-hidden="true"><i class="world-bird bird-one"></i><i class="world-bird bird-two"></i><i class="world-butterfly butterfly-one"></i><i class="world-butterfly butterfly-two"></i><i class="world-reed reed-one"></i><i class="world-reed reed-two"></i><i class="world-ripple ripple-one"></i><i class="world-ripple ripple-two"></i><i class="world-leaf leaf-one"></i><i class="world-leaf leaf-two"></i></div><div class="world-sauna"></div><div class="world-sauna-window"></div><div class="world-sauna-steam"></div><div class="world-sauna-sign"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-visitor visitor-two"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-towel-show" aria-hidden="true"><i></i><i></i></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
+    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-shore"></div><div class="world-pier"><i></i><i></i><i></i><i></i></div><div class="world-lakeside-lawn"></div><div class="world-beach-umbrella"><i></i></div><div class="world-bench"><i></i><i></i></div><div class="world-nature-life" aria-hidden="true"><i class="world-bird bird-one"></i><i class="world-bird bird-two"></i><i class="world-butterfly butterfly-one"></i><i class="world-butterfly butterfly-two"></i><i class="world-reed reed-one"></i><i class="world-reed reed-two"></i><i class="world-ripple ripple-one"></i><i class="world-ripple ripple-two"></i><i class="world-leaf leaf-one"></i><i class="world-leaf leaf-two"></i></div><div class="world-sauna"></div><div class="world-sauna-window"></div><div class="world-sauna-steam"></div><div class="world-sauna-sign"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-visitor visitor-two"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-towel-show" aria-hidden="true"><i></i><i></i></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
    </div></div>
    <div class="world-move-controls"><button type="button" data-world-move="forward" aria-label="Vorwärts">▲</button><button type="button" data-world-move="left" aria-label="Nach links">◀</button><button type="button" data-world-move="back" aria-label="Zurück">▼</button><button type="button" data-world-move="right" aria-label="Nach rechts">▶</button><button type="button" data-world-move="reset">Blick zurücksetzen</button></div>
    <p class="hint">Mit den Pfeilen oder durch Ziehen in der Landschaft kannst du deinen Blick verändern.</p>
