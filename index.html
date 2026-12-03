@@ -439,6 +439,55 @@ header,main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){
  #seasonWorld .season-particle{animation-duration:35s!important}
 }
+
+/* Offlinefähige räumliche Erlebniswelt-Vorschau; getrennt von Kalender-Wettereffekten */
+.world-place-picker,.world-season-picker{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.world-place-picker button,.world-season-picker button{flex:1 1 auto;min-height:42px}
+.world-place-picker button.active,.world-season-picker button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.world-scene-wrap{perspective:900px;overflow:hidden;border-radius:17px;background:#9fc4df}
+.world-scene{height:clamp(310px,55vh,520px);min-height:310px;position:relative;overflow:hidden;isolation:isolate;border-radius:17px;--move-x:0px;--move-y:0px}
+.world-scene>div:not(.world-scene-caption){position:absolute;pointer-events:none}
+.world-sky{inset:0;background:linear-gradient(#8bc4e9,#d7efff 56%,#f1f5e9)}
+.world-sun{width:62px;height:62px;right:13%;top:12%;border-radius:50%;background:#ffe9a1;box-shadow:0 0 42px #fff3a7aa}
+.world-mountains{left:-10%;right:-10%;bottom:42%;height:34%;background:linear-gradient(145deg,#718c9a,#9bb0b4);clip-path:polygon(0 100%,12% 45%,22% 76%,39% 12%,53% 73%,68% 28%,83% 75%,93% 42%,100% 100%);transform:translateX(calc(var(--move-x)*-.18))}
+.world-hill{left:-12%;right:-12%;border-radius:50% 50% 0 0}
+.hill-back{height:43%;bottom:20%;background:linear-gradient(160deg,#8eaf83,#668e70);transform:translateX(calc(var(--move-x)*-.35))}
+.hill-front{height:37%;bottom:-7%;background:linear-gradient(160deg,#75a36d,#315e4b);transform:translateX(calc(var(--move-x)*-.65))}
+.world-forest{left:-8%;right:-8%;bottom:24%;height:36%;display:flex;align-items:flex-end;justify-content:space-around;transform:translateX(calc(var(--move-x)*-.5))}
+.world-forest i{display:block;width:0;height:0;border-left:clamp(17px,3vw,34px) solid transparent;border-right:clamp(17px,3vw,34px) solid transparent;border-bottom:clamp(62px,13vw,132px) solid #285b49;filter:drop-shadow(5px 7px 3px #183d3540)}
+.world-forest i:nth-child(2n){border-bottom-color:#397354;transform:scale(.76);transform-origin:bottom}
+.world-path{z-index:3;left:34%;bottom:-20%;width:35%;height:56%;background:linear-gradient(90deg,#c7b38a,#e5d5ad 48%,#bca77e);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);transform:translateX(var(--move-x)) translateY(var(--move-y))}
+.world-water{z-index:2;display:none;left:-5%;right:-5%;bottom:0;height:36%;background:linear-gradient(#a7dce5,#388ba0 70%,#1d6178);clip-path:polygon(0 22%,22% 0,45% 16%,70% 3%,100% 20%,100% 100%,0 100%);transform:translateX(calc(var(--move-x)*-.4))}
+.world-sauna{z-index:4;display:none;width:26%;height:26%;right:13%;bottom:27%;background:linear-gradient(90deg,#70452d,#b77b4a 50%,#68402a);clip-path:polygon(0 28%,50% 0,100% 28%,100% 100%,0 100%)}
+.world-sauna:after{content:"";position:absolute;left:42%;top:45%;width:18%;height:55%;background:#38271e}
+.world-visitor{z-index:5;bottom:18%;width:13px;height:44px;border-radius:8px 8px 3px 3px;background:#33475b;transform:translateX(var(--move-x))}
+.world-visitor:before{content:"";position:absolute;width:15px;height:15px;border-radius:50%;background:#d9aa83;top:-13px;left:-1px}
+.visitor-one{left:54%;bottom:18%}.visitor-two{left:66%;bottom:21%;transform:scale(.82) translateX(var(--move-x));background:#744c42}
+.world-scene-caption{z-index:8;position:absolute!important;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#102638bb;color:#fff;backdrop-filter:blur(5px)}
+.world-scene-caption strong{font-size:17px}.world-scene-caption span{font-size:12px}
+.world-cloud{z-index:1;top:19%;width:95px;height:25px;border-radius:30px;background:#fff9;filter:blur(1px)}.cloud-one{left:16%}.cloud-two{left:62%;top:29%;transform:scale(.7)}
+.world-scene[data-world-season="winter"] .world-sky{background:linear-gradient(#789bb8,#d8e8f1 62%,#f7fbff)}
+.world-scene[data-world-season="winter"] .world-hill{background:linear-gradient(#eef6fa,#b8d0df)}
+.world-scene[data-world-season="winter"] .world-forest i{border-bottom-color:#466777}
+.world-scene[data-world-season="winter"] .world-forest i:nth-child(2n){border-bottom-color:#648494}
+.world-scene[data-world-season="winter"] .world-path{background:linear-gradient(90deg,#dce8ed,#fff 48%,#d4e0e6)}
+.world-scene[data-world-season="spring"] .world-sky{background:linear-gradient(#87c8ed,#e2f5ff 60%,#f4f6df)}
+.world-scene[data-world-season="spring"] .world-hill{background:linear-gradient(#a9cf8b,#6b9b61)}
+.world-scene[data-world-season="spring"] .world-forest i{border-bottom-color:#57945b}
+.world-scene[data-world-season="summer"] .world-sky{background:linear-gradient(#58afe8,#c5eaff 65%,#f5e7b5)}
+.world-scene[data-world-season="summer"] .world-hill{background:linear-gradient(#7fb65f,#3d7c4c)}
+.world-scene[data-world-season="summer"] .world-forest i{border-bottom-color:#246341}
+.world-scene[data-world-season="autumn"] .world-sky{background:linear-gradient(#8bb2c8,#f4d7ad 70%,#e8c78b)}
+.world-scene[data-world-season="autumn"] .world-hill{background:linear-gradient(#bd985c,#79583c)}
+.world-scene[data-world-season="autumn"] .world-forest i{border-bottom-color:#a75c25}
+.world-scene[data-world-place="sauna"] .world-sauna{display:block}
+.world-scene[data-world-place="sauna"] .world-water{display:block;left:2%;right:44%;height:22%;bottom:0}
+.world-scene[data-world-place="lake"] .world-water{display:block}
+.world-move-controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:12px}
+.world-move-controls button{min-width:52px;min-height:46px;font-size:18px}
+.world-move-controls button[data-world-move="reset"]{font-size:12px;min-width:150px}
+@media(max-width:560px){.world-scene{height:360px}.world-place-picker button{flex-basis:30%;font-size:12px;padding:8px 5px}.world-season-picker button{font-size:11px;padding:8px 5px}}
+
 </style>
 
 
@@ -508,6 +557,7 @@ header,main{position:relative;z-index:1}
  </div>
  <nav class="tabs" aria-label="Hauptbereiche">
   <button class="active" data-tab="calendar"><span style="display:block;font-size:25px;margin-bottom:5px">▦</span>Schichtkalender</button>
+  <button data-tab="world"><span style="display:block;font-size:25px;margin-bottom:5px">🌍</span>3D-Erlebniswelt</button>
   <button data-tab="leave"><span style="display:block;font-size:25px;margin-bottom:5px">🏖️</span>Urlaubsplaner</button>
   <button data-tab="day"><span style="display:block;font-size:25px;margin-bottom:5px">☷</span>Terminübersicht</button>
   <button data-tab="year"><span style="display:block;font-size:25px;margin-bottom:5px">▤</span>Jahresübersicht</button>
@@ -521,6 +571,22 @@ header,main{position:relative;z-index:1}
   <button class="share-nav" type="button" data-action="share"><span style="display:block;font-size:25px;margin-bottom:5px">↗</span>Daten teilen</button>
 
  </nav>
+ <section id="world" class="hidden">
+  <div class="card">
+   <div class="row" style="align-items:flex-start;flex-wrap:wrap"><div><h2 class="title">🌍 Erlebniswelt entdecken</h2><p class="sub">Eine eigene Erlebnis-Seite – unabhängig vom aktuellen Wetter auf der Kalenderseite.</p></div><span class="pill" id="worldSeasonLabel">Jahreszeit wird erkannt …</span></div>
+   <div class="world-place-picker"><button type="button" class="active" data-world-place="nature">🌲 Naturwelt</button><button type="button" data-world-place="sauna">♨️ Sauna &amp; Wellness</button><button type="button" data-world-place="lake">🏞️ FKK-Badesee</button></div>
+   <div class="world-season-picker"><button type="button" data-world-season="auto" class="active">Automatisch</button><button type="button" data-world-season="winter">❄️ Winter</button><button type="button" data-world-season="spring">🌷 Frühling</button><button type="button" data-world-season="summer">☀️ Sommer</button><button type="button" data-world-season="autumn">🍂 Herbst</button></div>
+   <p class="hint" id="worldSeasonHint">Die Erlebniswelt richtet sich automatisch nach der Jahreszeit – nicht nach dem aktuellen Wetter.</p>
+  </div>
+  <div class="card">
+   <div class="world-scene-wrap"><div id="worldExperience" class="world-scene" data-world-season="winter" data-world-place="nature" role="img" aria-label="Räumliche Landschaftsvorschau">
+    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-sauna"></div><div class="world-visitor visitor-one"></div><div class="world-visitor visitor-two"></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
+   </div></div>
+   <div class="world-move-controls"><button type="button" data-world-move="forward" aria-label="Vorwärts">▲</button><button type="button" data-world-move="left" aria-label="Nach links">◀</button><button type="button" data-world-move="back" aria-label="Zurück">▼</button><button type="button" data-world-move="right" aria-label="Nach rechts">▶</button><button type="button" data-world-move="reset">Blick zurücksetzen</button></div>
+   <p class="hint">Die Pfeile verändern in dieser ersten räumlichen Vorschau die Perspektive.</p>
+  </div>
+  <div class="notice"><strong>Ausbaustand:</strong> Dies ist die erste leichte, offlinefähige räumliche Grundlage. Eine vollständig begehbare 3D-Welt mit frei beweglicher Kamera, Figuren, Tieren und realistischen Abläufen ist damit noch nicht fertig. Sie wird schrittweise ergänzt und auf älteren Android-Geräten geprüft.</div>
+ </section>
  <section id="admin" class="hidden">
   <div class="card">
    <div class="row"><h2 class="title">🔐 Admin-Bereich</h2><button type="button" id="adminExitBtn">Schließen</button></div>
@@ -2234,6 +2300,21 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
  setInterval(sync,5000);document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else if(!document.hidden)start()});
  try{window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',motionChanged)}catch(e){}
 })();
+
+
+ // Erlebniswelt-Grundlage: automatische Jahreszeit, drei Erlebnisbereiche und Perspektivsteuerung.
+ (function(){
+  const scene=document.getElementById('worldExperience');if(!scene)return;
+  const label=document.getElementById('worldSeasonLabel'),title=document.getElementById('worldSceneTitle'),subtitle=document.getElementById('worldSceneSubtitle'),hint=document.getElementById('worldSeasonHint');
+  const names={winter:'Winter',spring:'Frühling',summer:'Sommer',autumn:'Herbst'};
+  const titles={nature:{winter:'Winterliche Naturwelt',spring:'Frühlingswald',summer:'Sommerliche Naturwelt',autumn:'Goldener Herbstwald'},sauna:{winter:'Winterliche Sauna & Wellness',spring:'Saunagarten im Frühling',summer:'Sommerlicher Wellnessgarten',autumn:'Herbstliche Sauna & Wellness'},lake:{winter:'Winterlicher Natursee',spring:'Natursee im Frühling',summer:'FKK-Badesee im Sommer',autumn:'Herbstlicher See'}};
+  const subs={nature:'Ein ruhiger Weg durch die Landschaft',sauna:'Saunahaus, Wasser und Garten – der Wellnessbereich wird weiter ausgebaut',lake:'Ufer, Wasser und Natur – der Badesee-Bereich wird weiter ausgebaut'};
+  const m=new Date().getMonth()+1,detected=m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn';let season='auto',place='nature',x=0,y=0;
+  function paint(){const active=season==='auto'?detected:season;scene.dataset.worldSeason=active;scene.dataset.worldPlace=place;scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');label.textContent='Jahreszeit: '+names[active]+(season==='auto'?' · automatisch':' · manuell');title.textContent=titles[place][active];subtitle.textContent=subs[place];hint.textContent=season==='auto'?'Automatisch erkannt: '+names[detected]+'. Unabhängig vom aktuellen Wetter.':'Manuell ausgewählt: '+names[active]+'. Mit „Automatisch“ kehrst du zur Datumserkennung zurück.';document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place))}
+  document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.addEventListener('click',()=>{season=b.dataset.worldSeason;paint()}));
+  document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.addEventListener('click',()=>{place=b.dataset.worldPlace;paint()}));
+  document.querySelectorAll('[data-world-move]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.worldMove;if(v==='reset'){x=0;y=0}else if(v==='left')x=Math.max(-90,x-24);else if(v==='right')x=Math.min(90,x+24);else if(v==='forward')y=Math.max(-45,y-12);else if(v==='back')y=Math.min(45,y+12);paint()}));paint();
+ })();
 
 </script>
 </body></html>
