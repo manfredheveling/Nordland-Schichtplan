@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-santa-flight-23">
+<meta name="nordland-build" content="2026-12-03-santa-gift-24">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -429,6 +429,16 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 #adventHeader .santa-flight-team .santa-rope{font-size:18px;color:#ffe8a3;letter-spacing:-4px}
 @keyframes nordlandSantaFly{0%{transform:translateX(calc(100vw + 40px)) translateY(8px)}48%{transform:translateX(calc(50vw - 110px)) translateY(0)}100%{transform:translateX(-260px) translateY(9px)}}
 @media(prefers-reduced-motion:reduce){#adventHeader .santa-flight-team{animation:none;left:50%;transform:translateX(-50%)}}
+/* Schlitten-Spuren, gelegentlich fallendes Geschenk und hinterherschauender Weihnachtsmann */
+#adventHeader .santa-flight{height:96px!important}
+#adventHeader .santa-flight-team{top:3px!important}
+#adventHeader .santa-trail{position:absolute;left:100%;top:29px;width:82px;height:18px;pointer-events:none;background:repeating-linear-gradient(95deg,transparent 0 8px,#eafaffbb 9px 12px,transparent 13px 20px);mask-image:linear-gradient(90deg,#000,transparent);opacity:.7;animation:santaTrailPulse .8s ease-in-out infinite alternate}
+@keyframes santaTrailPulse{to{opacity:.25;transform:scaleX(.8)}}
+#adventHeader .santa-gift{position:absolute;left:77%;top:27px;font-size:18px;opacity:0;animation:santaGiftDrop 19s linear infinite;transform-origin:center}
+@keyframes santaGiftDrop{0%,45%,53%,100%{opacity:0;transform:translate(0,0) rotate(0deg)}46%{opacity:1;transform:translate(0,0) rotate(0deg)}50%{opacity:1;transform:translate(14px,36px) rotate(110deg)}52%{opacity:0;transform:translate(20px,59px) rotate(180deg)}}
+#adventHeader .santa-lookback{display:inline-block;animation:santaLookBack 19s linear infinite;transform-origin:center}
+@keyframes santaLookBack{0%,44%,54%,100%{transform:rotate(0deg)}47%,51%{transform:rotate(28deg) scaleX(-1)}}
+@media(prefers-reduced-motion:reduce){#adventHeader .santa-gift,#adventHeader .santa-lookback,#adventHeader .santa-trail{animation:none!important}#adventHeader .santa-gift{display:none}}
 /* Adventskranz */
 #adventHeader{display:none;margin:0 0 14px;padding:10px;border-radius:19px;border:1px solid #b99b61;background:radial-gradient(ellipse,#28553c,#092f23);color:#fff1c9;text-align:center}
 #adventHeader .advent-title{font:bold 20px Georgia,serif}
@@ -1277,7 +1287,7 @@ header,main{position:relative;z-index:1}
    <div class="advent-title">Nordlands Adventskranz</div>
    <div id="adventGrid"></div>
    <div id="adventNote" aria-live="polite"></div>
-    <div class="santa-flight" aria-label="Weihnachtsmann fliegt mit Rudolph und zwei Rentieren im Schlitten vorbei"><div class="santa-flight-team" aria-hidden="true"><span class="santa-reindeer">🦌</span><span class="santa-reindeer">🦌</span><span class="santa-reindeer">🦌</span><span class="santa-rope">━━━━</span><span class="santa-sleigh">🛷</span><span>🎅</span></div></div><div class="advent-snow-edge" aria-hidden="true"></div>
+    <div class="santa-flight" aria-label="Weihnachtsmann fliegt mit Rudolph und zwei Rentieren im Schlitten vorbei"><div class="santa-flight-team" aria-hidden="true"><span class="santa-reindeer">🦌</span><span class="santa-reindeer">🦌</span><span class="santa-reindeer">🦌</span><span class="santa-rope">━━━━</span><span class="santa-sleigh">🛷</span><span class="santa-lookback">🎅</span><span class="santa-trail"></span><span class="santa-gift">🎁</span></div></div><div class="advent-snow-edge" aria-hidden="true"></div>
   </div>
   <div class="card">
    <div class="monthhead"><button id="prevMonth" aria-label="Vorheriger Monat">‹</button><div style="display:flex;align-items:center;justify-content:center;gap:10px;min-width:0"><strong id="monthLabel"></strong><button id="dayTodayBtn" class="primary" type="button" style="padding:7px 12px;font-size:12px;white-space:nowrap">Heute</button></div><button id="nextMonth" aria-label="Nächster Monat">›</button></div>
