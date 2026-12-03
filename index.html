@@ -688,7 +688,7 @@ header,main{position:relative;z-index:1}
    <div class="actions"><button class="primary" type="button" id="worldAufgussStart">▶ Start</button><button type="button" id="worldAufgussPause" disabled>Ⅱ Pause</button><button type="button" id="worldAufgussStop" disabled>■ Stopp</button></div>
    <p class="hint">Mit Begrüßung, Wasseraufguss, Wedelrunden, Abschluss, Abkühlung und Ruhephase.</p>
   </div>
-  <div class="card world-cabin-panel" id="worldCabinPanel">
+  <div class="card world-cabin-panel hidden" id="worldCabinPanel">
    <h3 class="title" style="font-size:18px">🏡 Saunakabinen entdecken</h3>
    <p class="hint">Wähle einen Kabinentyp. Die Vorschau zeigt die jeweilige Atmosphäre und erklärt die Unterschiede.</p>
    <div class="field"><label for="worldSaunaCabin">Kabine auswählen</label><select id="worldSaunaCabin">
@@ -2435,7 +2435,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   const titles={nature:{winter:'Winterliche Naturwelt',spring:'Frühlingswald',summer:'Sommerliche Naturwelt',autumn:'Goldener Herbstwald'},sauna:{winter:'Winterliche Sauna & Wellness',spring:'Saunagarten im Frühling',summer:'Sommerlicher Wellnessgarten',autumn:'Herbstliche Sauna & Wellness'},lake:{winter:'Winterlicher Natursee',spring:'Natursee im Frühling',summer:'FKK-Badesee im Sommer',autumn:'Herbstlicher See'}};
   const subs={nature:'Ein ruhiger Weg durch die Landschaft',sauna:'Saunahaus, Wasser und Garten – der Wellnessbereich wird weiter ausgebaut',lake:'Ufer, Wasser und Natur – der Badesee-Bereich wird weiter ausgebaut'};
   const m=new Date().getMonth()+1,detected=m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn';let season='auto',place='nature',x=0,y=0;
-  function paint(){const active=season==='auto'?detected:season;scene.dataset.worldSeason=active;scene.dataset.worldPlace=place;if(saunaPanel){saunaPanel.classList.toggle('hidden',place!=='sauna');if(place!=='sauna')stopEvent()}scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');label.textContent='Jahreszeit: '+names[active]+(season==='auto'?' · automatisch':' · manuell');title.textContent=titles[place][active];subtitle.textContent=subs[place];hint.textContent=season==='auto'?'Automatisch erkannt: '+names[detected]+'. Unabhängig vom aktuellen Wetter.':'Manuell ausgewählt: '+names[active]+'. Mit „Automatisch“ kehrst du zur Datumserkennung zurück.';document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place))}
+  function paint(){const active=season==='auto'?detected:season;scene.dataset.worldSeason=active;scene.dataset.worldPlace=place;if(saunaPanel)saunaPanel.classList.toggle('hidden',place!=='sauna');if(cabinPanel)cabinPanel.classList.toggle('hidden',place!=='sauna');if(place!=='sauna')stopEvent();scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');label.textContent='Jahreszeit: '+names[active]+(season==='auto'?' · automatisch':' · manuell');title.textContent=titles[place][active];subtitle.textContent=subs[place];hint.textContent=season==='auto'?'Automatisch erkannt: '+names[detected]+'. Unabhängig vom aktuellen Wetter.':'Manuell ausgewählt: '+names[active]+'. Mit „Automatisch“ kehrst du zur Datumserkennung zurück.';document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place))}
   document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.addEventListener('click',()=>{season=b.dataset.worldSeason;paint()}));
   document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.addEventListener('click',()=>{place=b.dataset.worldPlace;paint()}));
   document.querySelectorAll('[data-world-move]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.worldMove;if(v==='reset'){x=0;y=0}else if(v==='left')x=Math.max(-90,x-24);else if(v==='right')x=Math.min(90,x+24);else if(v==='forward')y=Math.max(-45,y-12);else if(v==='back')y=Math.min(45,y+12);paint()}));
@@ -2473,6 +2473,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 
   // Aufguss-Demo: lokale Vorschau ohne Netzwerk oder globale Einstellungen.
   const saunaPanel=document.getElementById('worldSaunaEvent');
+  const cabinPanel=document.getElementById('worldCabinPanel');
   const eventType=document.getElementById('worldAufgussType');
   const stageTitle=document.getElementById('worldAufgussStageTitle');
   const stageText=document.getElementById('worldAufgussStageText');
