@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-advent-label-14">
+<meta name="nordland-build" content="2026-12-03-wreath-decor-15">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3080,6 +3080,20 @@ $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
  for(let j=-20;j<22;j+=4){const len=8+((i+j+24)%5)*2;branches+='<path d="M'+j+' 0 l-7 -'+len+' M'+j+' 0 l-7 '+len+'" stroke="'+['#205b35','#387b43','#143f2b','#52834a'][(i+j+24)%4]+'" stroke-width="2.3" stroke-linecap="round"/>';}branches+='</g>';
  }
  for(let i=0;i<8;i++){const a=i*Math.PI/4,x=180+122*Math.cos(a),yy=112+28*Math.sin(a);decor+='<g transform="translate('+x+' '+yy+')"><ellipse rx="7" ry="11" fill="#795034" stroke="#b48b58"/><path d="M-5 -5 l5 4 5 -4 M-5 0 l5 4 5 -4 M-4 5 l4 3 4 -3" fill="none" stroke="#c49b65"/><circle cx="10" cy="5" r="4" fill="#b82130"/></g>';}
+ // Festlicher, aber ruhiger Schmuck: goldene Kugeln, rote Beeren und kleine Lichtpunkte.
+ for(let i=0;i<22;i++){
+   const a=(i+.35)*Math.PI*2/22,x=180+118*Math.cos(a),yy=112+27*Math.sin(a);
+   const gold=i%3!==0,shade=gold?'#e9b94d':'#bd2936';
+   decor+='<g transform="translate('+x.toFixed(1)+' '+yy.toFixed(1)+')"><circle r="'+(gold?4.5:3.8)+'" fill="'+shade+'" stroke="'+(gold?'#fff0a6':'#e77879')+'" stroke-width=".9"/><circle cx="-1.3" cy="-1.5" r="1.2" fill="#fff6cf" opacity=".85"/></g>';
+ }
+ for(let i=0;i<16;i++){
+   const a=(i+.6)*Math.PI*2/16,x=180+135*Math.cos(a),yy=112+32*Math.sin(a);
+   decor+='<circle cx="'+x.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="2.2" fill="#ffe7a2" opacity=".92"/>';
+ }
+ for(let i=0;i<6;i++){
+   const a=(i+.2)*Math.PI*2/6,x=180+110*Math.cos(a),yy=112+25*Math.sin(a);
+   decor+='<g transform="translate('+x.toFixed(1)+' '+yy.toFixed(1)+')"><circle cx="-3" cy="0" r="3.2" fill="#a51c30"/><circle cx="3" cy="0" r="3.2" fill="#d83442"/><circle cy="-4" r="3.2" fill="#b52235"/></g>';
+ }
  for(let i=0;i<4;i++){const x=75+i*70,yy=i===0||i===3?75:65;
  candles+='<g transform="translate('+x+' '+yy+')"><rect x="-15" y="0" width="30" height="49" rx="4" fill="url(#advWax)"/><ellipse rx="15" ry="4" fill="#e47770"/><path d="M0 0 v-7" stroke="#34261e" stroke-width="2"/>'+(i<count?'<g class="flame" style="animation-delay:'+i*.23+'s"><ellipse cy="-19" rx="19" ry="23" fill="url(#advGlow)"/><path d="M0 -37 Q16 -17 7 -10 Q0 -3 -7 -10 Q-14 -18 0 -37" fill="#ffb52e"/><path d="M0 -24 Q8 -13 0 -8 Q-7 -13 0 -24" fill="#fff5bb"/></g>':'')+'</g>';}
  grid.innerHTML='<svg viewBox="37 0 286 155" role="img" aria-label="'+count+' von vier Kerzen brennen"><defs><linearGradient id="advWax"><stop stop-color="#76121e"/><stop offset=".45" stop-color="#d94343"/><stop offset="1" stop-color="#8c1724"/></linearGradient><radialGradient id="advGlow"><stop stop-color="#ffd66b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs><ellipse cx="180" cy="113" rx="145" ry="36" fill="#092b1b"/>'+branches+decor+candles+'<g transform="translate(180 135)" fill="#b51d31" stroke="#e56b62"><path d="M0 0 Q-38 -23 -32 0 Q-30 15 0 0 Q38 -23 32 0 Q30 15 0 0 M-4 0 l-13 18 12 -5 5 -10 5 10 12 5 -13 -18"/><circle r="5"/></g></svg>';
