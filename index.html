@@ -440,6 +440,7 @@ header,main{position:relative;z-index:1}
  #seasonWorld .season-particle{animation-duration:35s!important}
 }
 
+/* Erlebniswelt: dauerhaft klare Sicht, kein Live-Wetter, kein Nebel und keine wetterabhängige Szenensteuerung. Jahreszeiten richten sich ausschließlich nach Datum/gewähltem Modus. */
 /* Offlinefähige räumliche Erlebniswelt-Vorschau; getrennt von Kalender-Wettereffekten */
 .world-place-picker,.world-season-picker{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
 .world-place-picker button,.world-season-picker button{flex:1 1 auto;min-height:42px}
@@ -669,7 +670,7 @@ header,main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.world-scene.towel-show-active .world-towel-show i{animation:none;transform:rotate(-15deg)}}
 .world-scene-caption{z-index:8;position:absolute!important;left:12px;right:12px;bottom:12px;display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:12px;background:#102638bb;color:#fff;backdrop-filter:blur(5px)}
 .world-scene-caption strong{font-size:17px}.world-scene-caption span{font-size:12px}
-.world-cloud{z-index:1;top:19%;width:95px;height:25px;border-radius:30px;background:#fff9;filter:blur(1px)}.cloud-one{left:16%}.cloud-two{left:62%;top:29%;transform:scale(.7)}
+.world-cloud{z-index:1;top:19%;width:95px;height:25px;border-radius:30px;background:#ffffffd9;filter:none;opacity:.92}.cloud-one{left:16%}.cloud-two{left:62%;top:29%;transform:scale(.7)}
 .world-scene[data-world-season="winter"] .world-sky{background:linear-gradient(#789bb8,#d8e8f1 62%,#f7fbff)}
 .world-scene[data-world-season="winter"] .world-hill{background:linear-gradient(#eef6fa,#b8d0df)}
 .world-scene[data-world-season="winter"] .world-forest i{border-bottom-color:#466777}
