@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-santa-stories-33">
+<meta name="nordland-build" content="2026-12-04-santa-stories-34">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3752,7 +3752,7 @@ ${i===2?'<circle cx="99" cy="50" r="5.5" fill="#f3292b"/>':'<circle cx="99" cy="
 </g></svg>`;
 document.body.appendChild(sky);
 var craft=document.getElementById('nordland-santa-craft');
-var start=performance.now(),last=start,x=-360,y=70,dir=1,phase=0,rest=0,trip=0,nextRest=0,nextGift=performance.now()+9000,turn=0;
+var start=performance.now(),last=start,x=-650,y=70,dir=1,phase=0,rest=0,trip=0,nextRest=0,nextGift=performance.now()+9000,turn=0;
 var trail=document.createElement('div');trail.style.cssText='position:absolute;inset:0;pointer-events:none';sky.appendChild(trail);
 var gift=document.createElement('div');gift.textContent='🎁';gift.style.cssText='position:absolute;font-size:23px;display:none;will-change:transform';sky.appendChild(gift);
 var giftX=0,giftY=0,giftV=0,giftActive=false,trailLast=0;
@@ -3821,8 +3821,13 @@ if(!fullyVisible)visibleSince=0;else if(!visibleSince)visibleSince=t;
 if(!event&&t>nextEvent&&fullyVisible&&t-visibleSince>450&&Math.abs(x+cw/2-w/2)<Math.max(18,w*.12))begin(t);
 var targetSpeed=event?0:112;speed+=(targetSpeed-speed)*Math.min(1,dt*(event?8:3));
 x+=dir*speed*dt;
-if(dir===1&&x>w+cw*.25){dir=-1;x=w+cw*.25;phase++;y=Math.max(35,Math.min(h-160,h*(.12+Math.random()*.65)))}
-if(dir===-1&&x< -cw*1.25){dir=1;x=-cw*1.25;phase++;y=Math.max(35,Math.min(h-160,h*(.12+Math.random()*.65)))}
+/* Leave a generous safety margin for rotated SVG, antlers and shadows. */
+var edgeMargin=Math.max(100,cw*.65);
+if(!event&&((dir===1&&x>w+edgeMargin)||(dir===-1&&x< -cw-edgeMargin))){
+dir=-dir;phase++;visibleSince=0;
+x=dir===1?-cw-edgeMargin:w+edgeMargin;
+y=Math.max(35,Math.min(h-160,h*(.12+Math.random()*.65)));
+}
 var targetY=h*(.35+.17*Math.sin(t/5500+phase*.7)+.08*Math.sin(t/9200));
 if(!event)y+=Math.max(-35*dt,Math.min(35*dt,targetY-y));
 y=Math.max(25,Math.min(h-135,y));
