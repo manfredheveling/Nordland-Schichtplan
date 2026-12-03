@@ -843,6 +843,31 @@ header,main{position:relative;z-index:1}
 .world-scene[data-world-place="lake"][data-world-fkk="inside"] .fkk-path{border-bottom-color:#ddc18d;border-right-color:#ddc18d}
 @media(prefers-reduced-motion:reduce){.world-fkk-cove .fkk-visitor{animation:none!important;transition:none!important}}
 
+
+/* Mehr natürliche Abwechslung: einzelne Gäste gehen, sitzen, liegen oder richten ihr Handtuch */
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-4,
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-19,
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-33{rotate:-9deg;scale:.9 .78;transform-origin:50% 100%}
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-8,
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-27,
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-42{scale:.82 .62;transform-origin:50% 100%}
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-12,
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-31{rotate:90deg;scale:.76;transform-origin:50% 70%}
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-16,
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-36,
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-47{animation:fkk-bather-stroll 5.5s ease-in-out infinite alternate}
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-21,
+.world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-39{animation:fkk-bather-relax 3.8s ease-in-out infinite alternate}
+@keyframes fkk-bather-stroll{0%{translate:-2px 0}50%{translate:3px -1px}100%{translate:7px 0}}
+@keyframes fkk-bather-relax{from{translate:0 0;rotate:-2deg}to{translate:0 -1px;rotate:2deg}}
+@media(prefers-reduced-motion:reduce){
+ .world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-16,
+ .world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-21,
+ .world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-36,
+ .world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-39,
+ .world-scene[data-world-place="lake"][data-world-fkk="inside"] .world-fkk-cove .crowd-47{animation:none!important}
+}
+
 </style>
 
 
