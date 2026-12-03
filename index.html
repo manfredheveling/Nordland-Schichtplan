@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
+<meta name="nordland-build" content="2026-12-03-1906">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3496,4 +3497,74 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
  })();
 
 </script>
+
+<!-- Nordland: automatische Versionsprüfung und sichere Live-Aktualisierung -->
+<script>
+(function nordlandAutomaticUpdates(){
+  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  const BUILD = '2026-12-03-1906';
+  const CHECK_INTERVAL = 5 * 60 * 1000;
+  let checking = false;
+  let updatePending = false;
+  let reloadScheduled = false;
+
+  function userIsEditing(){
+    const el = document.activeElement;
+    if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return true;
+    if (document.querySelector('dialog[open]')) return true;
+    return false;
+  }
+
+  function applyWhenSafe(){
+    if (!updatePending || reloadScheduled || userIsEditing()) return;
+    reloadScheduled = true;
+    // Persönliche Daten liegen in localStorage; ein aktiver Entwurf wird vorher nicht unterbrochen.
+    location.reload();
+  }
+
+  async function checkForNewIndex(){
+    if (checking || document.hidden) return;
+    checking = true;
+    try {
+      const response = await fetch('./index.html?versionCheck=' + Date.now(), {
+        cache: 'no-store',
+        headers: {'Cache-Control':'no-cache'}
+      });
+      if (!response.ok) return;
+      const html = await response.text();
+      const parsed = new DOMParser().parseFromString(html, 'text/html');
+      const remoteBuild = parsed.querySelector('meta[name="nordland-build"]')?.content;
+      if (remoteBuild && remoteBuild !== BUILD) {
+        updatePending = true;
+        applyWhenSafe();
+      }
+    } catch (_) {
+      // Offline oder Server nicht erreichbar: aktuelle App bleibt unverändert nutzbar.
+    } finally {
+      checking = false;
+    }
+  }
+
+  navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'})
+    .then(reg => {
+      reg.update().catch(()=>{});
+      checkForNewIndex();
+      setInterval(() => {
+        reg.update().catch(()=>{});
+        checkForNewIndex();
+      }, CHECK_INTERVAL);
+    })
+    .catch(()=>{});
+
+  document.addEventListener('focusout', () => setTimeout(applyWhenSafe, 250));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) {
+      checkForNewIndex();
+      applyWhenSafe();
+    }
+  });
+  window.addEventListener('online', checkForNewIndex);
+})();
+</script>
+
 </body></html>
