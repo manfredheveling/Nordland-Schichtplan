@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-advent-lowstars10">
+<meta name="nordland-build" content="2026-12-03-christmas-tree10">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -409,6 +409,12 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 @keyframes nordlandLowerStars{0%{transform:translate(-8px,8px);opacity:.35}50%{transform:translate(5px,-8px);opacity:.85}100%{transform:translate(-3px,-17px);opacity:.55}}
 @media(prefers-reduced-motion:reduce){#adventHeader::after{animation:none!important}}
 
+/* Funkelnde Weihnachtsbaumbeleuchtung ab Heiligabend */
+#adventHeader .christmas-light{animation:christmasLightGlow 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+#adventHeader .christmas-star{animation:christmasStarGlow 2.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes christmasLightGlow{from{opacity:.48;filter:drop-shadow(0 0 1px #ffdf7d)}to{opacity:1;filter:drop-shadow(0 0 7px #ffe6a0)}}
+@keyframes christmasStarGlow{from{filter:drop-shadow(0 0 3px #ffdf7d)}to{filter:drop-shadow(0 0 13px #ffcf48)}}
+@media(prefers-reduced-motion:reduce){#adventHeader .christmas-light,#adventHeader .christmas-star{animation:none}}
 /* Adventskranz */
 #adventHeader{display:none;margin:0 0 14px;padding:10px;border-radius:19px;border:1px solid #b99b61;background:radial-gradient(ellipse,#28553c,#092f23);color:#fff1c9;text-align:center}
 #adventHeader .advent-title{font:bold 20px Georgia,serif}
@@ -3042,7 +3048,23 @@ $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
  if(key===last)return;last=key;
  const first=new Date(y,10,27);while(first.getDay()!==0)first.setDate(first.getDate()+1);
  const days=(Date.UTC(y,m,d)-Date.UTC(y,first.getMonth(),first.getDate()))/86400000;
- if(days<0||m===11&&d>24){banner.style.display='none';return;}
+ // Ab Heiligabend bis zum 6. Januar: Weihnachtsbaum statt Adventskranz.
+ const christmas=(m===11&&d>=24)||(m===0&&d<=6);
+ if(christmas){
+  banner.style.display='block';
+  banner.setAttribute('aria-label','Nordlands Weihnachtsbaum');
+  banner.querySelector('.advent-title').textContent='🎄 Frohe Weihnachten bei Nordland! 🎄';
+  let balls='',lights='';
+  const ornaments=[[180,72],[153,105],[207,112],[130,145],[181,148],[227,150],[113,188],[153,190],[209,188],[247,191],[97,229],[143,228],[185,232],[228,230],[263,230]];
+  ornaments.forEach(([x,y],i)=>{balls+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%3===0?8:6)+'" fill="'+['#c72d38','#f6ce66','#e8edf4','#bd2636'][i%4]+'" stroke="#fff3c0" stroke-width="1.3"/>';});
+  for(let i=0;i<22;i++){const yy=85+i*7.1,half=(yy-38)*.52,x=180+Math.sin(i*2.4)*half;lights+='<circle class="christmas-light" style="animation-delay:'+((i%7)*-.37)+'s" cx="'+x.toFixed(1)+'" cy="'+yy.toFixed(1)+'" r="3.5" fill="'+(i%2?'#ffe6a0':'#fff9da')+'"/>';}
+  grid.innerHTML='<svg viewBox="0 0 360 290" role="img" aria-label="Geschmückter Weihnachtsbaum mit goldener Spitze, Kugeln und funkelnden Lichtern"><defs><linearGradient id="christmasTreeGreen" x2="1" y2="1"><stop stop-color="#367a49"/><stop offset=".55" stop-color="#175734"/><stop offset="1" stop-color="#0b3425"/></linearGradient></defs><ellipse cx="180" cy="267" rx="130" ry="14" fill="#0a231b" opacity=".6"/><rect x="168" y="236" width="24" height="32" rx="3" fill="#795036"/><path d="M180 36 L111 128 L131 122 L85 194 L113 184 L65 252 Q180 275 295 252 L247 184 L275 194 L229 122 L249 128 Z" fill="url(#christmasTreeGreen)" stroke="#79a765" stroke-width="2"/><path d="M132 124 Q180 147 228 124 M109 191 Q180 223 251 191 M86 247 Q180 281 274 247" fill="none" stroke="#e9bb55" stroke-width="5" stroke-linecap="round"/>'+balls+lights+'<path class="christmas-star" d="M180 15 l7 15 17 2 -12 12 3 17 -15 -8 -15 8 3 -17 -12 -12 17 -2 Z" fill="#ffda65" stroke="#fff3bd" stroke-width="2"/><rect x="85" y="252" width="33" height="26" rx="3" fill="#b82b39"/><path d="M100 252v26 M85 261h33" stroke="#f6d67e" stroke-width="4"/><rect x="238" y="254" width="38" height="24" rx="3" fill="#e3b956"/><path d="M257 254v24 M238 263h38" stroke="#c93443" stroke-width="4"/></svg>';
+  note.textContent='Weihnachtszauber · Frohe Festtage! ✨';
+  return;
+ }
+ banner.setAttribute('aria-label','Nordlands Adventskranz');
+ banner.querySelector('.advent-title').textContent='Nordlands Adventskranz';
+ if(days<0||m===11&&d>=24){banner.style.display='none';return;}
  const count=Math.min(4,1+Math.floor(days/7));banner.style.display='block';
  let branches='',decor='',candles='';
  for(let i=0;i<100;i++){
@@ -3539,7 +3561,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 (function nordlandAutomaticUpdates(){
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
 
-  const BUILD = '2026-12-03-advent-lowstars10';
+  const BUILD = '2026-12-03-christmas-tree10';
   const CHECK_INTERVAL = 10 * 1000; // alle 10 Sekunden nach einer neuen Index suchen
   let checking = false;
   let updatePending = false;
