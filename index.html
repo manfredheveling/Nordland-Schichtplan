@@ -3722,7 +3722,7 @@ ${[0,1,2].map((i)=>`<g transform="translate(${i*80} ${i===1?9:0})">
 <path d="M82 35 l-9 -23 m9 14 l-15 -8 m15 8 l8 -20 m-6 20 l15 -9" stroke="#77502e" stroke-width="4" fill="none"/>
 <path d="M86 48 l13 3" stroke="#d9ad80" stroke-width="5"/>
 <circle cx="91" cy="41" r="2.4" fill="#1c1510"/>
-${i===0?'<circle cx="99" cy="50" r="5.5" fill="#f3292b"/>':'<circle cx="99" cy="50" r="3" fill="#30211b"/>'}
+${i===2?'<circle cx="99" cy="50" r="5.5" fill="#f3292b"/>':'<circle cx="99" cy="50" r="3" fill="#30211b"/>'}
 <g class="deer-legs ${i%2?'alt':''}"><path d="M40 93 l-13 30 l-12 9 M58 94 l11 28 l-12 10" stroke="#70432b" stroke-width="6" fill="none"/></g>
 <path d="M73 74 l-6 19" stroke="#e5b85e" stroke-width="3"/>
 </g>`).join('')}
@@ -3749,7 +3749,7 @@ ${i===0?'<circle cx="99" cy="50" r="5.5" fill="#f3292b"/>':'<circle cx="99" cy="
 </g></svg>`;
 document.body.appendChild(sky);
 var craft=document.getElementById('nordland-santa-craft');
-var start=performance.now(),last=start,x=0,y=70,dir=1,phase=0,rest=0,trip=0,nextRest=performance.now()+11000,nextGift=performance.now()+16000,turn=0;
+var start=performance.now(),last=start,x=-360,y=70,dir=1,phase=0,rest=0,trip=0,nextRest=performance.now()+11000,nextGift=performance.now()+16000,turn=0;
 var trail=document.createElement('div');trail.style.cssText='position:absolute;inset:0;pointer-events:none';sky.appendChild(trail);
 var gift=document.createElement('div');gift.textContent='🎁';gift.style.cssText='position:absolute;font-size:23px;display:none;will-change:transform';sky.appendChild(gift);
 var giftX=0,giftY=0,giftV=0,giftActive=false,trailLast=0;
@@ -3759,18 +3759,18 @@ var w=innerWidth,h=innerHeight,cw=Math.min(340,w*.76);
 if(t>nextRest){rest=2.4;nextRest=t+18000+Math.random()*15000}
 if(rest>0){rest-=dt}else{
 x+=dir*(60+13*Math.sin(t/3100))*dt;
-var rightEdge=Math.max(0,w-cw);
-if(x>=rightEdge){dir=-1;x=rightEdge;phase++;turn=1}
-if(x<=0){dir=1;x=0;phase++;turn=1}
+/* Fly completely offscreen before returning at a new height. */
+if(dir===1&&x>w+cw*.15){dir=-1;x=w+cw;phase++;turn=1;y=Math.max(35,Math.min(h-140,h*(.2+Math.random()*.55)))}
+if(dir===-1&&x< -cw*1.15){dir=1;x=-cw;phase++;turn=1;y=Math.max(35,Math.min(h-140,h*(.2+Math.random()*.55)))}
 }
 var targetY=h*(.27+.20*Math.sin(t/3900+phase*.7)+.12*Math.sin(t/7900));
 y+=Math.max(-65*dt,Math.min(65*dt,targetY-y));
 y=Math.max(32,Math.min(h-135,y));
 var tilt=Math.max(-13,Math.min(13,9*Math.cos(t/3900+phase*.7)));
 if(turn>0)turn=Math.max(0,turn-dt*1.3);
-craft.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scaleX('+dir+') rotate('+(tilt*dir).toFixed(1)+'deg)';
-if(t-trailLast>95&&rest<=0&&x>-cw&&x<w){trailLast=t;var dot=document.createElement('span');dot.textContent='✧';dot.style.cssText='position:absolute;color:#fff3b1;text-shadow:0 0 5px #fff;font-size:13px;pointer-events:none;transition:opacity 1.7s,transform 1.7s';dot.style.left=(x+(dir===1?cw*.94:0))+'px';dot.style.top=(y+cw*.34)+'px';trail.appendChild(dot);requestAnimationFrame(()=>{dot.style.opacity='0';dot.style.transform='translateY(20px)'});setTimeout(()=>dot.remove(),1800)}
-if(t>nextGift&&!giftActive&&x>0&&x<w-cw){giftActive=true;giftX=x+cw*.77;giftY=y+cw*.28;giftV=0;gift.style.display='block';nextGift=t+21000+Math.random()*18000;craft.querySelector('.santa-arm').style.animationDuration='.45s';setTimeout(()=>{var arm=craft.querySelector('.santa-arm');if(arm)arm.style.animationDuration=''},2100)}
+craft.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) '+(dir===-1?'translateX('+cw.toFixed(1)+'px) scaleX(-1) ':'')+'rotate('+(tilt*dir).toFixed(1)+'deg)';
+if(t-trailLast>95&&rest<=0&&x>-cw&&x<w){trailLast=t;var dot=document.createElement('span');dot.textContent='✧';dot.style.cssText='position:absolute;color:#fff3b1;text-shadow:0 0 5px #fff;font-size:13px;pointer-events:none;transition:opacity 1.7s,transform 1.7s';dot.style.left=(x+(dir===1?cw*.05:cw*.95))+'px';dot.style.top=(y+cw*.34)+'px';trail.appendChild(dot);requestAnimationFrame(()=>{dot.style.opacity='0';dot.style.transform='translateY(20px)'});setTimeout(()=>dot.remove(),1800)}
+if(t>nextGift&&!giftActive&&x>0&&x<w-cw){giftActive=true;giftX=x+(dir===1?cw*.20:cw*.80);giftY=y+cw*.25;giftV=0;gift.style.display='block';nextGift=t+21000+Math.random()*18000;craft.querySelector('.santa-arm').style.animationDuration='.45s';setTimeout(()=>{var arm=craft.querySelector('.santa-arm');if(arm)arm.style.animationDuration=''},2100)}
 if(giftActive){giftV+=190*dt;giftY+=giftV*dt;giftX-=dir*12*dt;gift.style.transform='translate('+giftX+'px,'+giftY+'px) rotate('+(giftV*.2)+'deg)';if(giftY>h+40){giftActive=false;gift.style.display='none'}}
 requestAnimationFrame(tick);
 }requestAnimationFrame(tick);
