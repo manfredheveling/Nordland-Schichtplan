@@ -3624,14 +3624,18 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
      root.add(model);
      const pos=inSauna?saunaPositions[i]:generalPositions[i];
      root.position.set(pos[0],0,pos[2]);
-     root.rotation.y=(i%3===0?.18:i%3===1?-.14:.04);
+     const facing=(i%4-1.5)*.11;
+     root.rotation.y=facing;
      root.userData.phase=i*.83;
+     root.userData.baseY=0;
+     root.userData.baseRotation=facing;
+     root.userData.sway=(i%2===0?1:-1);
      scene.add(root);
      const shadow=new THREE.Mesh(new THREE.CircleGeometry(m.kind==='child'?.105:.145,18),new THREE.MeshBasicMaterial({color:0x17232b,transparent:true,opacity:.18,depthWrite:false}));
      shadow.rotation.x=-Math.PI/2;shadow.position.set(pos[0],.006,pos[2]);shadow.scale.set(1.05,.48,1);scene.add(shadow);
      const mixer=new THREE.AnimationMixer(model),clips=m.gltf.animations||[];
      if(clips.length)mixer.clipAction(clips[0]).play();
-     figures.push({root,model,mixer,kind:m.kind,shadow});
+     figures.push({root,model,mixer,kind:m.kind,shadow,baseX:pos[0],baseZ:pos[2]});
     });
     stage.classList.add('is-ready');
     setStatus(inSauna?'6 erwachsene Saunagäste':area==='nature'?'8 Familien- und Naturbesucher':area==='lake'?'8 Badegäste und Familien':area==='zoo'?'8 Familien- und Zoobesucher':'8 Familien- und Parkbesucher');
@@ -3641,7 +3645,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    if(window.ResizeObserver)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);
    const observer=new MutationObserver(()=>{if(loaded)placeModels()});observer.observe(sceneEl,{attributes:true,attributeFilter:['data-world-place','data-world-fkk']});
    clock=new THREE.Clock();loaded=true;
-   const render=()=>{if(!renderer)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;figures.forEach(f=>{if(f.mixer)f.mixer.update(dt);else if(!reduced){f.root.position.y=Math.sin(t*.85+f.root.userData.phase)*.012;f.root.rotation.y=Math.sin(t*.38+f.root.userData.phase)*.025}});renderer.render(scene,camera);raf=requestAnimationFrame(render)};
+   const render=()=>{if(!renderer)return;const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;figures.forEach(f=>{if(f.mixer)f.mixer.update(dt);if(!reduced){const p=f.root.userData.phase,slow=Math.sin(t*.72+p),turn=Math.sin(t*.43+p)*.035*f.root.userData.sway;f.root.position.y=f.root.userData.baseY+Math.max(0,slow)*.009;f.root.rotation.y=f.root.userData.baseRotation+turn;f.root.position.x=f.baseX+Math.sin(t*.31+p)*.006;if(f.shadow)f.shadow.material.opacity=.14+(.04*(1+Math.sin(t*.72+p)))}});renderer.render(scene,camera);raf=requestAnimationFrame(render)};
    render();
    document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf)}else if(loaded){clock.getDelta();render()}});
   }catch(err){failed=true;setStatus('3D-Vorschau auf diesem Gerät nicht verfügbar.');console.warn('3D visitor preview:',err)}
