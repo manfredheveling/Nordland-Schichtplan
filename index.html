@@ -1189,6 +1189,9 @@ header,main{position:relative;z-index:1}
 .world-scene-caption{pointer-events:none}
 .world-explore-note{font-weight:600;padding:10px 12px;border-radius:10px;background:var(--soft)}
 @media(prefers-reduced-motion:no-preference){.world-scene.is-dragging .world-hill,.world-scene.is-dragging .world-forest,.world-scene.is-dragging .world-water{transition:transform .12s ease-out}}
+
+.world-scene.is-walking-transition{filter:blur(3px) brightness(.78);transform:scale(1.025);transition:filter .22s ease,transform .22s ease}
+@media(prefers-reduced-motion:reduce){.world-scene.is-walking-transition{filter:none;transform:none;transition:none}}
 </style>
 
 
@@ -3131,8 +3134,10 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    amusement:{right:'sauna',up:'zoo'},
    zoo:{down:'nature',right:'amusement'}
   };
+  let walkingTransition=false;
   function announceWalk(message){if(exploreStatus)exploreStatus.textContent=message}
   function moveToConnectedArea(direction){
+   if(walkingTransition)return;
    if(interior){announceWalk('Verlasse zuerst das Gebäude über den Ausgang, bevor du den Weg weitergehst.');return}
    if(fkkInside){
     if(direction==='down'){
@@ -3151,17 +3156,21 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    const next=walkRoutes[place]?.[direction];
    if(!next){announceWalk('In diese Richtung führt hier kein Weg weiter. Wische in eine andere Richtung, um den verbundenen Weg zu erkunden.');return}
    const arrive=()=>{
-    place=next;x=0;y=0;interior=false;
-    if(next!=='lake')fkkInside=false;
-    paint();
-    const descriptions={
-     nature:'Du erreichst die Naturlichtung mit Waldwegen, Spiel- und Picknickbereich.',
-     lake:'Der Waldweg öffnet sich direkt zum Strand und zum Natursee.',
-     sauna:'Vom Uferweg kommst du über einen bepflanzten Gartenweg in die Sauna- und Wellnesslandschaft.',
-     amusement:'Der Gartenweg führt dich weiter zum Freizeitpark mit Riesenrad und Fahrgeschäften.',
-     zoo:'Du erreichst den Tierpark über einen begrünten Familienweg mit Gehegen und Volieren.'
-    };
-    announceWalk(descriptions[next]+' Wische weiter, um den nächsten verbundenen Bereich zu erreichen.');
+    walkingTransition=true;scene.classList.add('is-walking-transition');
+    announceWalk('Du folgst dem verbundenen Weg in den nächsten Landschaftsbereich …');
+    setTimeout(()=>{
+     place=next;x=0;y=0;interior=false;
+     if(next!=='lake')fkkInside=false;
+     paint();scene.classList.remove('is-walking-transition');walkingTransition=false;
+     const descriptions={
+      nature:'Du erreichst die Naturlichtung mit Waldwegen, Spiel- und Picknickbereich.',
+      lake:'Der Waldweg öffnet sich direkt zum Strand und zum Natursee.',
+      sauna:'Vom Uferweg kommst du über einen bepflanzten Gartenweg in die Sauna- und Wellnesslandschaft.',
+      amusement:'Der Gartenweg führt dich weiter zum Freizeitpark mit Riesenrad und Fahrgeschäften.',
+      zoo:'Du erreichst den Tierpark über einen begrünten Familienweg mit Gehegen und Volieren.'
+     };
+     announceWalk(descriptions[next]+' Wische weiter, um den nächsten verbundenen Bereich zu erreichen.');
+    },240);
    };
    if(next==='sauna')requestAdultAccess('Sauna & Wellness',arrive);else arrive();
   }
