@@ -517,6 +517,13 @@ header,main{position:relative;z-index:1}
 @media(prefers-reduced-motion:reduce){.world-scene:before,.world-cloud,.world-water:after,.world-forest i,.world-visitor{animation:none!important}}
 @media(max-width:560px){.world-entry-cta{align-items:stretch}.world-entry-cta button{width:100%}.world-back-row{align-items:flex-start;flex-direction:column}}
 
+
+.world-discovery{margin-top:14px;background:var(--soft)}
+.world-discovery-stops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.world-discovery-stops button{flex:1 1 105px;min-height:44px}
+.world-discovery-stops button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.world-discovery p{margin:8px 0 0;line-height:1.5}
+
 </style>
 
 
@@ -614,7 +621,16 @@ header,main{position:relative;z-index:1}
     <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-sauna"></div><div class="world-visitor visitor-one"></div><div class="world-visitor visitor-two"></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
    </div></div>
    <div class="world-move-controls"><button type="button" data-world-move="forward" aria-label="Vorwärts">▲</button><button type="button" data-world-move="left" aria-label="Nach links">◀</button><button type="button" data-world-move="back" aria-label="Zurück">▼</button><button type="button" data-world-move="right" aria-label="Nach rechts">▶</button><button type="button" data-world-move="reset">Blick zurücksetzen</button></div>
-   <p class="hint">Die Pfeile verändern in dieser ersten räumlichen Vorschau die Perspektive.</p>
+   <p class="hint">Mit den Pfeilen oder durch Ziehen in der Landschaft kannst du deinen Blick verändern.</p>
+   <div class="world-discovery card" aria-live="polite">
+    <h3 class="title" style="font-size:17px">🧭 Was möchtest du entdecken?</h3>
+    <div class="world-discovery-stops">
+     <button type="button" data-world-stop="1" class="active">① Rundblick</button>
+     <button type="button" data-world-stop="2">② Am Wasser</button>
+     <button type="button" data-world-stop="3">③ Ruheplatz</button>
+    </div>
+    <p id="worldDiscoveryText">Du stehst am Eingang der Landschaft. Von hier aus kannst du die Umgebung überblicken.</p>
+   </div>
   </div>
   <div class="notice"><strong>Ausbaustand:</strong> Dies ist die erste leichte, offlinefähige räumliche Grundlage. Eine vollständig begehbare 3D-Welt mit frei beweglicher Kamera, Figuren, Tieren und realistischen Abläufen ist damit noch nicht fertig. Sie wird schrittweise ergänzt und auf älteren Android-Geräten geprüft.</div>
  </section>
@@ -2285,13 +2301,6 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   let touchStart=null;
   document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.target,fromCalendar=!!t.closest('#shiftStatusBoard,.shift-plan-picker,.monthhead'),fromWorld=!!t.closest('#world .world-scene-wrap,.world-back-row');if(fromCalendar||fromWorld)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY,fromCalendar,fromWorld}},{passive:true});
   document.addEventListener('touchend',e=>{if(!touchStart||!e.changedTouches.length){touchStart=null;return}const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.45){if(dx<0&&touchStart.fromCalendar)openWorld();else if(dx>0&&touchStart.fromWorld)openCalendar()}touchStart=null},{passive:true});
-  const scene=document.getElementById('worldExperience');if(!scene)return;
-  let dragging=false,startX=0,startY=0,baseX=0,baseY=0,moveX=0,moveY=0;
-  const apply=()=>{scene.style.setProperty('--move-x',moveX+'px');scene.style.setProperty('--move-y',moveY+'px')};
-  scene.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;dragging=true;startX=e.clientX;startY=e.clientY;baseX=moveX;baseY=moveY;scene.classList.add('is-dragging');try{scene.setPointerCapture(e.pointerId)}catch(_){}});
-  scene.addEventListener('pointermove',e=>{if(!dragging)return;moveX=Math.max(-100,Math.min(100,baseX+(e.clientX-startX)*.55));moveY=Math.max(-45,Math.min(45,baseY+(e.clientY-startY)*.3));apply()});
-  const stop=()=>{dragging=false;scene.classList.remove('is-dragging')};scene.addEventListener('pointerup',stop);scene.addEventListener('pointercancel',stop);scene.addEventListener('lostpointercapture',stop);
-  document.querySelectorAll('[data-world-move]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.worldMove;if(v==='reset'){moveX=0;moveY=0}else if(v==='left')moveX=Math.max(-100,moveX-25);else if(v==='right')moveX=Math.min(100,moveX+25);else if(v==='forward')moveY=Math.max(-45,moveY-12);else if(v==='back')moveY=Math.min(45,moveY+12);apply()}));
  })();
 
 </script>
@@ -2362,7 +2371,21 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   function paint(){const active=season==='auto'?detected:season;scene.dataset.worldSeason=active;scene.dataset.worldPlace=place;scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');label.textContent='Jahreszeit: '+names[active]+(season==='auto'?' · automatisch':' · manuell');title.textContent=titles[place][active];subtitle.textContent=subs[place];hint.textContent=season==='auto'?'Automatisch erkannt: '+names[detected]+'. Unabhängig vom aktuellen Wetter.':'Manuell ausgewählt: '+names[active]+'. Mit „Automatisch“ kehrst du zur Datumserkennung zurück.';document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place))}
   document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.addEventListener('click',()=>{season=b.dataset.worldSeason;paint()}));
   document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.addEventListener('click',()=>{place=b.dataset.worldPlace;paint()}));
-  document.querySelectorAll('[data-world-move]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.worldMove;if(v==='reset'){x=0;y=0}else if(v==='left')x=Math.max(-90,x-24);else if(v==='right')x=Math.min(90,x+24);else if(v==='forward')y=Math.max(-45,y-12);else if(v==='back')y=Math.min(45,y+12);paint()}));paint();
+  document.querySelectorAll('[data-world-move]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.worldMove;if(v==='reset'){x=0;y=0}else if(v==='left')x=Math.max(-90,x-24);else if(v==='right')x=Math.min(90,x+24);else if(v==='forward')y=Math.max(-45,y-12);else if(v==='back')y=Math.min(45,y+12);paint()}));
+  let drag=null;
+  scene.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,baseX:x,baseY:y};scene.classList.add('is-dragging');try{scene.setPointerCapture(e.pointerId)}catch(_){}});
+  scene.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;x=Math.max(-90,Math.min(90,drag.baseX+(e.clientX-drag.x)*.5));y=Math.max(-45,Math.min(45,drag.baseY+(e.clientY-drag.y)*.28));paint()});
+  const stopDrag=()=>{drag=null;scene.classList.remove('is-dragging')};scene.addEventListener('pointerup',stopDrag);scene.addEventListener('pointercancel',stopDrag);scene.addEventListener('lostpointercapture',stopDrag);
+  const discovery=document.getElementById('worldDiscoveryText');
+  const stopTexts={
+   nature:{1:'Du stehst am Eingang des Naturparks. Der Blick geht über Wiesen, Wald und einen geschwungenen Spazierweg.',2:'Ein kleiner Uferweg führt zum Wasser. Je nach Jahreszeit spiegeln sich Blätter, Blüten, Herbstfarben oder Schnee am Ufer.',3:'Unter den Bäumen liegt ein ruhiger Rastplatz. Hier kannst du eine Pause machen und die Natur beobachten.'},
+   sauna:{1:'Du kommst im Wellnessgarten an. Vor dir liegen das Saunahaus, Wege und der Außenbereich.',2:'Der Wasserbereich lädt nach dem Saunagang zum Abkühlen ein. In einer späteren Ausbaustufe kommen weitere Becken und ein Naturteich hinzu.',3:'Am Ruheplatz stehen Liegen und geschützte Sitzmöglichkeiten. Nach dem Aufguss folgt hier die Erholungsphase.'},
+   lake:{1:'Vom Zugang aus überblickst du den Natursee mit Uferwiesen und bewachsenen Randbereichen.',2:'Am Ufer gibt es kleine Buchten und einen Einstieg ins Wasser. Die Landschaft bleibt naturbelassen und ruhig.',3:'Etwas abseits liegt ein stiller Platz unter Bäumen – mit Abstand zum Badebereich.'}
+  };
+  document.querySelectorAll('[data-world-stop]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-world-stop]').forEach(x=>x.classList.toggle('active',x===b));if(discovery)discovery.textContent=stopTexts[place][b.dataset.worldStop]}));
+  const oldPaint=paint;
+  paint=function(){oldPaint();const activeStop=document.querySelector('[data-world-stop].active');if(discovery&&activeStop)discovery.textContent=stopTexts[place][activeStop.dataset.worldStop]};
+  paint();
  })();
 
 </script>
