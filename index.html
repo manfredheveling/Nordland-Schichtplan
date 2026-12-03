@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-advent-stars10">
+<meta name="nordland-build" content="2026-12-03-advent-lowstars10">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -400,6 +400,13 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 /* Goldene Sterne zwischen den schwebenden Schneeflocken */
 #adventHeader::after{content:"✧   ★    ✦    ✧     ★    ✦   ✧";color:#f8d77cdd;text-shadow:15px 28px 6px #ffd46f99,65px 75px 5px #ffdc80bb,140px 45px 7px #ffe6a5aa,220px 125px 6px #ffcf68aa,300px 65px 5px #ffe7a6aa;letter-spacing:11px;font-size:13px;animation:nordlandAdventSnow 14s linear infinite,nordlandStarTwinkle 2.8s ease-in-out infinite alternate!important}
 @keyframes nordlandStarTwinkle{from{filter:brightness(.7)}to{filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){#adventHeader::after{animation:none!important}}
+
+
+/* Goldsterne schweben auch dezent am unteren Rand des Adventskranzes */
+#adventHeader{padding-bottom:26px!important}
+#adventHeader::after{top:auto!important;bottom:0!important;height:75px!important;display:block!important;animation:nordlandLowerStars 9s ease-in-out infinite alternate!important;opacity:.75!important;white-space:nowrap!important}
+@keyframes nordlandLowerStars{0%{transform:translate(-8px,8px);opacity:.35}50%{transform:translate(5px,-8px);opacity:.85}100%{transform:translate(-3px,-17px);opacity:.55}}
 @media(prefers-reduced-motion:reduce){#adventHeader::after{animation:none!important}}
 
 /* Adventskranz */
@@ -3532,7 +3539,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 (function nordlandAutomaticUpdates(){
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
 
-  const BUILD = '2026-12-03-advent-stars10';
+  const BUILD = '2026-12-03-advent-lowstars10';
   const CHECK_INTERVAL = 10 * 1000; // alle 10 Sekunden nach einer neuen Index suchen
   let checking = false;
   let updatePending = false;
