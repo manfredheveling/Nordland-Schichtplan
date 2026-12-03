@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-santa-stories-32">
+<meta name="nordland-build" content="2026-12-04-santa-stories-33">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3756,7 +3756,7 @@ var start=performance.now(),last=start,x=-360,y=70,dir=1,phase=0,rest=0,trip=0,n
 var trail=document.createElement('div');trail.style.cssText='position:absolute;inset:0;pointer-events:none';sky.appendChild(trail);
 var gift=document.createElement('div');gift.textContent='🎁';gift.style.cssText='position:absolute;font-size:23px;display:none;will-change:transform';sky.appendChild(gift);
 var giftX=0,giftY=0,giftV=0,giftActive=false,trailLast=0;
-var speed=112, event=null, pending=[], bandage=false, repaired=false, lastEvent=-1, nextEvent=performance.now()+16000;
+var visibleSince=0;var speed=112, event=null, pending=[], bandage=false, repaired=false, lastEvent=-1, nextEvent=performance.now()+16000;
 var deer=Array.from(craft.querySelector('#deer-group').children).filter(e=>e.tagName.toLowerCase()==='g');
 var ns='http://www.w3.org/2000/svg';
 function prop(tag,attrs,parent){var e=document.createElementNS(ns,tag);Object.keys(attrs).forEach(k=>e.setAttribute(k,attrs[k]));parent.appendChild(e);return e}
@@ -3816,8 +3816,10 @@ if(p>=1){if(e[3])pending.push(e[3]);deer.forEach((d,i)=>d.setAttribute('transfor
 function tick(t){
 var dt=Math.min((t-last)/1000,.06);last=t;
 var w=innerWidth,h=innerHeight,cw=Math.min(340,w*.76);
-if(!event&&t>nextEvent&&x>30&&x<w-cw-30)begin(t);
-var targetSpeed=event?0:112;speed+=(targetSpeed-speed)*Math.min(1,dt*3);
+var fullyVisible=x>=Math.max(28,cw*.18)&&x+cw<=w-Math.max(28,cw*.18);
+if(!fullyVisible)visibleSince=0;else if(!visibleSince)visibleSince=t;
+if(!event&&t>nextEvent&&fullyVisible&&t-visibleSince>450&&Math.abs(x+cw/2-w/2)<Math.max(18,w*.12))begin(t);
+var targetSpeed=event?0:112;speed+=(targetSpeed-speed)*Math.min(1,dt*(event?8:3));
 x+=dir*speed*dt;
 if(dir===1&&x>w+cw*.25){dir=-1;x=w+cw*.25;phase++;y=Math.max(35,Math.min(h-160,h*(.12+Math.random()*.65)))}
 if(dir===-1&&x< -cw*1.25){dir=1;x=-cw*1.25;phase++;y=Math.max(35,Math.min(h-160,h*(.12+Math.random()*.65)))}
