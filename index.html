@@ -986,6 +986,28 @@ header,main{position:relative;z-index:1}
 @keyframes family-kite-fly{0%,100%{translate:0 0;rotate:-8deg}50%{translate:-13px 10px;rotate:9deg}}
 @keyframes family-frisbee-fly{0%,100%{translate:0 0;rotate:0deg}50%{translate:35px -10px;rotate:22deg}}
 @media(prefers-reduced-motion:reduce){.world-family-activities i{animation:none!important}}
+/* Tierpark, Freizeitpark und animierte Mitfahrt – lokale CSS-Simulation */
+.world-special-panel{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.world-special-panel.hidden{display:none}
+.world-zoo-creatures{display:flex;flex-wrap:wrap;justify-content:space-around;align-items:center;gap:12px;padding:18px 8px;border-radius:12px;background:linear-gradient(180deg,#b9d9e7,#8dbb86 65%,#527d4c);font-size:clamp(34px,8vw,56px)}
+.world-zoo-creatures span{filter:drop-shadow(2px 4px 2px #20352b55);animation:zooAnimalIdle 2.8s ease-in-out infinite alternate}
+.world-zoo-creatures span:nth-child(2n){animation-delay:-1.3s}
+@keyframes zooAnimalIdle{from{transform:translateY(2px)}to{transform:translateY(-5px)}}
+.world-ride-status{padding:11px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);margin:10px 0;font-weight:600;min-height:44px}
+.world-scene[data-world-place="zoo"] .world-water{display:block;left:8%;right:8%;height:23%;opacity:.8}
+.world-scene[data-world-place="zoo"] .world-path{width:48%;left:27%;background:linear-gradient(90deg,#c8b58c,#eee0b9,#bba77d)}
+.world-scene[data-world-place="amusement"] .world-forest{opacity:.42}
+.world-scene[data-world-place="amusement"] .world-water{display:block;left:4%;right:4%;height:18%;opacity:.7}
+.world-scene.is-riding-coaster>div:not(.world-scene-caption){animation:coasterRide 1.15s ease-in-out infinite alternate}
+.world-scene.is-riding-wheel>div:not(.world-scene-caption){animation:wheelRide 5s linear infinite}
+.world-scene.is-riding-flume>div:not(.world-scene-caption){animation:flumeRide 1.8s ease-in-out infinite}
+.world-scene.is-riding-carousel>div:not(.world-scene-caption){animation:carouselRide 3.2s linear infinite}
+.world-scene.ride-paused>div:not(.world-scene-caption){animation-play-state:paused!important}
+@keyframes coasterRide{0%{transform:translate3d(-12px,8px,0) scale(1.02)}35%{transform:translate3d(14px,-14px,0) scale(1.08)}70%{transform:translate3d(-8px,13px,0) scale(1.04)}100%{transform:translate3d(10px,-5px,0) scale(1.1)}}
+@keyframes wheelRide{from{transform:translateY(5px) rotate(-1deg)}to{transform:translateY(-5px) rotate(1deg)}}
+@keyframes flumeRide{0%,100%{transform:translateY(-3px) translateX(-4px)}45%{transform:translateY(12px) translateX(7px)}70%{transform:translateY(-8px) translateX(2px)}}
+@keyframes carouselRide{from{transform:rotate(-1deg) scale(1.02)}to{transform:rotate(1deg) scale(1.02)}}
+@media(prefers-reduced-motion:reduce){.world-zoo-creatures span,.world-scene.is-riding-coaster>div:not(.world-scene-caption),.world-scene.is-riding-wheel>div:not(.world-scene-caption),.world-scene.is-riding-flume>div:not(.world-scene-caption),.world-scene.is-riding-carousel>div:not(.world-scene-caption){animation:none!important}}
 </style>
 
 
@@ -1074,7 +1096,7 @@ header,main{position:relative;z-index:1}
   <div class="world-back-row"><button type="button" data-open-calendar>← Zurück zum Schichtkalender</button><span>Seite 2 · Erlebniswelt</span></div>
   <div class="card">
    <div class="row" style="align-items:flex-start;flex-wrap:wrap"><div><h2 class="title">🌍 Erlebniswelt entdecken</h2><p class="sub">Eine eigene Erlebnis-Seite – unabhängig vom aktuellen Wetter auf der Kalenderseite.</p></div><span class="pill" id="worldSeasonLabel">Jahreszeit wird erkannt …</span></div>
-   <div class="world-place-picker"><button type="button" class="active" data-world-place="nature">🌲 Naturwelt</button><button type="button" data-world-place="sauna">♨️ Sauna &amp; Wellness</button><button type="button" data-world-place="lake">🏞️ FKK-Badesee</button></div>
+   <div class="world-place-picker"><button type="button" class="active" data-world-place="nature">🌲 Naturwelt</button><button type="button" data-world-place="sauna">♨️ Sauna &amp; Wellness</button><button type="button" data-world-place="lake">🏞️ FKK-Badesee</button><button type="button" data-world-place="zoo">🦁 Tierpark &amp; Zoo</button><button type="button" data-world-place="amusement">🎢 Großer Freizeitpark</button></div>
    <div class="world-season-picker"><button type="button" data-world-season="auto" class="active">Automatisch</button><button type="button" data-world-season="winter">❄️ Winter</button><button type="button" data-world-season="spring">🌷 Frühling</button><button type="button" data-world-season="summer">☀️ Sommer</button><button type="button" data-world-season="autumn">🍂 Herbst</button></div>
    <p class="hint" id="worldSeasonHint">Die Erlebniswelt richtet sich automatisch nach der Jahreszeit – nicht nach dem aktuellen Wetter.</p>
   </div>
@@ -1100,6 +1122,8 @@ header,main{position:relative;z-index:1}
      <button type="button" data-world-stop="6">⑥ Abkühlung &amp; Ruhe</button>
     </div>
     <p id="worldDiscoveryText">Du stehst am Eingang der Landschaft. Von hier aus kannst du die Umgebung überblicken.</p>
+   <div id="worldZooPanel" class="world-special-panel hidden" aria-live="polite"><h3 class="title" style="font-size:17px">🦁 Tierpark &amp; Zoo entdecken</h3><p class="hint">Wähle die Tierwelt über die sechs Stationen. Die Tiere werden als animierte Szenen dargestellt.</p><div class="world-zoo-creatures"><span>🦒</span><span>🦓</span><span>🦁</span><span>🐘</span><span>🦩</span><span>🐧</span></div><p class="hint">Geplant sind großzügige Gehege, Rückzugsbereiche, Wasserflächen, Volieren und Rundwege.</p></div>
+   <div id="worldParkPanel" class="world-special-panel hidden" aria-live="polite"><h3 class="title" style="font-size:17px">🎢 Fahrgeschäft auswählen und mitfahren</h3><p class="hint">Wähle eine Attraktion und starte deine animierte Mitfahrt direkt in der Erlebniswelt.</p><div class="field"><label for="worldRideSelect">Dein Fahrgeschäft</label><select id="worldRideSelect"><option value="coaster">🎢 Achterbahn</option><option value="wheel">🎡 Riesenrad</option><option value="flume">🛶 Wildwasserbahn</option><option value="carousel">🎠 Karussell</option></select></div><div class="world-ride-status" id="worldRideStatus" aria-live="polite">Noch nicht eingestiegen – wähle eine Attraktion und starte die Fahrt.</div><div class="actions"><button type="button" class="primary" id="worldRideStart">▶ Einsteigen &amp; Start</button><button type="button" id="worldRidePause" disabled>Ⅱ Pause</button><button type="button" id="worldRideStop" disabled>■ Aussteigen</button></div><p class="hint">Die Mitfahrt ist eine lokale animierte Vorschau, noch keine echte VR- oder physikalische 3D-Fahrt.</p></div>
    </div>
   </div>
 
@@ -2861,8 +2885,8 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   const scene=document.getElementById('worldExperience');if(!scene)return;
   const label=document.getElementById('worldSeasonLabel'),title=document.getElementById('worldSceneTitle'),subtitle=document.getElementById('worldSceneSubtitle'),hint=document.getElementById('worldSeasonHint');
   const names={winter:'Winter',spring:'Frühling',summer:'Sommer',autumn:'Herbst'};
-  const titles={nature:{winter:'Winterliche Naturwelt',spring:'Frühlingswald',summer:'Sommerliche Naturwelt',autumn:'Goldener Herbstwald'},sauna:{winter:'Winterliche Sauna & Wellness',spring:'Saunagarten im Frühling',summer:'Sommerlicher Wellnessgarten',autumn:'Herbstliche Sauna & Wellness'},lake:{winter:'Winterlicher Natursee',spring:'Natursee im Frühling',summer:'FKK-Badesee im Sommer',autumn:'Herbstlicher See'}};
-  const subs={nature:'Ein ruhiger Weg durch die Landschaft',sauna:'Saunahaus, Wasser und Garten – der Wellnessbereich wird weiter ausgebaut',lake:'Ufer, Wasser und Natur – der Badesee-Bereich wird weiter ausgebaut'};
+  const titles={nature:{winter:'Winterliche Naturwelt',spring:'Frühlingswald',summer:'Sommerliche Naturwelt',autumn:'Goldener Herbstwald'},sauna:{winter:'Winterliche Sauna & Wellness',spring:'Saunagarten im Frühling',summer:'Sommerlicher Wellnessgarten',autumn:'Herbstliche Sauna & Wellness'},lake:{winter:'Winterlicher Natursee',spring:'Natursee im Frühling',summer:'FKK-Badesee im Sommer',autumn:'Herbstlicher See'},zoo:{winter:'Tierpark im Winter',spring:'Tierpark im Frühling',summer:'Großer Tierpark & Zoo',autumn:'Tierpark im Herbst'},amusement:{winter:'Winterlicher Freizeitpark',spring:'Freizeitpark im Frühling',summer:'Großer Freizeitpark',autumn:'Freizeitpark im Herbst'}};
+  const subs={nature:'Ein ruhiger Weg durch die Landschaft',sauna:'Saunahaus, Wasser und Garten – der Wellnessbereich wird weiter ausgebaut',lake:'Ufer, Wasser und Natur – der Badesee-Bereich wird weiter ausgebaut',zoo:'Weitläufige Tieranlagen, Wasserbereiche, Volieren und Beobachtungswege',amusement:'Achterbahn, Riesenrad, Wildwasserbahn und Familienattraktionen'};
   const m=new Date().getMonth()+1,detected=m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn';let season='auto',place='nature',x=0,y=0;
   const enterFkk=document.getElementById('worldEnterFkk'),exitFkk=document.getElementById('worldExitFkk'),fkkDestinations=document.getElementById('worldFkkDestinations');let fkkInside=false,fkkX=50,fkkY=14,fkkDestination='path';
   function updateFkkExplorer(){scene.style.setProperty('--fkk-x',fkkX+'%');scene.style.setProperty('--fkk-y',fkkY+'%')}
@@ -2885,9 +2909,11 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   const stopTexts={
    nature:{1:'Du betrittst den Naturpark. Von hier aus überblickst du Wiesen, Wald und den Spazierweg.',2:'Der Weg führt an einer kleinen Lichtung vorbei. Hier kannst du die Landschaft aus einer anderen Perspektive betrachten.',3:'Ein naturnaher Rastplatz mit Sitzgelegenheiten lädt zu einer Pause ein.',4:'Ein schmaler Waldweg führt tiefer in den Baumbestand. Vögel und jahreszeitliche Veränderungen prägen die Umgebung.',5:'Ein Aussichtspunkt öffnet den Blick auf die Landschaft und den See.',6:'Am ruhigen Rückzugsplatz kannst du verweilen und die Natur beobachten.'},
    sauna:{1:'Du kommst am Wellness-Empfang an. Hier beginnt der Besuch; Informationen und Wegweiser führen zu Umkleiden und Saunabereich.',2:'In der Umkleide werden Kleidung und persönliche Gegenstände sicher verstaut. Anschließend geht es in Richtung Duschbereich.',3:'Vor dem Saunagang wird gründlich geduscht. Das Fußbad ist ein weiterer typischer Schritt zur Vorbereitung.',4:'Im Saunavorraum prüfen die Gäste den Aufgussplan, warten auf den Einlass und nehmen Rücksicht auf die Ruhe im Saunabereich.',5:'Im Aufgussraum nehmen alle Gäste auf ihren Handtüchern Platz. Der Aufgussmeister betritt die Sauna mit rutschfesten Saunaschuhen, begrüßt die Runde und beginnt den angekündigten Ablauf.',6:'Nach dem Aufguss verlassen die Gäste die Sauna, kühlen sich mit Dusche oder Außenbereich ab und gehen anschließend in den Ruhebereich. Zwischen den Saunagängen ist ausreichend Erholung vorgesehen.'},
+   zoo:{1:'Du betrittst den Tierpark. Von hier führen breite Wege zu den verschiedenen Tierwelten und Gehegen.',2:'Am großen Savannengehege kannst du Giraffen, Zebras und Antilopen aus sicherer Entfernung beobachten.',3:'Im Raubtierbereich leben Löwen in einer weitläufigen Anlage mit Felsen, Schattenplätzen und Rückzugsbereichen.',4:'Am Wasserbereich beobachtest du Elefanten an einem großzügigen Naturteich.',5:'Die Volieren und Vogelanlagen bieten Raum für Flamingos und weitere Vogelarten.',6:'Am Familienbereich gibt es Sitzplätze und einen Überblick über den Park.'},
+   amusement:{1:'Du kommst am Haupteingang des Freizeitparks an. Von hier verteilen sich die Wege zu den Fahrgeschäften.',2:'Die Achterbahnstation: Wähle die Fahrt aus, steige ein und starte deine animierte Mitfahrt.',3:'Am Riesenrad steigst du in eine Gondel und erlebst eine langsame Rundfahrt mit Blick über den Park.',4:'Die Wildwasserbahn führt dich durch Kurven und einen spritzigen Wasserabschnitt.',5:'Auf dem Karussell kannst du eine gemütlichere Rundfahrt starten.',6:'Im Familienbereich findest du kleinere Fahrgeschäfte, Spielplätze und Plätze zum Ausruhen.'},
    lake:{1:'Du erreichst den Zugang zum Natursee. Von hier führen Wege zu Liegewiesen und Uferbereichen.',2:'Ein kleiner Weg führt an den Umkleidemöglichkeiten vorbei, soweit sie am jeweiligen Badesee vorhanden sind.',3:'Vor dem Baden kannst du dich an geeigneten Stellen abduschen; Ausstattung und Infrastruktur unterscheiden sich je nach Standort.',4:'Der Uferweg führt zu den Zugängen und Einstiegsstellen. Bitte beachte örtliche Regeln und Hinweisschilder.',5:'Hier liegt die allgemeine Badezone mit Zugang zum Wasser. Daneben führt ein eigener Weg in die abgetrennte FKK-Bucht mit natürlicher Abschirmung durch Büsche und Bäume. Bitte beachte die örtliche Kennzeichnung und Regeln.',6:'Der separate FKK-Ruhebereich liegt geschützt hinter einer grünen Sichtbarriere. Eine kleine Sand- und Liegefläche lädt zum ruhigen Sonnen und Ausruhen ein; der Bereich ist vom allgemeinen Badeufer getrennt.'}
   };
-  const stopLabels={nature:['① Eingang','② Lichtung','③ Rastplatz','④ Waldweg','⑤ Aussicht','⑥ Ruheplatz'],sauna:['① Empfang','② Umkleide','③ Dusche & Fußbad','④ Saunavorraum','⑤ Aufgussraum','⑥ Abkühlung & Ruhe'],lake:['① Zugang','② Umkleide','③ Dusche','④ Uferweg','⑤ Badezone','⑥ Ruheplatz']};
+  const stopLabels={nature:['① Eingang','② Lichtung','③ Rastplatz','④ Waldweg','⑤ Aussicht','⑥ Ruheplatz'],sauna:['① Empfang','② Umkleide','③ Dusche & Fußbad','④ Saunavorraum','⑤ Aufgussraum','⑥ Abkühlung & Ruhe'],lake:['① Zugang','② Umkleide','③ Dusche','④ Uferweg','⑤ Badezone','⑥ Ruheplatz'],zoo:['① Eingang','② Savanne','③ Löwenanlage','④ Wasserwelt','⑤ Vogelwelt','⑥ Familienbereich'],amusement:['① Eingang','② Achterbahn','③ Riesenrad','④ Wildwasserbahn','⑤ Karussell','⑥ Familienbereich']};
   function updateStopLabels(){document.querySelectorAll('[data-world-stop]').forEach(b=>{const n=Number(b.dataset.worldStop);b.textContent=stopLabels[place][n-1]||('Station '+n)})}
   scene.dataset.worldStop='1';
   document.querySelectorAll('[data-world-stop]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-world-stop]').forEach(x=>x.classList.toggle('active',x===b));scene.dataset.worldStop=b.dataset.worldStop;if(discovery)discovery.textContent=stopTexts[place][b.dataset.worldStop]}));
@@ -3047,8 +3073,20 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   visitMode.addEventListener('change',paintVisitMode);
   paintVisitMode();
 
+  // Tierpark-/Freizeitpark-Panels und lokale Mitfahrt-Steuerung.
+  const zooPanel=document.getElementById('worldZooPanel'),parkPanel=document.getElementById('worldParkPanel');
+  const rideSelect=document.getElementById('worldRideSelect'),rideStatus=document.getElementById('worldRideStatus');
+  const rideStart=document.getElementById('worldRideStart'),ridePause=document.getElementById('worldRidePause'),rideStop=document.getElementById('worldRideStop');
+  const rideNames={coaster:'Achterbahn',wheel:'Riesenrad',flume:'Wildwasserbahn',carousel:'Karussell'};
+  let rideTimer=null,rideActive=false,ridePaused=false;
+  function finishRide(message){if(rideTimer)clearTimeout(rideTimer);rideTimer=null;rideActive=false;ridePaused=false;scene.classList.remove('is-riding-coaster','is-riding-wheel','is-riding-flume','is-riding-carousel','ride-paused');rideStart.disabled=false;ridePause.disabled=true;rideStop.disabled=true;ridePause.textContent='Ⅱ Pause';rideStatus.textContent=message}
+  function startRide(){finishRide('Du steigst in die '+rideNames[rideSelect.value]+' ein …');rideActive=true;scene.classList.add('is-riding-'+rideSelect.value);rideStart.disabled=true;ridePause.disabled=false;rideStop.disabled=false;rideStatus.textContent='Fahrt läuft: '+rideNames[rideSelect.value]+'. Du bist mit an Bord!';rideTimer=setTimeout(()=>finishRide('Die Fahrt ist beendet. Du bist sicher an der Station angekommen.'),16000)}
+  rideStart.addEventListener('click',startRide);
+  ridePause.addEventListener('click',()=>{if(!rideActive)return;ridePaused=!ridePaused;scene.classList.toggle('ride-paused',ridePaused);ridePause.textContent=ridePaused?'▶ Weiter':'Ⅱ Pause';rideStatus.textContent=ridePaused?'Die '+rideNames[rideSelect.value]+' steht gerade – du kannst die Fahrt fortsetzen.':'Die Fahrt mit der '+rideNames[rideSelect.value]+' geht weiter.';if(rideTimer){clearTimeout(rideTimer);rideTimer=null}if(!ridePaused)rideTimer=setTimeout(()=>finishRide('Die Fahrt ist beendet. Du bist sicher an der Station angekommen.'),16000)});
+  rideStop.addEventListener('click',()=>finishRide('Du bist ausgestiegen. Wähle eine andere Attraktion oder fahre noch einmal.'));
+  rideSelect.addEventListener('change',()=>{if(rideActive)finishRide('Attraktion gewechselt. Du kannst jetzt '+rideNames[rideSelect.value]+' fahren.')});
   const oldPaint=paint;
-  paint=function(){oldPaint();const activeStop=document.querySelector('[data-world-stop].active');updateStopLabels();if(discovery&&activeStop)discovery.textContent=stopTexts[place][activeStop.dataset.worldStop]};
+  paint=function(){oldPaint();if(zooPanel)zooPanel.classList.toggle('hidden',place!=='zoo');if(parkPanel)parkPanel.classList.toggle('hidden',place!=='amusement');if(place!=='amusement'&&rideActive)finishRide('Du hast den Freizeitpark verlassen. Die Fahrt wurde beendet.');const activeStop=document.querySelector('[data-world-stop].active');updateStopLabels();if(discovery&&activeStop)discovery.textContent=stopTexts[place][activeStop.dataset.worldStop]};
   paint();
  })();
 
