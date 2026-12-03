@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-wreath-fullwidth-13">
+<meta name="nordland-build" content="2026-12-03-advent-label-14">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -1246,6 +1246,7 @@ header,main{position:relative;z-index:1}
 
 /* Erlebniswelt vorerst aus der veröffentlichten App ausgeblendet; Entwicklungsstand bleibt im separaten Branch erhalten. */
 .world-entry-cta,#world{display:none!important}
+#adventNote{font-size:clamp(22px,5vw,30px);font-weight:800;line-height:1.4;margin-top:8px;color:#ffe7a7;text-shadow:0 2px 7px #0008}
 </style>
 
 
@@ -3082,7 +3083,7 @@ $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
  for(let i=0;i<4;i++){const x=75+i*70,yy=i===0||i===3?75:65;
  candles+='<g transform="translate('+x+' '+yy+')"><rect x="-15" y="0" width="30" height="49" rx="4" fill="url(#advWax)"/><ellipse rx="15" ry="4" fill="#e47770"/><path d="M0 0 v-7" stroke="#34261e" stroke-width="2"/>'+(i<count?'<g class="flame" style="animation-delay:'+i*.23+'s"><ellipse cy="-19" rx="19" ry="23" fill="url(#advGlow)"/><path d="M0 -37 Q16 -17 7 -10 Q0 -3 -7 -10 Q-14 -18 0 -37" fill="#ffb52e"/><path d="M0 -24 Q8 -13 0 -8 Q-7 -13 0 -24" fill="#fff5bb"/></g>':'')+'</g>';}
  grid.innerHTML='<svg viewBox="37 0 286 155" role="img" aria-label="'+count+' von vier Kerzen brennen"><defs><linearGradient id="advWax"><stop stop-color="#76121e"/><stop offset=".45" stop-color="#d94343"/><stop offset="1" stop-color="#8c1724"/></linearGradient><radialGradient id="advGlow"><stop stop-color="#ffd66b" stop-opacity=".55"/><stop offset="1" stop-color="#ffd66b" stop-opacity="0"/></radialGradient></defs><ellipse cx="180" cy="113" rx="145" ry="36" fill="#092b1b"/>'+branches+decor+candles+'<g transform="translate(180 135)" fill="#b51d31" stroke="#e56b62"><path d="M0 0 Q-38 -23 -32 0 Q-30 15 0 0 Q38 -23 32 0 Q30 15 0 0 M-4 0 l-13 18 12 -5 5 -10 5 10 12 5 -13 -18"/><circle r="5"/></g></svg>';
- note.textContent=count+'. Advent · '+count+' von 4 Kerzen brennen';
+ note.textContent=['','Erster Advent','Zweiter Advent','Dritter Advent','Vierter Advent'][count];
  }
  render();setInterval(render,30000);
 })();
