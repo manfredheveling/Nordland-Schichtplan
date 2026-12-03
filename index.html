@@ -524,6 +524,16 @@ header,main{position:relative;z-index:1}
 .world-discovery-stops button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 .world-discovery p{margin:8px 0 0;line-height:1.5}
 
+.world-sauna-event{border:2px solid #b77b4a;background:linear-gradient(145deg,var(--panel),var(--soft))}
+.world-event-stage{border:1px solid var(--line);border-radius:13px;padding:14px;background:var(--panel);margin-top:10px}
+.world-event-stage strong{display:block;font-size:17px}
+.world-event-stage p{margin:7px 0 12px}
+.world-event-progress{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.world-event-progress span{display:block;width:0;height:100%;background:#c47b36;border-radius:99px;transition:width .35s ease}
+.world-event-stage small{display:block;color:var(--muted);margin-top:8px}
+.world-sauna-event .actions button{min-height:44px}
+
+
 </style>
 
 
@@ -631,6 +641,17 @@ header,main{position:relative;z-index:1}
     </div>
     <p id="worldDiscoveryText">Du stehst am Eingang der Landschaft. Von hier aus kannst du die Umgebung überblicken.</p>
    </div>
+  </div>
+
+  <div class="card world-sauna-event hidden" id="worldSaunaEvent">
+   <h3 class="title" style="font-size:18px">♨️ Aufguss erleben</h3>
+   <p class="hint">Wähle eine Veranstaltung und starte eine animierte Ablauf-Demonstration. Dies ist zunächst eine Vorschau, noch keine echte 3D-Simulation.</p>
+   <div class="field"><label for="worldAufgussType">Aufguss oder Veranstaltung</label><select id="worldAufgussType">
+    <option value="classic">Klassischer Aufguss</option><option value="show">Show-Aufguss – Musik &amp; Wedelchoreografie</option><option value="fire">Eis und Feuer – Themenaufguss</option><option value="orient">Orientalische Nacht</option><option value="viking">Wikinger-Aufguss</option><option value="comedy">Comedy-Aufguss</option><option value="longnight">Lange Saunanacht – Abendprogramm</option>
+   </select></div>
+   <div class="world-event-stage" aria-live="polite"><strong id="worldAufgussStageTitle">Bereit für den Aufguss</strong><p id="worldAufgussStageText">Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf Schritt für Schritt zu erleben.</p><div class="world-event-progress"><span id="worldAufgussProgress"></span></div><small id="worldAufgussStep">Noch nicht gestartet</small></div>
+   <div class="actions"><button class="primary" type="button" id="worldAufgussStart">▶ Start</button><button type="button" id="worldAufgussPause" disabled>Ⅱ Pause</button><button type="button" id="worldAufgussStop" disabled>■ Stopp</button></div>
+   <p class="hint">Mit Begrüßung, Wasseraufguss, Wedelrunden, Abschluss, Abkühlung und Ruhephase.</p>
   </div>
   <div class="notice"><strong>Ausbaustand:</strong> Dies ist die erste leichte, offlinefähige räumliche Grundlage. Eine vollständig begehbare 3D-Welt mit frei beweglicher Kamera, Figuren, Tieren und realistischen Abläufen ist damit noch nicht fertig. Sie wird schrittweise ergänzt und auf älteren Android-Geräten geprüft.</div>
  </section>
@@ -2368,7 +2389,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   const titles={nature:{winter:'Winterliche Naturwelt',spring:'Frühlingswald',summer:'Sommerliche Naturwelt',autumn:'Goldener Herbstwald'},sauna:{winter:'Winterliche Sauna & Wellness',spring:'Saunagarten im Frühling',summer:'Sommerlicher Wellnessgarten',autumn:'Herbstliche Sauna & Wellness'},lake:{winter:'Winterlicher Natursee',spring:'Natursee im Frühling',summer:'FKK-Badesee im Sommer',autumn:'Herbstlicher See'}};
   const subs={nature:'Ein ruhiger Weg durch die Landschaft',sauna:'Saunahaus, Wasser und Garten – der Wellnessbereich wird weiter ausgebaut',lake:'Ufer, Wasser und Natur – der Badesee-Bereich wird weiter ausgebaut'};
   const m=new Date().getMonth()+1,detected=m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn';let season='auto',place='nature',x=0,y=0;
-  function paint(){const active=season==='auto'?detected:season;scene.dataset.worldSeason=active;scene.dataset.worldPlace=place;scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');label.textContent='Jahreszeit: '+names[active]+(season==='auto'?' · automatisch':' · manuell');title.textContent=titles[place][active];subtitle.textContent=subs[place];hint.textContent=season==='auto'?'Automatisch erkannt: '+names[detected]+'. Unabhängig vom aktuellen Wetter.':'Manuell ausgewählt: '+names[active]+'. Mit „Automatisch“ kehrst du zur Datumserkennung zurück.';document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place))}
+  function paint(){const active=season==='auto'?detected:season;scene.dataset.worldSeason=active;scene.dataset.worldPlace=place;if(saunaPanel){saunaPanel.classList.toggle('hidden',place!=='sauna');if(place!=='sauna')stopEvent()}scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');label.textContent='Jahreszeit: '+names[active]+(season==='auto'?' · automatisch':' · manuell');title.textContent=titles[place][active];subtitle.textContent=subs[place];hint.textContent=season==='auto'?'Automatisch erkannt: '+names[detected]+'. Unabhängig vom aktuellen Wetter.':'Manuell ausgewählt: '+names[active]+'. Mit „Automatisch“ kehrst du zur Datumserkennung zurück.';document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place))}
   document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.addEventListener('click',()=>{season=b.dataset.worldSeason;paint()}));
   document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.addEventListener('click',()=>{place=b.dataset.worldPlace;paint()}));
   document.querySelectorAll('[data-world-move]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.worldMove;if(v==='reset'){x=0;y=0}else if(v==='left')x=Math.max(-90,x-24);else if(v==='right')x=Math.min(90,x+24);else if(v==='forward')y=Math.max(-45,y-12);else if(v==='back')y=Math.min(45,y+12);paint()}));
@@ -2383,6 +2404,64 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    lake:{1:'Vom Zugang aus überblickst du den Natursee mit Uferwiesen und bewachsenen Randbereichen.',2:'Am Ufer gibt es kleine Buchten und einen Einstieg ins Wasser. Die Landschaft bleibt naturbelassen und ruhig.',3:'Etwas abseits liegt ein stiller Platz unter Bäumen – mit Abstand zum Badebereich.'}
   };
   document.querySelectorAll('[data-world-stop]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-world-stop]').forEach(x=>x.classList.toggle('active',x===b));if(discovery)discovery.textContent=stopTexts[place][b.dataset.worldStop]}));
+
+  // Aufguss-Demo: lokale Vorschau ohne Netzwerk oder globale Einstellungen.
+  const saunaPanel=document.getElementById('worldSaunaEvent');
+  const eventType=document.getElementById('worldAufgussType');
+  const stageTitle=document.getElementById('worldAufgussStageTitle');
+  const stageText=document.getElementById('worldAufgussStageText');
+  const stageStep=document.getElementById('worldAufgussStep');
+  const stageProgress=document.getElementById('worldAufgussProgress');
+  const startBtn=document.getElementById('worldAufgussStart');
+  const pauseBtn=document.getElementById('worldAufgussPause');
+  const stopBtn=document.getElementById('worldAufgussStop');
+  const eventNames={classic:'Klassischer Aufguss',show:'Show-Aufguss',fire:'Eis und Feuer',orient:'Orientalische Nacht',viking:'Wikinger-Aufguss',comedy:'Comedy-Aufguss',longnight:'Lange Saunanacht'};
+  const eventSteps=[
+   ['Einlass & Platz nehmen','Die Gäste betreten die Sauna, wählen ihren Platz und legen ihr Handtuch vollständig unter den Körper.'],
+   ['Begrüßung','Der Aufgussmeister kommt mit rutschfesten Saunaschuhen herein, begrüßt die Gäste und erklärt den Ablauf.'],
+   ['Vorbereitung','Wasser und passende Düfte werden vorbereitet. Bei Themenaufgüssen beginnt die abgestimmte Musik- und Lichtstimmung.'],
+   ['Erste Aufgussrunde','Wasser wird auf die heißen Steine gegeben. Der Dampf steigt auf und der Meister beginnt mit ruhigen Wedelbewegungen.'],
+   ['Weitere Wedelrunden','Die Intensität steigert sich in mehreren Runden. Beim Show-Aufguss wechseln Choreografie und Musik passend zum Thema.'],
+   ['Abschluss','Der Meister beendet den Aufguss, verabschiedet die Gäste und gibt den Weg zum Abkühlen frei.'],
+   ['Abkühlen & Erholen','Die Gäste verlassen die Sauna, duschen oder kühlen sich ab und ruhen anschließend.']
+  ];
+  let eventTimer=null,eventIndex=0,eventRunning=false,eventPaused=false;
+  function paintEvent(){
+   const data=eventSteps[eventIndex];
+   stageTitle.textContent=data[0];stageText.textContent=data[1];
+   stageStep.textContent=(eventIndex+1)+' von '+eventSteps.length+' · '+eventNames[eventType.value];
+   stageProgress.style.width=((eventIndex+1)/eventSteps.length*100)+'%';
+   startBtn.disabled=eventRunning&&!eventPaused;
+   pauseBtn.disabled=!eventRunning&&!eventPaused;
+   pauseBtn.textContent=eventPaused?'▶ Fortsetzen':'Ⅱ Pause';
+   stopBtn.disabled=!eventRunning&&!eventPaused;
+  }
+  function stopEvent(){
+   if(eventTimer){clearInterval(eventTimer);eventTimer=null}
+   eventRunning=false;eventPaused=false;eventIndex=0;
+   stageTitle.textContent='Bereit für den Aufguss';
+   stageText.textContent='Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf zu erleben.';
+   stageStep.textContent='Noch nicht gestartet';stageProgress.style.width='0%';
+   startBtn.disabled=false;pauseBtn.disabled=true;pauseBtn.textContent='Ⅱ Pause';stopBtn.disabled=true;
+  }
+  function advanceEvent(){
+   if(eventIndex<eventSteps.length-1){eventIndex++;paintEvent()}
+   else{clearInterval(eventTimer);eventTimer=null;eventRunning=false;eventPaused=false;stageTitle.textContent='Aufguss beendet';stageText.textContent='Die Vorführung ist abgeschlossen. Jetzt folgen Abkühlung und Ruhephase.';stageStep.textContent='Alle Schritte durchlaufen';startBtn.disabled=false;pauseBtn.disabled=true;stopBtn.disabled=false}
+  }
+  startBtn.addEventListener('click',()=>{
+   if(eventRunning&&!eventPaused)return;
+   if(eventPaused){eventPaused=false;eventRunning=true;eventTimer=setInterval(advanceEvent,5000);paintEvent();return}
+   eventIndex=0;eventRunning=true;eventPaused=false;paintEvent();eventTimer=setInterval(advanceEvent,5000);
+  });
+  pauseBtn.addEventListener('click',()=>{
+   if(!eventRunning&&!eventPaused)return;
+   if(eventPaused){eventPaused=false;eventRunning=true;eventTimer=setInterval(advanceEvent,5000)}
+   else{if(eventTimer)clearInterval(eventTimer);eventTimer=null;eventRunning=false;eventPaused=true}
+   paintEvent();
+  });
+  stopBtn.addEventListener('click',stopEvent);
+  eventType.addEventListener('change',()=>{stopEvent();stageText.textContent='Ausgewählt: '+eventNames[eventType.value]+'. Starte die Vorführung, um den Ablauf zu erleben.'});
+
   const oldPaint=paint;
   paint=function(){oldPaint();const activeStop=document.querySelector('[data-world-stop].active');if(discovery&&activeStop)discovery.textContent=stopTexts[place][activeStop.dataset.worldStop]};
   paint();
