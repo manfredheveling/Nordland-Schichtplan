@@ -376,6 +376,20 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 
 
 
+/* Adventsdekoration im Schichtkalender – saisonal, dezent und gut lesbar */
+#adventHeader{display:none;position:relative;overflow:hidden;margin:0 0 12px;padding:13px 12px 12px;border:1px solid rgba(174,132,73,.34);border-radius:16px;background:linear-gradient(110deg,rgba(18,76,57,.97),rgba(29,91,67,.94) 55%,rgba(110,43,42,.95));color:#fff;box-shadow:0 5px 16px rgba(28,57,43,.13)}
+#adventHeader .advent-title{font-weight:900;letter-spacing:.08em;text-align:center;font-size:clamp(14px,3.8vw,18px);text-shadow:0 1px 2px #173c2b}
+#adventHeader .advent-sub{font-size:11px;text-align:center;opacity:.9;margin-top:3px}
+#adventHeader .advent-lights{display:flex;justify-content:center;align-items:center;gap:clamp(12px,5vw,25px);margin:10px auto 4px;max-width:250px}
+#adventHeader .advent-candle{position:relative;width:13px;height:29px;border-radius:4px 4px 3px 3px;background:linear-gradient(90deg,#e8d9b8,#fff4d8 48%,#c9b58e);box-shadow:0 2px 4px #183d2d;opacity:.7}
+#adventHeader .advent-candle:before{content:"";position:absolute;left:5px;top:-8px;width:4px;height:8px;border-radius:70% 20% 65% 35%;background:#a9a9a9}
+#adventHeader .advent-candle.lit{opacity:1}
+#adventHeader .advent-candle.lit:after{content:"";position:absolute;left:3px;top:-16px;width:8px;height:11px;border-radius:60% 40% 55% 45%;background:radial-gradient(ellipse at 50% 70%,#fff8b6 0 20%,#ffc44f 48%,#ef762d 78%,transparent 80%);filter:drop-shadow(0 0 5px #ffd36a);animation:adventFlame 1.8s ease-in-out infinite alternate}
+#adventHeader .advent-note{text-align:center;font-size:11px;opacity:.94;margin-top:6px}
+#adventHeader .advent-star{position:absolute;color:#f7d88d;opacity:.8;font-size:16px}
+#adventHeader .advent-star.left{left:12px;top:10px}#adventHeader .advent-star.right{right:12px;top:10px}
+@keyframes adventFlame{from{transform:scale(.9) rotate(-4deg)}to{transform:scale(1.08) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#adventHeader .advent-candle.lit:after{animation:none}}
 /* Dezente Jahreszeiten-Hintergründe – bewusst ohne 3D-Szenen oder Figuren */
 #seasonWorld{
  position:fixed;inset:0;z-index:9996;pointer-events:none;overflow:hidden;
@@ -1207,6 +1221,13 @@ header,main{position:relative;z-index:1}
 <div id="reminderToast" role="status" aria-live="assertive"></div>
 <main>
  <section id="calendar">
+  <div id="adventHeader" aria-label="Adventszeit mit Adventskerzen">
+   <span class="advent-star left" aria-hidden="true">✦</span><span class="advent-star right" aria-hidden="true">✧</span>
+   <div class="advent-title">✨ ADVENTSZEIT BEI NORDLAND ✨</div>
+   <div class="advent-sub">Eine gemütliche Adventszeit und eine schöne Schicht!</div>
+   <div class="advent-lights" aria-hidden="true"><span class="advent-candle"></span><span class="advent-candle"></span><span class="advent-candle"></span><span class="advent-candle"></span></div>
+   <div class="advent-note" id="adventNote"></div>
+  </div>
   <div class="card">
    <div class="monthhead"><button id="prevMonth" aria-label="Vorheriger Monat">‹</button><div style="display:flex;align-items:center;justify-content:center;gap:10px;min-width:0"><strong id="monthLabel"></strong><button id="dayTodayBtn" class="primary" type="button" style="padding:7px 12px;font-size:12px;white-space:nowrap">Heute</button></div><button id="nextMonth" aria-label="Nächster Monat">›</button></div>
    <div class="shift-plan-picker" role="group" aria-label="Anzuzeigende Schicht auswählen">
@@ -2986,6 +3007,21 @@ $('unlockBtn').onclick=()=>{if($('unlockPin').value===state.pin){sessionStorage.
 $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
+
+// Adventsmodus: vom ersten Advent bis einschließlich 23. Dezember automatisch anzeigen.
+(function initAdventMode(){
+ const banner=document.getElementById('adventHeader');if(!banner)return;
+ const now=new Date(),year=now.getFullYear();
+ const firstAdvent=new Date(year,10,27);while(firstAdvent.getDay()!==0)firstAdvent.setDate(firstAdvent.getDate()+1);
+ const start=new Date(firstAdvent.getFullYear(),firstAdvent.getMonth(),firstAdvent.getDate());
+ const end=new Date(year,11,23,23,59,59),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ if(today<start||today>end)return;
+ banner.style.display='block';
+ const passed=Math.max(0,Math.floor((today-start)/604800000));
+ banner.querySelectorAll('.advent-candle').forEach((c,i)=>c.classList.toggle('lit',i<=Math.min(3,passed)));
+ const eve=new Date(year,11,24),days=Math.max(0,Math.round((eve-today)/86400000));
+ document.getElementById('adventNote').textContent=days===0?'Morgen ist Heiligabend!':days===1?'Noch 1 Tag bis Heiligabend':'Noch '+days+' Tage bis Heiligabend';
+})();
 
 // Dezenter Jahreszeiten-Hintergrund: nur Wetterpartikel und sanfte Farbflächen, keine 3D-Welten.
 (function initSeasonBackground(){
