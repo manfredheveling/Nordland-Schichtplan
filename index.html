@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-santa-stories-30">
+<meta name="nordland-build" content="2026-12-04-santa-stories-31">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3769,6 +3769,7 @@ var runner=craft.querySelector('g[transform="translate(12 20)"] > path');
 var originalRunner=runner.getAttribute('d');
 var stories=[
 ['map','🗺️',9],['compass','🧭',7],['break','🔧',12,'repair'],['repair','🔨',10,'check'],['check','🔩',7],['fall','',10,'bandage'],['bandage','🩹',10,'checkleg'],['checkleg','🩹',7,'heal'],['heal','🥕',7],['gift','🎁',8,'pack'],['pack','🎁',9],['sack','🧵',9,'pack'],['hat','🎅',7],['coffee','☕',8],['carrot','🥕',8],['water','💧',8],['sleep','💤',9],['wind','❄️',7],['bird','🐦',8],['glasses','👓',8],['bell','🔔',8],['rope','🪢',9],['snowman','⛄',12],['snowball','❄️',7],['cookie','🍪',8],['telescope','🔭',8],['boot','🥾',8],['glove','🧤',8],['tree','🎄',9],['back','',8],['ice','🧊',8],['music','🎵',8],['nose','💡',8],['stretch','',7],['sneeze','',6],['turn','🧭',8]];
+stories.push(['lostmap','🗺️',9,'map'],['lostbell','🔔',8,'bell'],['frozenrope','🧊',10,'rope'],['loosebolt','🔩',9,'check'],['sparepart','🧰',10,'repair'],['hungry','🥕',8,'carrot'],['thirsty','💧',8,'water'],['lostparcel','🎁',9,'pack'],['tornpaper','🎀',8,'pack'],['loststar','⭐',8,'tree'],['coldfeet','🧦',9,'boot'],['coldhands','🧤',8,'glove'],['owl','🦉',8,'bird'],['dove','🕊️',8,'bird'],['elf','🧝',10,'pack'],['moon','🌙',7,'telescope'],['lantern','🏮',8,'nose'],['frost','❄️',9,'ice'],['tea','🍵',8,'cookie'],['sandwich','🥪',8,'water'],['yawn','',7,'sleep'],['cramp','',8,'stretch'],['tangled','🪢',9,'rope'],['soreback','',9,'back']);
 var base=deer.map(d=>d.getAttribute('transform'));
 var history=[],variants=['gentle','clumsy','hurried','careful','surprised'];var follow={map:['compass','telescope','turn'],compass:['map','turn'],gift:['pack','sack'],sack:['pack','gift'],wind:['hat','ice','rope'],coffee:['cookie','stretch'],carrot:['water','sleep'],bird:['bell','snowball'],fall:['bandage'],break:['repair'],repair:['check'],bandage:['checkleg'],checkleg:['heal'],ice:['break','check'],rope:['bell','check'],sleep:['coffee','stretch'],cookie:['water','back'],snowman:['snowball','glove'],nose:['checkleg','carrot']};
 function begin(t){var key=pending.length&&Math.random()<.8?pending.shift():null;var pool=stories.filter(z=>!history.includes(z[0])&&!['repair','checkleg','heal','bandage'].includes(z[0]));var e=key?stories.find(z=>z[0]===key):null;if(!e)e=pool[Math.floor(Math.random()*pool.length)]||stories[0];history.push(e[0]);if(history.length>12)history.shift();var v=Math.floor(Math.random()*variants.length);event={e:[e[0],e[1],e[2]*(.85+v*.12),e[3]],t:t,v:v};item.textContent=e[1];if(!e[3]&&follow[e[0]]&&Math.random()<.55){var f=follow[e[0]];pending.push(f[Math.floor(Math.random()*f.length)]);}}
@@ -3777,6 +3778,14 @@ var px=['fall','bandage','checkleg','heal'].includes(k)?395:110;
 actor.style.display=work?'':'none';actor.setAttribute('transform','translate('+(70+(px-70)*Math.min(1,p*5,(1-p)*5))+' '+(100+45*q)+') rotate('+ (k==='back'?-22*q:(5+event.v*5)*Math.sin(p*(16+event.v*5))*q)+')');
 item.setAttribute('x',work?px+20:95);item.setAttribute('y',work?125-15*Math.sin(p*20):65-12*q);item.setAttribute('transform','rotate('+(k==='map'?180*Math.sin(p*5):(10+event.v*8)*Math.sin(p*(12+event.v*4)))+' '+(work?px+20:95)+' 75)');
 item.style.opacity=String(Math.min(1,p*8,(1-p)*8));
+var arm=craft.querySelector('.santa-arm');
+if(arm){arm.style.animationPlayState='paused';arm.style.transform='rotate('+(k==='map'||k==='lostmap'?-45*q+18*Math.sin(p*15):k==='coffee'||k==='tea'?-65*q:k==='stretch'||k==='yawn'?-100*q:30*Math.sin(p*18)*q)+'deg)';}
+if(['wind','frost','sneeze','snowball'].includes(k)){deer.forEach((d,i)=>d.setAttribute('transform',base[i]+' translate(0 '+(Math.sin(p*24+i)*6*q)+') rotate('+(Math.sin(p*20+i)*9*q)+' 50 85)'));}
+if(['carrot','hungry','water','thirsty'].includes(k)){item.setAttribute('x',350+40*Math.sin(p*8));item.setAttribute('y',48+10*Math.sin(p*15));deer.forEach((d,i)=>d.setAttribute('transform',base[i]+' rotate('+(Math.sin(p*16+i)*5*q)+' 50 85)'));}
+if(['bird','owl','dove'].includes(k)){item.setAttribute('x',110+260*p);item.setAttribute('y',30-20*Math.sin(p*15));}
+if(['gift','lostparcel','hat','lostbell','loststar'].includes(k)){item.setAttribute('x',95+45*q);item.setAttribute('y',65+75*q);}
+if(['sleep','yawn'].includes(k)){deer.forEach((d,i)=>d.setAttribute('transform',base[i]+' rotate('+(-8*q)+' 50 85)'));}
+if(p>=1&&arm)arm.style.transform='';
 if(k==='break'&&p>.25){runner.setAttribute('d','M16 121 Q45 132 72 128 M83 125 Q145 120 155 104');}
 if(k==='repair'&&p>.65){runner.setAttribute('d',originalRunner);repaired=true;}
 if(k==='fall'){deer.forEach((d,i)=>d.setAttribute('transform',base[i]+' rotate('+(Math.sin(Math.PI*Math.min(1,p*1.6))* (i===2?65:35))+' 50 90)'));if(p>.7){bandage=true;wrap.style.display='';}}
