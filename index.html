@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-advent-live10">
+<meta name="nordland-build" content="2026-12-03-advent-stars10">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -395,6 +395,12 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 @keyframes adventTitleGlow{from{text-shadow:0 0 5px #ffd67b55}to{text-shadow:0 0 12px #ffd67bcc,0 0 24px #ffb64088}}
 @keyframes adventWreathFloat{from{transform:translateY(0)}to{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){#adventHeader .advent-title,#adventHeader svg{animation:none}}
+
+
+/* Goldene Sterne zwischen den schwebenden Schneeflocken */
+#adventHeader::after{content:"✧   ★    ✦    ✧     ★    ✦   ✧";color:#f8d77cdd;text-shadow:15px 28px 6px #ffd46f99,65px 75px 5px #ffdc80bb,140px 45px 7px #ffe6a5aa,220px 125px 6px #ffcf68aa,300px 65px 5px #ffe7a6aa;letter-spacing:11px;font-size:13px;animation:nordlandAdventSnow 14s linear infinite,nordlandStarTwinkle 2.8s ease-in-out infinite alternate!important}
+@keyframes nordlandStarTwinkle{from{filter:brightness(.7)}to{filter:brightness(1.35)}}
+@media(prefers-reduced-motion:reduce){#adventHeader::after{animation:none!important}}
 
 /* Adventskranz */
 #adventHeader{display:none;margin:0 0 14px;padding:10px;border-radius:19px;border:1px solid #b99b61;background:radial-gradient(ellipse,#28553c,#092f23);color:#fff1c9;text-align:center}
@@ -3526,7 +3532,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 (function nordlandAutomaticUpdates(){
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
 
-  const BUILD = '2026-12-03-advent-live10';
+  const BUILD = '2026-12-03-advent-stars10';
   const CHECK_INTERVAL = 10 * 1000; // alle 10 Sekunden nach einer neuen Index suchen
   let checking = false;
   let updatePending = false;
