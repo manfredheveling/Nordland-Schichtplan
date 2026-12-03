@@ -419,6 +419,11 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 #adventHeader{display:none;margin:0 0 14px;padding:10px;border-radius:19px;border:1px solid #b99b61;background:radial-gradient(ellipse,#28553c,#092f23);color:#fff1c9;text-align:center}
 #adventHeader .advent-title{font:bold 20px Georgia,serif}
 #adventHeader svg{display:block;width:100%;max-width:380px;height:auto;margin:auto}
+/* Groesserer Adventskranz auf Handy und Tablet */
+#adventHeader{padding:16px 10px 20px!important}
+#adventHeader svg{max-width:540px;width:100%;height:auto}
+#adventHeader .advent-title{font-size:clamp(21px,4.5vw,28px)}
+@media(max-width:600px){#adventHeader svg{max-width:100%}#adventHeader{margin-bottom:18px}}
 #adventHeader .flame{transform-box:fill-box;transform-origin:center bottom;animation:adventFlicker 1.4s ease-in-out infinite alternate}
 @keyframes adventFlicker{0%{transform:scale(.88,1.05) rotate(-4deg)}100%{transform:scale(1.08,.94) rotate(4deg)}}
 @media(prefers-reduced-motion:reduce){#adventHeader .flame{animation:none}}
