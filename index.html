@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-lotto-announcer-22">>
+<meta name="nordland-build" content="2026-12-03-santa-flight-23">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -421,6 +421,14 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 /* Klare Kalenderansicht: keine halbtransparenten Wetter- oder Jahreszeiten-Schleier */
 #seasonWorld,#seasonWorld[data-season="winter"],#seasonWorld[data-season="spring"],#seasonWorld[data-season="summer"],#seasonWorld[data-season="autumn"]{background:transparent!important}
 #seasonWorld::before,#seasonWorld::after{display:none!important}
+/* Weihnachtsmann mit Rudolph und Rentieren zieht über den Adventskranz */
+#adventHeader .santa-flight{position:relative!important;z-index:3!important;pointer-events:none;overflow:hidden;height:54px;margin:3px 0 0;}
+#adventHeader .santa-flight-team{position:absolute;left:0;top:2px;white-space:nowrap;display:flex;align-items:center;gap:4px;font-size:29px;filter:drop-shadow(0 3px 3px #0019);animation:nordlandSantaFly 19s linear infinite;will-change:transform;}
+#adventHeader .santa-flight-team .santa-reindeer{display:inline-block;transform:scaleX(-1)}
+#adventHeader .santa-flight-team .santa-sleigh{display:inline-block;transform:scaleX(-1)}
+#adventHeader .santa-flight-team .santa-rope{font-size:18px;color:#ffe8a3;letter-spacing:-4px}
+@keyframes nordlandSantaFly{0%{transform:translateX(calc(100vw + 40px)) translateY(8px)}48%{transform:translateX(calc(50vw - 110px)) translateY(0)}100%{transform:translateX(-260px) translateY(9px)}}
+@media(prefers-reduced-motion:reduce){#adventHeader .santa-flight-team{animation:none;left:50%;transform:translateX(-50%)}}
 /* Adventskranz */
 #adventHeader{display:none;margin:0 0 14px;padding:10px;border-radius:19px;border:1px solid #b99b61;background:radial-gradient(ellipse,#28553c,#092f23);color:#fff1c9;text-align:center}
 #adventHeader .advent-title{font:bold 20px Georgia,serif}
@@ -1269,7 +1277,7 @@ header,main{position:relative;z-index:1}
    <div class="advent-title">Nordlands Adventskranz</div>
    <div id="adventGrid"></div>
    <div id="adventNote" aria-live="polite"></div>
-    <div class="advent-snow-edge" aria-hidden="true"></div>
+    <div class="santa-flight" aria-label="Weihnachtsmann fliegt mit Rudolph und zwei Rentieren im Schlitten vorbei"><div class="santa-flight-team" aria-hidden="true"><span class="santa-reindeer">🦌</span><span class="santa-reindeer">🦌</span><span class="santa-reindeer">🦌</span><span class="santa-rope">━━━━</span><span class="santa-sleigh">🛷</span><span>🎅</span></div></div><div class="advent-snow-edge" aria-hidden="true"></div>
   </div>
   <div class="card">
    <div class="monthhead"><button id="prevMonth" aria-label="Vorheriger Monat">‹</button><div style="display:flex;align-items:center;justify-content:center;gap:10px;min-width:0"><strong id="monthLabel"></strong><button id="dayTodayBtn" class="primary" type="button" style="padding:7px 12px;font-size:12px;white-space:nowrap">Heute</button></div><button id="nextMonth" aria-label="Nächster Monat">›</button></div>
