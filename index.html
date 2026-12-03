@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-no-advent-heading10">
+<meta name="nordland-build" content="2026-12-03-christmas-end26-10">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3049,7 +3049,7 @@ $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
  const first=new Date(y,10,27);while(first.getDay()!==0)first.setDate(first.getDate()+1);
  const days=(Date.UTC(y,m,d)-Date.UTC(y,first.getMonth(),first.getDate()))/86400000;
  // Ab Heiligabend bis zum 6. Januar: Weihnachtsbaum statt Adventskranz.
- const christmas=(m===11&&d>=24)||(m===0&&d<=6);
+ const christmas=(m===11&&d>=24&&d<=26);
  if(christmas){
   banner.style.display='block';
   banner.setAttribute('aria-label','Weihnachtsbaum');
@@ -3561,7 +3561,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 (function nordlandAutomaticUpdates(){
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
 
-  const BUILD = '2026-12-03-no-advent-heading10';
+  const BUILD = '2026-12-03-christmas-end26-10';
   const CHECK_INTERVAL = 10 * 1000; // alle 10 Sekunden nach einer neuen Index suchen
   let checking = false;
   let updatePending = false;
