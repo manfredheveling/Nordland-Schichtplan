@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-1922">
+<meta name="nordland-build" content="2026-12-03-1935">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3015,7 +3015,7 @@ const pinResetStarted=handlePinResetLink();
 if(!pinResetStarted&&state.pin&&!sessionStorage.getItem('nordlandUnlocked')){$('pinDialog').showModal()}
 $('unlockBtn').onclick=()=>{if($('unlockPin').value===state.pin){sessionStorage.setItem('nordlandUnlocked','1');$('pinDialog').close()}else alert('PIN ist nicht korrekt.')};
 $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
-if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
+// Die zentrale Update-Steuerung am Dokumentende registriert den Service Worker.
 
 
 // Adventskalender: 24 Türchen mit Tannengrün; vergangene und heutige Türchen sind öffnbar.
@@ -3556,33 +3556,37 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 <script>
 (function nordlandAutomaticUpdates(){
   if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
-  const BUILD = '2026-12-03-1922';
-  const CHECK_INTERVAL = 5 * 60 * 1000;
+
+  const BUILD = '2026-12-03-1935';
+  const CHECK_INTERVAL = 60 * 1000; // alle 60 Sekunden nach einer neuen Index suchen
   let checking = false;
   let updatePending = false;
   let reloadScheduled = false;
 
-  function userIsEditing(){
+  function userIsBusy(){
     const el = document.activeElement;
     if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return true;
     if (document.querySelector('dialog[open]')) return true;
+    if (window.speechSynthesis && window.speechSynthesis.speaking) return true;
+    if ([...document.querySelectorAll('audio,video')].some(media => !media.paused && !media.ended)) return true;
     return false;
   }
 
   function applyWhenSafe(){
-    if (!updatePending || reloadScheduled || userIsEditing()) return;
+    if (!updatePending || reloadScheduled || userIsBusy()) return;
     reloadScheduled = true;
-    // Persönliche Daten liegen in localStorage; ein aktiver Entwurf wird vorher nicht unterbrochen.
+    // Die App aktualisiert sich selbst. Persönliche Daten bleiben im localStorage erhalten.
+    // Es ist kein manuelles Schließen oder erneutes Öffnen erforderlich.
     location.reload();
   }
 
   async function checkForNewIndex(){
-    if (checking || document.hidden) return;
+    if (checking || document.hidden || !navigator.onLine) return;
     checking = true;
     try {
       const response = await fetch('./index.html?versionCheck=' + Date.now(), {
         cache: 'no-store',
-        headers: {'Cache-Control':'no-cache'}
+        headers: {'Cache-Control':'no-cache, no-store'}
       });
       if (!response.ok) return;
       const html = await response.text();
@@ -3593,7 +3597,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
         applyWhenSafe();
       }
     } catch (_) {
-      // Offline oder Server nicht erreichbar: aktuelle App bleibt unverändert nutzbar.
+      // Offline oder Server nicht erreichbar: die vorhandene App bleibt nutzbar.
     } finally {
       checking = false;
     }
@@ -3610,7 +3614,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     })
     .catch(()=>{});
 
-  document.addEventListener('focusout', () => setTimeout(applyWhenSafe, 250));
+  document.addEventListener('focusout', () => setTimeout(applyWhenSafe, 500));
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) {
       checkForNewIndex();
@@ -3618,6 +3622,10 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     }
   });
   window.addEventListener('online', checkForNewIndex);
+  window.addEventListener('pageshow', checkForNewIndex);
+  document.querySelectorAll('dialog').forEach(dialog => {
+    dialog.addEventListener('close', () => setTimeout(applyWhenSafe, 300));
+  });
 })();
 </script>
 
