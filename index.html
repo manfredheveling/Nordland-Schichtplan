@@ -3602,17 +3602,19 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     const adults=loadedModels.filter(m=>m.kind==='adult'&&m.gltf);
     const children=loadedModels.filter(m=>m.kind==='child'&&m.gltf);
     const adultA=adults[0],adultB=adults[1]||adults[0],childA=children[0],childB=children[1]||children[0];
+    /* Mehr Besucher pro Kulisse: zwei versetzte Reihen schaffen räumliche Tiefe.
+       Kinder erscheinen nur in den bekleideten Familien-/Freizeitbereichen. */
     const plans={
-     nature:[adultA,childA,adultB,childB,adultA,adultB],
-     lake:[adultB,childB,adultA,childA,adultB,adultA],
-     zoo:[adultA,adultB,childA,childB,adultB,adultA],
-     amusement:[adultB,childA,adultA,childB,adultA,adultB],
-     sauna:[adultA,adultB,adultA,adultB]
+     nature:[adultA,childA,adultB,childB,adultA,childB,adultB,childA],
+     lake:[adultB,childB,adultA,childA,adultB,childA,adultA,childB],
+     zoo:[adultA,adultB,childA,childB,adultB,childA,adultA,childB],
+     amusement:[adultB,childA,adultA,childB,adultA,childB,adultB,childA],
+     sauna:[adultA,adultB,adultA,adultB,adultA,adultB]
     };
     const chosen=(plans[area]||plans.nature).filter(Boolean);
     if(!chosen.length){setStatus('3D-Modelle konnten nicht geladen werden.');return}
-    const saunaPositions=[[-1.28,0,.05],[-.43,0,-.12],[.43,0,-.12],[1.28,0,.05]];
-    const generalPositions=[[-1.72,0,.12],[-1.02,0,-.18],[-.34,0,.12],[.34,0,-.18],[1.02,0,.12],[1.72,0,-.18]];
+    const saunaPositions=[[-1.28,0,.18],[-.77,0,-.38],[-.26,0,.18],[.26,0,-.38],[.77,0,.18],[1.28,0,-.38]];
+    const generalPositions=[[-1.38,0,.22],[-.46,0,.22],[.46,0,.22],[1.38,0,.22],[-1.38,0,-.62],[-.46,0,-.62],[.46,0,-.62],[1.38,0,-.62]];
     chosen.forEach((m,i)=>{
      const root=new THREE.Group(),model=cloneSkinned(m.gltf.scene);
      const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
@@ -3632,7 +3634,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
      figures.push({root,model,mixer,kind:m.kind,shadow});
     });
     stage.classList.add('is-ready');
-    setStatus(inSauna?'Saunagäste · nur Erwachsene':area==='nature'?'Familien und Naturbesucher':area==='lake'?'Badegäste und Familien':area==='zoo'?'Familien und Zoobesucher':'Familien und Parkbesucher');
+    setStatus(inSauna?'6 erwachsene Saunagäste':area==='nature'?'8 Familien- und Naturbesucher':area==='lake'?'8 Badegäste und Familien':area==='zoo'?'8 Familien- und Zoobesucher':'8 Familien- und Parkbesucher');
    };
    placeModels();
    const resize=()=>{if(!renderer)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
