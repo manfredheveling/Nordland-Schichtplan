@@ -1258,7 +1258,6 @@ header,main{position:relative;z-index:1}
    <div id="adventGrid"></div>
    <div id="adventNote" aria-live="polite"></div>
   </div>
-  <button type="button" id="handoverEntryButton" onclick="alert('Schichtübergabe & Störungen: Die Funktionen werden noch gemeinsam geplant.')" style="display:block;width:100%;margin:0 0 14px;padding:16px 12px;border:2px solid #8abaff;border-radius:15px;background:#1758b8;color:#fff;font-size:17px;font-weight:750;box-shadow:0 5px 15px #123c7c55;cursor:pointer">📋 Schichtübergabe & Störungen <span style="display:block;font-size:12px;font-weight:500;margin-top:5px;color:#e3efff">Störungen melden · Übersicht · Archiv</span></button>
   <div class="card">
    <div class="monthhead"><button id="prevMonth" aria-label="Vorheriger Monat">‹</button><div style="display:flex;align-items:center;justify-content:center;gap:10px;min-width:0"><strong id="monthLabel"></strong><button id="dayTodayBtn" class="primary" type="button" style="padding:7px 12px;font-size:12px;white-space:nowrap">Heute</button></div><button id="nextMonth" aria-label="Nächster Monat">›</button></div>
    <div class="shift-plan-picker" role="group" aria-label="Anzuzeigende Schicht auswählen">
@@ -1430,7 +1429,6 @@ header,main{position:relative;z-index:1}
   <div class="card">
    <div class="row"><h2 class="title">🔐 Admin-Bereich</h2><button type="button" id="adminExitBtn">Schließen</button></div>
    <p class="sub">Verwaltung des Admin-Kontakts und freiwillig übermittelter Supportdaten.</p>
-   <div class="admin-status" id="handoverAdminStatus"><strong>📋 Schichtübergabe &amp; Störungen</strong><p>Der blaue Button ist auf der Startseite eingerichtet. Störungsmeldungen, Benutzerregistrierung, Namenszurücksetzung und das Archiv sind noch nicht freigeschaltet.</p><p class="small">Wichtig: Eine geräteübergreifende Kollegenliste und ein Zurücksetzen auf fremden Geräten benötigen eine gemeinsame, abgesicherte Datenverwaltung. Hier werden noch keine Kollegen oder Störungen verwaltet.</p></div>
    <div class="admin-status"><strong>WhatsApp-Kontakt:</strong> <span id="adminContactStatus">@Tweety0017 – reserviert, noch nicht freigeschaltet</span><br><span class="small">Es wird keine Telefonnummer angezeigt oder eingebaut. Der Kontakt-Button informiert derzeit, dass der Benutzername noch nicht erreichbar ist.</span></div>
    <div class="field"><label for="adminUsername">WhatsApp-Benutzername (optional)</label><input id="adminUsername" value="@Tweety0017" maxlength="40" autocomplete="off"></div>
    <div class="field"><label for="adminPhone">Admin-WhatsApp-Nummer (nur für Kontaktlinks)</label><input id="adminPhone" value="015233948659" inputmode="tel" autocomplete="off"></div>
