@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-santa-stories-29">
+<meta name="nordland-build" content="2026-12-04-santa-stories-30">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3770,11 +3770,12 @@ var originalRunner=runner.getAttribute('d');
 var stories=[
 ['map','🗺️',9],['compass','🧭',7],['break','🔧',12,'repair'],['repair','🔨',10,'check'],['check','🔩',7],['fall','',10,'bandage'],['bandage','🩹',10,'checkleg'],['checkleg','🩹',7,'heal'],['heal','🥕',7],['gift','🎁',8,'pack'],['pack','🎁',9],['sack','🧵',9,'pack'],['hat','🎅',7],['coffee','☕',8],['carrot','🥕',8],['water','💧',8],['sleep','💤',9],['wind','❄️',7],['bird','🐦',8],['glasses','👓',8],['bell','🔔',8],['rope','🪢',9],['snowman','⛄',12],['snowball','❄️',7],['cookie','🍪',8],['telescope','🔭',8],['boot','🥾',8],['glove','🧤',8],['tree','🎄',9],['back','',8],['ice','🧊',8],['music','🎵',8],['nose','💡',8],['stretch','',7],['sneeze','',6],['turn','🧭',8]];
 var base=deer.map(d=>d.getAttribute('transform'));
-function begin(t){var e=pending.length&&Math.random()<.65?stories.find(z=>z[0]===pending.shift()):stories[Math.floor(Math.random()*stories.length)];if(!e)e=stories[0];event={e:e,t:t};item.textContent=e[1];}
+var history=[],variants=['gentle','clumsy','hurried','careful','surprised'];var follow={map:['compass','telescope','turn'],compass:['map','turn'],gift:['pack','sack'],sack:['pack','gift'],wind:['hat','ice','rope'],coffee:['cookie','stretch'],carrot:['water','sleep'],bird:['bell','snowball'],fall:['bandage'],break:['repair'],repair:['check'],bandage:['checkleg'],checkleg:['heal'],ice:['break','check'],rope:['bell','check'],sleep:['coffee','stretch'],cookie:['water','back'],snowman:['snowball','glove'],nose:['checkleg','carrot']};
+function begin(t){var key=pending.length&&Math.random()<.8?pending.shift():null;var pool=stories.filter(z=>!history.includes(z[0])&&!['repair','checkleg','heal','bandage'].includes(z[0]));var e=key?stories.find(z=>z[0]===key):null;if(!e)e=pool[Math.floor(Math.random()*pool.length)]||stories[0];history.push(e[0]);if(history.length>12)history.shift();var v=Math.floor(Math.random()*variants.length);event={e:[e[0],e[1],e[2]*(.85+v*.12),e[3]],t:t,v:v};item.textContent=e[1];if(!e[3]&&follow[e[0]]&&Math.random()<.55){var f=follow[e[0]];pending.push(f[Math.floor(Math.random()*f.length)]);}}
 function animateEvent(t){var e=event.e,k=e[0],p=Math.min(1,(t-event.t)/(e[2]*1000)),q=Math.sin(Math.PI*p),work=['break','repair','check','fall','bandage','checkleg','heal','rope','ice','back','snowman','pack','sack','boot','tree'].includes(k);
 var px=['fall','bandage','checkleg','heal'].includes(k)?395:110;
-actor.style.display=work?'':'none';actor.setAttribute('transform','translate('+(70+(px-70)*Math.min(1,p*5,(1-p)*5))+' '+(100+45*q)+') rotate('+ (k==='back'?-22*q:8*Math.sin(p*22)*q)+')');
-item.setAttribute('x',work?px+20:95);item.setAttribute('y',work?125-15*Math.sin(p*20):65-12*q);item.setAttribute('transform','rotate('+(k==='map'?180*Math.sin(p*5):15*Math.sin(p*18))+' '+(work?px+20:95)+' 75)');
+actor.style.display=work?'':'none';actor.setAttribute('transform','translate('+(70+(px-70)*Math.min(1,p*5,(1-p)*5))+' '+(100+45*q)+') rotate('+ (k==='back'?-22*q:(5+event.v*5)*Math.sin(p*(16+event.v*5))*q)+')');
+item.setAttribute('x',work?px+20:95);item.setAttribute('y',work?125-15*Math.sin(p*20):65-12*q);item.setAttribute('transform','rotate('+(k==='map'?180*Math.sin(p*5):(10+event.v*8)*Math.sin(p*(12+event.v*4)))+' '+(work?px+20:95)+' 75)');
 item.style.opacity=String(Math.min(1,p*8,(1-p)*8));
 if(k==='break'&&p>.25){runner.setAttribute('d','M16 121 Q45 132 72 128 M83 125 Q145 120 155 104');}
 if(k==='repair'&&p>.65){runner.setAttribute('d',originalRunner);repaired=true;}
@@ -3782,7 +3783,7 @@ if(k==='fall'){deer.forEach((d,i)=>d.setAttribute('transform',base[i]+' rotate('
 if(k==='bandage'){bandage=true;wrap.style.display='';}
 if(k==='heal'&&p>.6){bandage=false;wrap.style.display='none';}
 if(k==='nose'){var nose=deer[2].querySelector('circle[r="5.5"]');if(nose)nose.style.opacity=String(.2+.8*Math.abs(Math.sin(p*30)));}
-if(p>=1){if(e[3])pending.push(e[3]);if(k==='break')pending.unshift('repair');deer.forEach((d,i)=>d.setAttribute('transform',base[i]));actor.style.display='none';item.style.opacity='0';event=null;nextEvent=t+18000+Math.random()*35000;}
+if(p>=1){if(e[3])pending.push(e[3]);deer.forEach((d,i)=>d.setAttribute('transform',base[i]));actor.style.display='none';item.style.opacity='0';event=null;nextEvent=t+18000+Math.random()*35000;}
 }
 function tick(t){
 var dt=Math.min((t-last)/1000,.06);last=t;
