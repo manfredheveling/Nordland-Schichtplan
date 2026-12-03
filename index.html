@@ -377,20 +377,28 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 
 
 
-/* Adventsdekoration im Schichtkalender – saisonal, dezent und gut lesbar */
-#adventHeader{display:none;position:relative;overflow:hidden;margin:0 0 12px;padding:13px 12px 12px;border:1px solid rgba(174,132,73,.34);border-radius:16px;background:linear-gradient(110deg,rgba(18,76,57,.97),rgba(29,91,67,.94) 55%,rgba(110,43,42,.95));color:#fff;box-shadow:0 5px 16px rgba(28,57,43,.13)}
-#adventHeader .advent-title{font-weight:900;letter-spacing:.08em;text-align:center;font-size:clamp(14px,3.8vw,18px);text-shadow:0 1px 2px #173c2b}
-#adventHeader .advent-sub{font-size:11px;text-align:center;opacity:.9;margin-top:3px}
-#adventHeader .advent-lights{display:flex;justify-content:center;align-items:center;gap:clamp(12px,5vw,25px);margin:10px auto 4px;max-width:250px}
-#adventHeader .advent-candle{position:relative;width:13px;height:29px;border-radius:4px 4px 3px 3px;background:linear-gradient(90deg,#e8d9b8,#fff4d8 48%,#c9b58e);box-shadow:0 2px 4px #183d2d;opacity:.7}
-#adventHeader .advent-candle:before{content:"";position:absolute;left:5px;top:-8px;width:4px;height:8px;border-radius:70% 20% 65% 35%;background:#a9a9a9}
-#adventHeader .advent-candle.lit{opacity:1}
-#adventHeader .advent-candle.lit:after{content:"";position:absolute;left:3px;top:-16px;width:8px;height:11px;border-radius:60% 40% 55% 45%;background:radial-gradient(ellipse at 50% 70%,#fff8b6 0 20%,#ffc44f 48%,#ef762d 78%,transparent 80%);filter:drop-shadow(0 0 5px #ffd36a);animation:adventFlame 1.8s ease-in-out infinite alternate}
-#adventHeader .advent-note{text-align:center;font-size:11px;opacity:.94;margin-top:6px}
+/* Festlicher Adventskalender mit Tannengrün, warmem Licht und 24 Türchen */
+#adventHeader{display:none;position:relative;isolation:isolate;overflow:hidden;margin:0 0 14px;padding:18px 13px 15px;border:1px solid #b99b61;border-radius:19px;background:radial-gradient(ellipse at 50% -20%,rgba(91,145,105,.55),transparent 58%),linear-gradient(145deg,#092f23 0%,#124631 48%,#08291f 100%);color:#fff8e8;box-shadow:0 8px 24px rgba(7,38,27,.28),inset 0 0 0 3px rgba(232,207,151,.10)}
+#adventHeader:before,#adventHeader:after{content:"🌲  ✦  🌲  ✧  🌲";position:absolute;z-index:-1;left:-8px;right:-8px;text-align:center;color:#d9bd79;letter-spacing:5px;font-size:20px;opacity:.7;white-space:nowrap}
+#adventHeader:before{top:0;transform:rotate(-2deg)}
+#adventHeader:after{bottom:-2px;transform:rotate(2deg)}
+#adventHeader .advent-title{font-family:Georgia,serif;font-weight:900;letter-spacing:.045em;text-align:center;font-size:clamp(19px,5vw,25px);color:#fff1c9;text-shadow:0 2px 8px #001c12}
+#adventHeader .advent-sub{font-size:12px;text-align:center;color:#e4e9d8;margin:5px 0 13px}
+#adventHeader .advent-garland{height:13px;margin:0 -4px 13px;border-top:3px solid #477c4e;border-radius:50%;position:relative;filter:drop-shadow(0 2px 2px #031b11)}
+#adventHeader .advent-garland:before{content:"✦  ✧  ✦  ✧  ✦  ✧  ✦";position:absolute;left:0;right:0;top:-11px;text-align:center;color:#f5d77f;letter-spacing:clamp(5px,2vw,12px);font-size:13px;text-shadow:0 0 8px #f4d47c}
+#adventHeader .advent-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;max-width:430px;margin:0 auto}
+#adventHeader .advent-door{position:relative;min-height:49px;border:1px solid rgba(244,220,166,.7);border-radius:9px;background:linear-gradient(145deg,#d9c18c,#b68d50);color:#173b29;font-weight:900;font-size:18px;text-shadow:0 1px rgba(255,255,255,.55);box-shadow:0 3px 0 #75552e,0 5px 8px rgba(0,0,0,.2);cursor:pointer;transition:transform .16s,filter .16s}
+#adventHeader .advent-door:nth-child(3n){background:linear-gradient(145deg,#f0e2bd,#c6a66b)}
+#adventHeader .advent-door:nth-child(4n){background:linear-gradient(145deg,#a84c43,#762e2d);color:#fff2d6}
+#adventHeader .advent-door:before{content:"✦";position:absolute;right:5px;top:2px;font-size:9px;opacity:.7}
+#adventHeader .advent-door:active{transform:translateY(2px);box-shadow:0 1px 0 #75552e}
+#adventHeader .advent-door:disabled{cursor:default;filter:saturate(.55) brightness(.65);opacity:.72}
+#adventHeader .advent-door.opened{background:linear-gradient(145deg,#315f42,#1a432f);color:#f7e7bd;border-color:#a6bd87;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-size:15px}
+#adventHeader .advent-note{min-height:34px;margin:14px auto 0;padding:9px 10px;max-width:430px;border:1px solid rgba(225,201,146,.4);border-radius:10px;background:rgba(3,27,18,.48);text-align:center;font-family:Georgia,serif;font-size:12px;line-height:1.4;color:#fff0ca}
 #adventHeader .advent-star{position:absolute;color:#f7d88d;opacity:.8;font-size:16px}
-#adventHeader .advent-star.left{left:12px;top:10px}#adventHeader .advent-star.right{right:12px;top:10px}
-@keyframes adventFlame{from{transform:scale(.9) rotate(-4deg)}to{transform:scale(1.08) rotate(4deg)}}
-@media(prefers-reduced-motion:reduce){#adventHeader .advent-candle.lit:after{animation:none}}
+#adventHeader .advent-star.left{left:12px;top:12px}#adventHeader .advent-star.right{right:12px;top:12px}
+@media(min-width:520px){#adventHeader .advent-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#adventHeader .advent-door{min-height:54px}}
+@media(prefers-reduced-motion:reduce){#adventHeader .advent-door{transition:none}}
 /* Dezente Jahreszeiten-Hintergründe – bewusst ohne 3D-Szenen oder Figuren */
 #seasonWorld{
  position:fixed;inset:0;z-index:9996;pointer-events:none;overflow:hidden;
@@ -1222,12 +1230,13 @@ header,main{position:relative;z-index:1}
 <div id="reminderToast" role="status" aria-live="assertive"></div>
 <main>
  <section id="calendar">
-  <div id="adventHeader" aria-label="Adventszeit mit Adventskerzen">
+  <div id="adventHeader" aria-label="Nordland Adventskalender mit 24 Türchen">
    <span class="advent-star left" aria-hidden="true">✦</span><span class="advent-star right" aria-hidden="true">✧</span>
-   <div class="advent-title">✨ ADVENTSZEIT BEI NORDLAND ✨</div>
-   <div class="advent-sub">Eine gemütliche Adventszeit und eine schöne Schicht!</div>
-   <div class="advent-lights" aria-hidden="true"><span class="advent-candle"></span><span class="advent-candle"></span><span class="advent-candle"></span><span class="advent-candle"></span></div>
-   <div class="advent-note" id="adventNote"></div>
+   <div class="advent-title">🎄 Nordlands Adventskalender 🎄</div>
+   <div class="advent-sub">Ein kleines Stück Weihnachtsfreude – Tag für Tag</div>
+   <div class="advent-garland" aria-hidden="true"></div>
+   <div class="advent-grid" id="adventGrid" aria-label="24 Adventskalender-Türchen"></div>
+   <div class="advent-note" id="adventNote" aria-live="polite">Öffne jeden Tag ein neues Türchen.</div>
   </div>
   <div class="card">
    <div class="monthhead"><button id="prevMonth" aria-label="Vorheriger Monat">‹</button><div style="display:flex;align-items:center;justify-content:center;gap:10px;min-width:0"><strong id="monthLabel"></strong><button id="dayTodayBtn" class="primary" type="button" style="padding:7px 12px;font-size:12px;white-space:nowrap">Heute</button></div><button id="nextMonth" aria-label="Nächster Monat">›</button></div>
@@ -3009,19 +3018,64 @@ $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(reg=>reg.update()).catch(()=>{});
 
 
-// Adventsmodus: vom ersten Advent bis einschließlich 23. Dezember automatisch anzeigen.
+// Adventskalender: 24 Türchen mit Tannengrün; vergangene und heutige Türchen sind öffnbar.
 (function initAdventMode(){
- const banner=document.getElementById('adventHeader');if(!banner)return;
- const now=new Date(),year=now.getFullYear();
+ const banner=document.getElementById('adventHeader'),grid=document.getElementById('adventGrid'),note=document.getElementById('adventNote');
+ if(!banner||!grid||!note)return;
+ const now=new Date(),year=now.getFullYear(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
  const firstAdvent=new Date(year,10,27);while(firstAdvent.getDay()!==0)firstAdvent.setDate(firstAdvent.getDate()+1);
  const start=new Date(firstAdvent.getFullYear(),firstAdvent.getMonth(),firstAdvent.getDate());
- const end=new Date(year,11,23,23,59,59),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const end=new Date(year,11,24,23,59,59);
  if(today<start||today>end)return;
  banner.style.display='block';
- const passed=Math.max(0,Math.floor((today-start)/604800000));
- banner.querySelectorAll('.advent-candle').forEach((c,i)=>c.classList.toggle('lit',i<=Math.min(3,passed)));
- const eve=new Date(year,11,24),days=Math.max(0,Math.round((eve-today)/86400000));
- document.getElementById('adventNote').textContent=days===0?'Morgen ist Heiligabend!':days===1?'Noch 1 Tag bis Heiligabend':'Noch '+days+' Tage bis Heiligabend';
+ const greetings=[
+  'Ein Lichtlein für dich: Hab einen schönen Tag!',
+  'Heute darf es gemütlich sein. Frohen Advent!',
+  'Ein Tannenduft und ein lieber Weihnachtsgruß für dich.',
+  'Lass dir heute einen Moment Ruhe und Wärme schenken.',
+  'Kleine Freude, großes Lächeln – schönen Advent!',
+  'Möge dein Tag so hell leuchten wie ein Weihnachtsstern.',
+  'Ein lieber Gruß aus dem winterlichen Nordland.',
+  'Heute ist Zeit für Plätzchenduft und gute Laune.',
+  'Ein bisschen Weihnachtszauber für deinen Tag!',
+  'Bleib gesund und lass es dir gutgehen.',
+  'Ein Licht im Fenster und Wärme im Herzen.',
+  'Halbzeit im Advent – gönn dir etwas Schönes!',
+  'Tannengrün, Lichterglanz und ein herzlicher Gruß.',
+  'Heute schicken wir dir eine Extraportion Weihnachtsfreude.',
+  'Ein ruhiger Moment ist manchmal das schönste Geschenk.',
+  'Bald ist Weihnachten – mach dir einen schönen Tag!',
+  'Möge heute etwas Schönes auf dich warten.',
+  'Ein kleiner Stern soll dir heute den Weg erhellen.',
+  'Genieß die Vorfreude und lass dich nicht hetzen.',
+  'Nur noch wenige Tage: Hab eine wundervolle Adventszeit!',
+  'Ein herzlicher Weihnachtsgruß für dich und deine Lieben.',
+  'Heute schon gelächelt? Hier kommt ein Grund dafür!',
+  'Fast geschafft – frohe und friedliche Weihnachtstage!',
+  'Frohe Weihnachten! Wir wünschen dir schöne Feiertage.'
+ ];
+ const openedKey='nordland_advent_opened_'+year;
+ let opened={};try{opened=JSON.parse(localStorage.getItem(openedKey)||'{}')||{}}catch(_){}
+ const dayLimit=today.getMonth()===11?today.getDate():0;
+ const allowed=Math.max(0,Math.min(24,dayLimit));
+ grid.replaceChildren();
+ for(let day=1;day<=24;day++){
+  const button=document.createElement('button');
+  button.type='button';button.className='advent-door';button.textContent=String(day);
+  button.setAttribute('aria-label','Türchen '+day);
+  if(day>allowed){button.disabled=true;button.textContent='✦';button.setAttribute('aria-label','Türchen '+day+' noch geschlossen')}
+  if(opened[day]){button.classList.add('opened');button.textContent='✓'}
+  button.addEventListener('click',()=>{
+   if(day>allowed)return;
+   opened[day]=true;
+   try{localStorage.setItem(openedKey,JSON.stringify(opened))}catch(_){}
+   button.classList.add('opened');button.textContent='✓';
+   note.textContent='Türchen '+day+' · '+greetings[day-1];
+  });
+  grid.appendChild(button);
+ }
+ const remaining=Math.max(0,24-today.getDate());
+ note.textContent=remaining===0?'Heute ist Heiligabend – frohe Weihnachten!':remaining===1?'Noch 1 Tag bis Heiligabend. Öffne dein Türchen!':'Noch '+remaining+' Tage bis Heiligabend. Öffne dein Türchen!';
 })();
 
 // Dezenter Jahreszeiten-Hintergrund: nur Wetterpartikel und sanfte Farbflächen, keine 3D-Welten.
