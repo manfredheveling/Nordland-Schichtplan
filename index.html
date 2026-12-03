@@ -3580,6 +3580,58 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    renderer.toneMapping=THREE.ACESFilmicToneMapping;
    renderer.toneMappingExposure=1.15;
    scene=new THREE.Scene();
+   /* Kleine, echte 3D-Kulissenelemente ergänzen die Besucher in jeder bekleideten Erlebniswelt.
+      Sie bleiben bewusst am hinteren/äußeren Bühnenrand, damit Personen und Wege sichtbar bleiben. */
+   const environment=new THREE.Group();scene.add(environment);
+   const mat=(color,roughness=.86,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
+   const envMat={
+    grass:mat(0x66865a),leaf:mat(0x47754c),leaf2:mat(0x71945a),wood:mat(0x79563a),
+    sand:mat(0xc9ad78),water:mat(0x4aa9c5,.3,.05),stone:mat(0x89949a),dark:mat(0x35434b),
+    roof:mat(0x665044),glass: new THREE.MeshStandardMaterial({color:0x9bd5e7,roughness:.22,metalness:.08,transparent:true,opacity:.68}),
+    flower:mat(0xe7b65a),metal:mat(0x667783,.42,.55),warm:mat(0xd99a51)
+   };
+   const addMesh=(geo,material,x,y,z,rx=0,ry=0,rz=0)=>{const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);environment.add(m);return m};
+   const box=(x,y,z,w,h,d,material,rx=0,ry=0,rz=0)=>addMesh(new THREE.BoxGeometry(w,h,d),material,x,y,z,rx,ry,rz);
+   const cylinder=(x,y,z,rt,rb,h,material,segments=12)=>addMesh(new THREE.CylinderGeometry(rt,rb,h,segments),material,x,y,z);
+   const sphere=(x,y,z,scale,material)=>{const m=addMesh(new THREE.SphereGeometry(1,12,9),material,x,y,z);m.scale.set(scale[0],scale[1],scale[2]);return m};
+   const buildEnvironment=(area)=>{
+    environment.clear();
+    /* matte, leicht transparente Bodenfläche als gemeinsamer räumlicher Bezug */
+    const ground=new THREE.Mesh(new THREE.CircleGeometry(2.12,40),new THREE.MeshStandardMaterial({color:0x6d8068,roughness:1,transparent:true,opacity:.13,depthWrite:false}));
+    ground.rotation.x=-Math.PI/2;ground.scale.set(1,.54,1);ground.position.set(0,.012,-.08);environment.add(ground);
+    if(area==='nature'){
+     [-1.62,1.62].forEach((x,i)=>{cylinder(x,.42,-1.35,.075,.105,.84,envMat.wood);sphere(x,.98,-1.35,[.43,.56,.42],i?envMat.leaf2:envMat.leaf);sphere(x-.18,1.18,-1.32,[.27,.34,.28],envMat.leaf2)});
+     box(0,.07,-1.28,1.05,.12,.34,envMat.wood,0,.08,0);box(0,.19,-1.28,1.08,.08,.36,envMat.warm,0,.08,0);
+     [-.82,.82].forEach(x=>{sphere(x,.09,-.98,[.12,.08,.12],envMat.flower);sphere(x+.13,.1,-1.02,[.07,.06,.07],envMat.warm)});
+    }else if(area==='lake'){
+     box(0,.025,-1.38,3.55,.035,.92,envMat.water);
+     [-1.75,1.75].forEach(x=>{box(x,.08,-1.38,.12,.14,1.02,envMat.sand);cylinder(x,.62,-1.52,.025,.035,1.05,envMat.metal,8);const canopy=sphere(x,.98,-1.52,[.48,.055,.34],envMat.warm);canopy.rotation.z=.05});
+     box(0,.09,-.91,2.4,.16,.12,envMat.sand);
+     [-.92,.92].forEach(x=>{cylinder(x,.32,-1.02,.035,.035,.48,envMat.wood,8);box(x,.56,-1.02,.48,.07,.08,envMat.wood)});
+    }else if(area==='zoo'){
+     [-1.72,1.72].forEach(x=>{sphere(x,.38,-1.42,[.38,.32,.28],envMat.stone);sphere(x+.12,.62,-1.45,[.23,.22,.2],envMat.dark)});
+     [-1.42,-.95,.95,1.42].forEach(x=>cylinder(x,.38,-1.12,.025,.03,.76,envMat.wood,8));
+     [-1.18,.0,1.18].forEach(x=>box(x,.49,-1.12,.5,.045,.045,envMat.wood));
+     box(0,.65,-1.55,1.0,.07,.62,envMat.roof,0,0,0);
+     box(0,.36,-1.55,.78,.52,.06,envMat.glass);
+    }else if(area==='amusement'){
+     /* Kleines Riesenrad als räumliche Silhouette hinter den Gästen */
+     const wheel=addMesh(new THREE.TorusGeometry(.68,.045,8,36),envMat.metal,-1.28,1.0,-1.55);
+     [-1.28,1.0,-1.55].forEach(()=>{});
+     for(let i=0;i<8;i++){const a=i*Math.PI/4;box(-1.28+Math.cos(a)*.67,1+Math.sin(a)*.67,-1.55,.035,1.35,.035,envMat.metal,0,0,a)}
+     box(-1.28,.38,-1.55,.09,.78,.09,envMat.dark,0,0,-.2);box(-1.48,.06,-1.55,.52,.08,.2,envMat.dark);
+     [-.25,.25].forEach(x=>{cylinder(x,.28,-1.5,.025,.025,.55,envMat.metal,8);box(x,.57,-1.5,.34,.06,.32,envMat.warm)});
+     box(.92,.08,-1.55,.62,.16,.34,envMat.roof);
+    }else if(area==='sauna'){
+     box(-1.12,.52,-1.42,.98,1.02,.72,envMat.wood);
+     const roof=addMesh(new THREE.ConeGeometry(.78,.48,4),envMat.roof,-1.12,1.27,-1.42);roof.rotation.y=Math.PI/4;
+     box(-1.12,.57,-1.045,.48,.44,.035,envMat.glass);
+     box(.72,.055,-1.35,.9,.11,.62,envMat.water);
+     box(.72,.14,-1.35,1.02,.08,.72,envMat.stone);
+     box(.78,.27,-.92,.72,.07,.13,envMat.wood);
+     [-.9,-.55].forEach(x=>cylinder(x,.22,-.92,.025,.025,.3,envMat.wood,8));
+    }
+   };
    camera=new THREE.PerspectiveCamera(28,stage.clientWidth/Math.max(1,stage.clientHeight),.1,50);
    camera.position.set(0,1.45,7.2);
    scene.add(new THREE.HemisphereLight(0xffffff,0x82919a,2.1));
@@ -3593,6 +3645,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     const area=sceneEl.dataset.worldPlace||'nature';
     const inSauna=area==='sauna';
     const inFkk=area==='lake'&&sceneEl.dataset.worldFkk==='inside';
+    buildEnvironment(area);
     /* Die FKK-Bucht nutzt ihre eigene, getrennte Erwachsenen-Besuchergruppe.
        Hier werden keine bekleideten Musterfiguren und insbesondere keine Kinder gezeigt. */
     stage.classList.toggle('is-fkk',inFkk);
