@@ -1382,7 +1382,7 @@ header,main{position:relative;z-index:1}
      <div class="area-sauna"><i class="sauna-terrace"></i><i class="sauna-plunge"></i><i class="sauna-rest-hut"></i><i class="sauna-panorama-cabin"></i><i class="sauna-outdoor-shower"></i><i class="sauna-relax-lounger"></i><i class="sauna-hot-tub"></i><i class="sauna-stone-path"></i></div>
      <div class="area-nature"><i class="nature-playground"></i><i class="nature-picnic-table"></i><i class="nature-signpost"></i><i class="nature-footbridge"></i><i class="nature-flower-meadow"></i><i class="nature-bird-hide"></i><i class="nature-stream"></i><i class="nature-bench"></i></div>
      <div class="area-fkk"><i class="fkk-shade-pergola"></i><i class="fkk-rinse-station"></i><i class="fkk-natural-screen"></i><i class="fkk-lake-step"></i><i class="fkk-wooden-walkway"></i><i class="fkk-quiet-bench"></i><i class="fkk-bird bird-one">🕊️</i><i class="fkk-bird bird-two">🕊️</i></div>
-    </div><div id="worldHumanStage" class="world-human-stage" aria-label="Fotorealistische 3D-Besucherfiguren als Muster"><div class="world-human-caption">3D-Besucher · Muster</div><details class="world-human-license"><summary>3D-Figuren · Lizenzhinweis</summary><p>Microsoft Rocketbox Avatar Library (Microsoft Research), Copyright © 2020 Microsoft. GLB-Konvertierung und mobile Varianten: CodePawl / rxr1.</p><pre style="white-space:pre-wrap;max-height:150px;overflow:auto;font:8px/1.3 system-ui">MIT License
+    </div><div id="worldHumanStage" class="world-human-stage" aria-label="Animierte 3D-Besucherfiguren in der Erlebniswelt"><div class="world-human-caption">Besucher im Erlebnisbereich</div><details class="world-human-license"><summary>3D-Figuren · Lizenzhinweis</summary><p>Microsoft Rocketbox Avatar Library (Microsoft Research), Copyright © 2020 Microsoft. GLB-Konvertierung und mobile Varianten: CodePawl / rxr1.</p><pre style="white-space:pre-wrap;max-height:150px;overflow:auto;font:8px/1.3 system-ui">MIT License
 
 Copyright (c) 2020 Microsoft
 
@@ -3583,38 +3583,50 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    const {clone:cloneSkinned}=await import('three/addons/utils/SkeletonUtils.js');
    const loadedModels=await Promise.all(models.map(async m=>{try{const gltf=await loader.loadAsync(m.url);return {...m,gltf}}catch(e){console.warn('Avatar load failed:',m.id,e);return {...m,error:true}}}));
    const placeModels=()=>{
-    figures.forEach(f=>{scene.remove(f.root);if(f.mixer)f.mixer.stopAllAction()});figures=[];
-    const inSauna=sceneEl.dataset.worldPlace==='sauna';
-    const inFkk=sceneEl.dataset.worldPlace==='lake'&&sceneEl.dataset.worldFkk==='inside';
-    /* FKK visitors are already represented by the adult-only natural bathing crowd.
-       Do not overlay clothed Rocketbox models in the naturist cove. */
+    figures.forEach(f=>{scene.remove(f.root);if(f.mixer)f.mixer.stopAllAction();if(f.shadow)scene.remove(f.shadow)});figures=[];
+    const area=sceneEl.dataset.worldPlace||'nature';
+    const inSauna=area==='sauna';
+    const inFkk=area==='lake'&&sceneEl.dataset.worldFkk==='inside';
+    /* Die FKK-Bucht nutzt ihre eigene, getrennte Erwachsenen-Besuchergruppe.
+       Hier werden keine bekleideten Musterfiguren und insbesondere keine Kinder gezeigt. */
     stage.classList.toggle('is-fkk',inFkk);
+    const caption=stage.querySelector('.world-human-caption');
+    if(caption)caption.textContent=({nature:'Natur & Familie',lake:'Badesee & Wasserpark',sauna:'Sauna & Wellness',zoo:'Zoo',amusement:'Freizeitpark'})[area]||'Erlebniswelt';
+    if(inFkk){setStatus('Separater FKK-Bereich · ausschließlich Erwachsene');return}
     const adults=loadedModels.filter(m=>m.kind==='adult'&&m.gltf);
     const children=loadedModels.filter(m=>m.kind==='child'&&m.gltf);
-    const chosen=inSauna?[
-      adults[0],adults[1],adults[0]
-    ].filter(Boolean):[
-      adults[0],adults[1],children[0],adults[0],children[1]||children[0],adults[1]
-    ].filter(Boolean);
+    const adultA=adults[0],adultB=adults[1]||adults[0],childA=children[0],childB=children[1]||children[0];
+    const plans={
+     nature:[adultA,childA,adultB,childB,adultA,adultB],
+     lake:[adultB,childB,adultA,childA,adultB,adultA],
+     zoo:[adultA,adultB,childA,childB,adultB,adultA],
+     amusement:[adultB,childA,adultA,childB,adultA,adultB],
+     sauna:[adultA,adultB,adultA,adultB]
+    };
+    const chosen=(plans[area]||plans.nature).filter(Boolean);
     if(!chosen.length){setStatus('3D-Modelle konnten nicht geladen werden.');return}
-    const spread=chosen.length===3?[-1.05,0,1.05]:[-1.75,-1.05,-.35,.35,1.05,1.75];
+    const saunaPositions=[[-1.28,0,.05],[-.43,0,-.12],[.43,0,-.12],[1.28,0,.05]];
+    const generalPositions=[[-1.72,0,.12],[-1.02,0,-.18],[-.34,0,.12],[.34,0,-.18],[1.02,0,.12],[1.72,0,-.18]];
     chosen.forEach((m,i)=>{
      const root=new THREE.Group(),model=cloneSkinned(m.gltf.scene);
      const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-     const targetHeight=m.kind==='child'?1.18:(inSauna?1.48:1.62);
+     const targetHeight=m.kind==='child'?1.12:(inSauna?1.42:1.58);
      const scale=targetHeight/Math.max(size.y,.01);
      model.scale.setScalar(scale);model.position.set(-center.x*scale,-box.min.y*scale,-center.z*scale);
      root.add(model);
-     root.position.set(spread[i]||0,0,(i%2)*-.28);
-     root.rotation.y=(i%2===0?.12:-.12);
+     const pos=inSauna?saunaPositions[i]:generalPositions[i];
+     root.position.set(pos[0],0,pos[2]);
+     root.rotation.y=(i%3===0?.18:i%3===1?-.14:.04);
      root.userData.phase=i*.83;
      scene.add(root);
+     const shadow=new THREE.Mesh(new THREE.CircleGeometry(m.kind==='child'?.105:.145,18),new THREE.MeshBasicMaterial({color:0x17232b,transparent:true,opacity:.18,depthWrite:false}));
+     shadow.rotation.x=-Math.PI/2;shadow.position.set(pos[0],.006,pos[2]);shadow.scale.set(1.05,.48,1);scene.add(shadow);
      const mixer=new THREE.AnimationMixer(model),clips=m.gltf.animations||[];
      if(clips.length)mixer.clipAction(clips[0]).play();
-     figures.push({root,model,mixer,kind:m.kind});
+     figures.push({root,model,mixer,kind:m.kind,shadow});
     });
     stage.classList.add('is-ready');
-    setStatus(inSauna?'Erwachsene Saunagäste':'Besucher der Erlebniswelt');
+    setStatus(inSauna?'Saunagäste · nur Erwachsene':area==='nature'?'Familien und Naturbesucher':area==='lake'?'Badegäste und Familien':area==='zoo'?'Familien und Zoobesucher':'Familien und Parkbesucher');
    };
    placeModels();
    const resize=()=>{if(!renderer)return;const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};
