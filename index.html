@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-santa-stories-43">
+<meta name="nordland-build" content="2026-12-04-santa-stories-44">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3832,7 +3832,7 @@ var w=innerWidth,h=innerHeight,cw=Math.min(340,w*.76);
 var fullyVisible=x>=Math.max(28,cw*.18)&&x+cw<=w-Math.max(28,cw*.18);
 if(!fullyVisible)visibleSince=0;else if(!visibleSince)visibleSince=t;
 if(!event&&!midTurn&&t>nextEvent&&fullyVisible&&t-visibleSince>450&&Math.abs(x+cw/2-w/2)<Math.max(18,w*.12))begin(t);
-if(!event&&!midTurn&&fullyVisible&&t>nextTurn&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x};turnedPhase=phase;}
+if(!event&&!midTurn&&fullyVisible&&t>nextTurn&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x,y:y,radius:Math.min(110,w*.13,h*.17),vertical:y<h*.48?1:-1};turnedPhase=phase;}
 var targetSpeed=event||midTurn?0:112;speed+=(targetSpeed-speed)*Math.min(1,dt*(event?8:3));
 x+=dir*speed*dt;
 /* Leave a generous safety margin for rotated SVG, antlers and shadows. */
@@ -3843,14 +3843,14 @@ x=dir===1?-cw-edgeMargin:w+edgeMargin;
 y=Math.max(35,Math.min(h-160,h*(.12+Math.random()*.65)));
 }
 var targetY=h*(.35+.17*Math.sin(t/5500+phase*.7)+.08*Math.sin(t/9200));
-if(!event)y+=Math.max(-35*dt,Math.min(35*dt,targetY-y));
+if(!event&&!midTurn)y+=Math.max(-35*dt,Math.min(35*dt,targetY-y));
 y=Math.max(25,Math.min(h-135,y));
 var tilt=event?0:9*Math.cos(t/3900+phase*.7);
 craft.querySelectorAll('.deer-legs,.santa-arm').forEach(el=>el.style.animationPlayState=event?'paused':'running');
 if(event)animateEvent(t);
-if(midTurn){var u=Math.min(1,(t-midTurn.start)/3000),angle=Math.PI*(u*u*(3-2*u)),scale=midTurn.dir*Math.cos(angle),depth=Math.sin(angle);x=midTurn.x+midTurn.dir*depth*Math.min(45,w*.05);craft.style.transform='translate('+(x+cw/2)+'px,'+(y-25*depth)+'px) scaleX('+ (Math.abs(scale)<.12?(scale<0?-.12:.12):scale)+') translateX('+(-cw/2)+'px)';if(turnDepth){turnDepth.style.opacity=String(depth);turnDepth.setAttribute('transform','translate(230 0) scale('+(1/Math.max(.12,Math.abs(scale)))+' 1) translate(-230 0)');}if(u>=1){dir=-midTurn.dir;midTurn=null;nextTurn=t+3500+Math.random()*5500;if(turnDepth)turnDepth.style.opacity='0';}}
+if(midTurn){var u=Math.min(1,(t-midTurn.start)/3800),angle=Math.PI*(u*u*(3-2*u)),scale=midTurn.dir*Math.cos(angle),depth=Math.sin(angle);x=midTurn.x+midTurn.dir*depth*midTurn.radius;y=midTurn.y+midTurn.vertical*midTurn.radius*(1-Math.cos(angle));craft.style.transform='translate('+(x+cw/2)+'px,'+(y-25*depth)+'px) scaleX('+ (Math.abs(scale)<.12?(scale<0?-.12:.12):scale)+') translateX('+(-cw/2)+'px)';if(turnDepth){turnDepth.style.opacity=String(depth);turnDepth.setAttribute('transform','translate(230 0) scale('+(1/Math.max(.12,Math.abs(scale)))+' 1) translate(-230 0)');}if(u>=1){dir=-midTurn.dir;midTurn=null;nextTurn=t+3500+Math.random()*5500;if(turnDepth)turnDepth.style.opacity='0';}}
 else craft.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) '+(dir===-1?'translateX('+cw.toFixed(1)+'px) scaleX(-1) ':'')+'rotate('+(tilt*dir).toFixed(1)+'deg)';
-if(ctx){var yaw=midTurn?(midTurn.dir===1?0:Math.PI)+Math.PI*(function(u){return u*u*(3-2*u)})(Math.min(1,(t-midTurn.start)/3000)):(dir===1?0:Math.PI);model.style.transform='translate('+x+'px,'+(y-(midTurn?25*Math.sin(Math.PI*Math.min(1,(t-midTurn.start)/3000)):0))+'px) rotate('+(midTurn?8*Math.sin(2*Math.PI*Math.min(1,(t-midTurn.start)/3000)):0)+'deg)';model.style.display='block';craft.style.opacity='0';renderModel(yaw,t,!!event);}
+if(ctx){var yaw=midTurn?(midTurn.dir===1?0:Math.PI)+Math.PI*(function(u){return u*u*(3-2*u)})(Math.min(1,(t-midTurn.start)/3800)):(dir===1?0:Math.PI);model.style.transform='translate('+x+'px,'+(y)+'px) rotate('+(midTurn?16*midTurn.dir*midTurn.vertical*Math.sin(Math.PI*Math.min(1,(t-midTurn.start)/3800)):0)+'deg)';model.style.display='block';craft.style.opacity='0';renderModel(yaw,t,!!event);}
 if(t-trailLast>95&&x>-cw&&x<w){trailLast=t;var dot=document.createElement('span');dot.textContent='✧';dot.style.cssText='position:absolute;color:#fff3b1;text-shadow:0 0 5px #fff;font-size:13px;pointer-events:none;transition:opacity 1.7s,transform 1.7s';dot.style.left=(x+(dir===1?cw*.08:cw*.92))+'px';dot.style.top=(y+cw*.34)+'px';trail.appendChild(dot);requestAnimationFrame(()=>{dot.style.opacity='0';dot.style.transform='translateY(20px)'});setTimeout(()=>dot.remove(),1800)}
 if(!event&&t>nextGift&&!giftActive&&x>0&&x<w-cw){giftActive=true;giftX=x+(dir===1?cw*.17:cw*.83);giftY=y+cw*.28;giftV=0;gift.style.display='block';nextGift=t+21000+Math.random()*18000;craft.querySelector('.santa-arm').style.animationDuration='.45s';setTimeout(()=>{var arm=craft.querySelector('.santa-arm');if(arm)arm.style.animationDuration=''},2100)}
 if(giftActive){giftV+=190*dt;giftY+=giftV*dt;giftX-=dir*12*dt;gift.style.transform='translate('+giftX+'px,'+giftY+'px) rotate('+(giftV*.2)+'deg)';if(giftY>h+40){giftActive=false;gift.style.display='none'}}
