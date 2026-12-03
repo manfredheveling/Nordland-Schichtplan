@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-03-christmas-end26-10">
+<meta name="nordland-build" content="2026-12-03-auto-refresh-11">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3564,9 +3564,9 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 <!-- Nordland: automatische Versionsprüfung und sichere Live-Aktualisierung -->
 <script>
 (function nordlandAutomaticUpdates(){
-  if (!('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+  if (!/^https?:$/.test(location.protocol)) return;
 
-  const BUILD = '2026-12-03-christmas-end26-10';
+  const BUILD = document.querySelector('meta[name="nordland-build"]')?.content || '';
   const CHECK_INTERVAL = 10 * 1000; // alle 10 Sekunden nach einer neuen Index suchen
   let checking = false;
   let updatePending = false;
@@ -3612,16 +3612,16 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
     }
   }
 
-  navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'})
-    .then(reg => {
-      reg.update().catch(()=>{});
-      checkForNewIndex();
-      setInterval(() => {
+  // Versionspruefung auch ohne Service Worker starten.
+  checkForNewIndex();
+  setInterval(checkForNewIndex, CHECK_INTERVAL);
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'})
+      .then(reg => {
         reg.update().catch(()=>{});
-        checkForNewIndex();
-      }, CHECK_INTERVAL);
-    })
-    .catch(()=>{});
+        setInterval(() => reg.update().catch(()=>{}), 60 * 1000);
+      }).catch(()=>{});
+  }
 
   document.addEventListener('focusout', () => setTimeout(applyWhenSafe, 500));
   document.addEventListener('visibilitychange', () => {
