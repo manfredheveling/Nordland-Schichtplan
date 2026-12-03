@@ -608,6 +608,42 @@ header,main{position:relative;z-index:1}
 .world-sauna-event .actions button{min-height:44px}
 
 
+
+/* Natur- und Badesee-Leben: rein lokale, leichte Szenenanimationen */
+.world-nature-life{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+.world-nature-life i{position:absolute;display:block}
+.world-bird{width:17px;height:7px;left:18%;top:24%;border-top:2px solid #263d42;border-radius:50%;transform:rotate(-8deg);animation:world-bird-flight 13s ease-in-out infinite}
+.world-bird:after{content:"";position:absolute;left:9px;top:-2px;width:15px;height:7px;border-top:2px solid #263d42;border-radius:50%;transform:rotate(15deg)}
+.bird-two{left:73%;top:31%;transform:scale(.7);animation-delay:-6s}
+.world-butterfly{width:14px;height:12px;left:34%;top:43%;border-radius:70% 30% 65% 35%;background:#f4c85a;box-shadow:7px 1px 0 -1px #e58b65;animation:world-butterfly-dance 7s ease-in-out infinite}
+.butterfly-two{left:61%;top:52%;transform:scale(.75);background:#d7a4d8;animation-delay:-3.5s}
+.world-reed{left:8%;bottom:18%;width:4px;height:58px;background:linear-gradient(90deg,#426d4c,#8fa85a);border-radius:100% 0 0 0;transform-origin:bottom;animation:world-reed-sway 3.8s ease-in-out infinite alternate}
+.world-reed:after{content:"";position:absolute;left:-3px;top:-8px;width:10px;height:17px;border-radius:80% 10% 70% 10%;background:#8c8050;transform:rotate(-24deg)}
+.reed-two{left:14%;height:43px;animation-delay:-1.6s}
+.world-ripple{display:none!important;left:45%;bottom:14%;width:90px;height:18px;border:2px solid #e8ffffa8;border-left-color:transparent;border-right-color:transparent;border-radius:50%;animation:world-ripple-expand 4s ease-out infinite}
+.ripple-two{left:67%;bottom:22%;width:60px;height:12px;animation-delay:-2s}
+.world-leaf{display:none;left:28%;top:9%;width:13px;height:8px;border-radius:100% 0 100% 0;background:#c87c35;animation:world-leaf-fall 8s linear infinite}
+.leaf-two{left:78%;animation-delay:-4s;transform:scale(.8)}
+.world-scene[data-world-place="nature"] .world-butterfly{display:block}
+.world-scene[data-world-place="nature"] .world-bird{display:block}
+.world-scene[data-world-place="lake"] .world-bird{display:block}
+.world-scene[data-world-place="lake"] .world-reed{display:block}
+.world-scene[data-world-place="lake"] .world-ripple{display:block!important}
+.world-scene[data-world-place="lake"] .world-butterfly{display:none}
+.world-scene[data-world-place="lake"] .world-water:after{opacity:.72}
+.world-scene[data-world-place="lake"] .world-forest{opacity:.92}
+.world-scene[data-world-place="lake"][data-world-season="spring"] .world-reed,
+.world-scene[data-world-place="lake"][data-world-season="summer"] .world-reed{filter:saturate(1.2)}
+.world-scene[data-world-season="autumn"] .world-leaf{display:block;animation-name:world-leaf-fall}
+.world-scene[data-world-season="winter"] .world-butterfly{display:none}
+.world-scene[data-world-season="winter"] .world-leaf{display:none}
+@keyframes world-bird-flight{0%,100%{translate:0 0}25%{translate:36px -8px}55%{translate:80px 5px}80%{translate:118px -6px}}
+@keyframes world-butterfly-dance{0%,100%{translate:0 0;rotate:-12deg}30%{translate:24px -16px;rotate:18deg}65%{translate:-9px -27px;rotate:-18deg}}
+@keyframes world-reed-sway{from{rotate:-5deg}to{rotate:7deg}}
+@keyframes world-ripple-expand{0%{scale:.45;opacity:0}25%{opacity:.75}100%{scale:1.55;opacity:0}}
+@keyframes world-leaf-fall{0%{translate:0 -10px;rotate:0;opacity:0}12%{opacity:.9}100%{translate:45px 360px;rotate:280deg;opacity:0}}
+@media(prefers-reduced-motion:reduce){.world-nature-life i{animation:none!important}}
+
 </style>
 
 
@@ -702,7 +738,7 @@ header,main{position:relative;z-index:1}
   </div>
   <div class="card">
    <div class="world-scene-wrap"><div id="worldExperience" class="world-scene" data-world-season="winter" data-world-place="nature" role="img" aria-label="Räumliche Landschaftsvorschau">
-    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-sauna"></div><div class="world-sauna-window"></div><div class="world-sauna-steam"></div><div class="world-sauna-sign"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-visitor visitor-two"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-towel-show" aria-hidden="true"><i></i><i></i></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
+    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div><div class="world-nature-life" aria-hidden="true"><i class="world-bird bird-one"></i><i class="world-bird bird-two"></i><i class="world-butterfly butterfly-one"></i><i class="world-butterfly butterfly-two"></i><i class="world-reed reed-one"></i><i class="world-reed reed-two"></i><i class="world-ripple ripple-one"></i><i class="world-ripple ripple-two"></i><i class="world-leaf leaf-one"></i><i class="world-leaf leaf-two"></i></div><div class="world-sauna"></div><div class="world-sauna-window"></div><div class="world-sauna-steam"></div><div class="world-sauna-sign"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-visitor visitor-two"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-towel-show" aria-hidden="true"><i></i><i></i></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
    </div></div>
    <div class="world-move-controls"><button type="button" data-world-move="forward" aria-label="Vorwärts">▲</button><button type="button" data-world-move="left" aria-label="Nach links">◀</button><button type="button" data-world-move="back" aria-label="Zurück">▼</button><button type="button" data-world-move="right" aria-label="Nach rechts">▶</button><button type="button" data-world-move="reset">Blick zurücksetzen</button></div>
    <p class="hint">Mit den Pfeilen oder durch Ziehen in der Landschaft kannst du deinen Blick verändern.</p>
