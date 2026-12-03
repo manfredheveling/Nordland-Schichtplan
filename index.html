@@ -646,6 +646,14 @@ header,main{position:relative;z-index:1}
 .world-activity-box h4{margin:0 0 9px;font-size:15px}
 .world-activity-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .world-activity-buttons button{min-width:0;min-height:44px;padding:8px 7px;font-size:12px;line-height:1.25}
+.world-activity-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}
+.world-scene[data-world-activity="playground"] .world-family-crowd .family-person{animation-duration:.9s}
+.world-scene[data-world-activity="sauna-steam"] .world-sauna-steam{opacity:1}
+.world-scene[data-world-activity="water-play"] .world-water{filter:brightness(1.3) saturate(1.4);box-shadow:0 0 34px #8be8ff77}
+.world-scene[data-world-activity="zoo-aviary"] .world-zoo-creatures span:nth-child(5n){animation-duration:1s;transform:translateY(-5px)}
+.world-scene[data-world-activity="park-water"] .world-ride-scene{filter:brightness(1.2) saturate(1.3)}
+.world-scene[data-world-activity="fkk-rest"] .world-fkk-cove{filter:brightness(.92) saturate(.9)}
+
 .world-activity-buttons button.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 2px #2874b944}
 .world-activity-status{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--text)}
 @media(max-width:560px){.world-activity-buttons{grid-template-columns:1fr}.world-activity-buttons button{text-align:left;min-height:42px;font-size:13px}}
@@ -1223,6 +1231,7 @@ header,main{position:relative;z-index:1}
       <button type="button" data-world-activity="0" aria-pressed="false">Aktivität 1</button>
       <button type="button" data-world-activity="1" aria-pressed="false">Aktivität 2</button>
       <button type="button" data-world-activity="2" aria-pressed="false">Aktivität 3</button>
+      <button type="button" data-world-activity="3" aria-pressed="false">Aktivität 4</button>
      </div>
      <p id="worldActivityStatus" class="world-activity-status" aria-live="polite">Wähle eine Aktivität, um mehr über diesen Bereich zu erfahren.</p>
     </section>
@@ -3045,32 +3054,38 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    nature:[
     {id:'family-play',label:'👨‍👩‍👧 Familienwiese',text:'Auf der Familienwiese können Kinder spielen, Bälle rollen, Drachen steigen lassen und gemeinsam mit Erwachsenen eine Pause machen.'},
     {id:'nature-trail',label:'🌳 Entdeckerpfad',text:'Folge dem Naturpfad, entdecke Bäume, Vögel und kleine Tiere und halte an den Aussichtspunkten inne.'},
-    {id:'picnic',label:'🧺 Picknickplatz',text:'Am Rastplatz ist Zeit für ein Familienpicknick. Bitte bleibt auf den Wegen und nehmt Abfälle wieder mit.'}
+    {id:'picnic',label:'🧺 Picknickplatz',text:'Am Rastplatz ist Zeit für ein Familienpicknick. Bitte bleibt auf den Wegen und nehmt Abfälle wieder mit.'},
+    {id:'playground',label:'🛝 Abenteuerspielplatz',text:'Der Spielplatz bietet Kletter-, Balancier- und Bewegungsmöglichkeiten für Kinder. Erwachsene behalten die Kleinen im Blick.'}
    ],
    sauna:[
     {id:'sauna-rest',label:'🛋️ Ruhebereich',text:'Suche dir eine freie Ruheliege und erhole dich zwischen den Saunagängen. Gönne deinem Körper ausreichend Zeit.'},
     {id:'sauna-cool',label:'🚿 Abkühlen',text:'Nach dem Saunagang kannst du duschen, an die frische Luft gehen und dich in deinem eigenen Tempo abkühlen.'},
-    {id:'sauna-plan',label:'♨️ Aufguss erleben',text:'Sieh dir den Ablauf für den normalen Saunabesuch oder ein separates Themen- und Showevent im Saunaprogramm an.'}
+    {id:'sauna-plan',label:'♨️ Aufguss erleben',text:'Sieh dir den Ablauf für den normalen Saunabesuch oder ein separates Themen- und Showevent im Saunaprogramm an.'},
+    {id:'sauna-steam',label:'🌫️ Dampfbad',text:'Entdecke das Dampfbad als eigenen Wellnessbereich. Vor dem Wechsel gelten die üblichen Dusch- und Hygiene-Regeln.'}
    ],
    lake:[
     {id:'water-world',label:'💦 Wasserwelt',text:'Entdecke den Wasserbereich mit Badezugang, Steg, Uferflächen und ruhigen Plätzen am See. Achte auf Wassertiefe und örtliche Hinweise.'},
     {id:'lake-beach',label:'🏖️ Strandpause',text:'Suche dir einen freien Platz am allgemeinen, bekleideten Familienufer. Kinder und Erwachsene können hier gemeinsam entspannen.'},
-    {id:'lake-walk',label:'🚶 Ufer-Rundgang',text:'Folge dem Uferweg und entdecke Steg, Schilfbereiche und unterschiedliche Blicke auf den See.'}
+    {id:'lake-walk',label:'🚶 Ufer-Rundgang',text:'Folge dem Uferweg und entdecke Steg, Schilfbereiche und unterschiedliche Blicke auf den See.'},
+    {id:'water-play',label:'🛝 Wasser-Spielbereich',text:'Der zusätzliche Familien-Wasserbereich ist als Erlebnisidee vorgesehen: flache Spielflächen, kleine Rutschen und Wasserspiele – getrennt von der geschützten FKK-Bucht.'}
    ],
    zoo:[
     {id:'zoo-watch',label:'🦒 Tiere beobachten',text:'Beobachte die Tiere ruhig aus den vorgesehenen Besucherbereichen. Gib ihnen Abstand und vermeide laute Geräusche.'},
     {id:'zoo-habitat',label:'🌿 Lebensräume entdecken',text:'Entdecke, wie Gehege mit Schatten, Wasser, Rückzugsorten und abwechslungsreicher Umgebung gestaltet werden.'},
-    {id:'zoo-family',label:'👨‍👩‍👧 Familienrunde',text:'Gehe mit der Familie die Besucherroute entlang und mache an den Infotafeln und Sitzplätzen eine Pause.'}
+    {id:'zoo-family',label:'👨‍👩‍👧 Familienrunde',text:'Gehe mit der Familie die Besucherroute entlang und mache an den Infotafeln und Sitzplätzen eine Pause.'},
+    {id:'zoo-aviary',label:'🦜 Vogelwelt',text:'Entdecke die Vogelvolieren und beobachte Flamingos und andere Vögel aus den Besucherbereichen. Füttern ist nur bei ausdrücklich ausgewiesenen Angeboten erlaubt.'}
    ],
    amusement:[
     {id:'park-ride',label:'🎢 Fahrgeschäft',text:'Wähle eine Attraktion im Fahrgeschäft-Feld und starte dort deine animierte Mitfahrt.'},
     {id:'park-family',label:'🎠 Familienbereich',text:'Entdecke die familienfreundlichen Attraktionen und ruhigeren Plätze im Park.'},
-    {id:'park-parade',label:'🎉 Park erleben',text:'Schlendere über den Themenweg, beobachte das Parkgeschehen und suche dir einen guten Platz für die nächste Vorführung.'}
+    {id:'park-parade',label:'🎉 Park erleben',text:'Schlendere über den Themenweg, beobachte das Parkgeschehen und suche dir einen guten Platz für die nächste Vorführung.'},
+    {id:'park-water',label:'🌊 Wasserbahn',text:'Steige in die Wildwasserbahn ein und starte die lokale Mitfahrt über die Fahrgeschäft-Auswahl.'}
    ],
    fkk:[
     {id:'fkk-sun',label:'☀️ Sonnenplatz',text:'Suche dir einen freien Platz in der getrennten FKK-Bucht und entspanne in natürlicher Umgebung.'},
     {id:'fkk-swim',label:'🏊 Schwimmen',text:'Nutze den gekennzeichneten Wassereinstieg. Prüfe die örtlichen Bedingungen; es gibt hier keine erfundene Badeaufsicht.'},
-    {id:'fkk-walk',label:'🌾 Natur-Rundweg',text:'Gehe den geschützten Rundweg entlang und genieße die ruhige Uferlandschaft.'}
+    {id:'fkk-walk',label:'🌾 Natur-Rundweg',text:'Gehe den geschützten Rundweg entlang und genieße die ruhige Uferlandschaft.'},
+    {id:'fkk-rest',label:'🌳 Schattenplatz',text:'Suche den ruhigen Schattenplatz unter Bäumen auf. Die FKK-Bucht bleibt ein separater Erwachsenenbereich ab 18 Jahren.'}
    ]
   };
   const activitySeasonNotes={winter:'Im Winter passt sich die Aktivität der kalten Jahreszeit an.',spring:'Im Frühling zeigen sich frisches Grün und erste Blüten.',summer:'Im Sommer stehen lange Tage und die Außenbereiche im Mittelpunkt.',autumn:'Im Herbst prägen bunte Blätter und ruhigere Wege die Umgebung.'};
