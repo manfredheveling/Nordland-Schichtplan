@@ -679,10 +679,14 @@ header,main{position:relative;z-index:1}
   </div>
 
   <div class="card world-sauna-event hidden" id="worldSaunaEvent">
-   <h3 class="title" style="font-size:18px">♨️ Aufguss erleben</h3>
-   <p class="hint">Wähle eine Veranstaltung und starte eine animierte Ablauf-Demonstration. Dies ist zunächst eine Vorschau, noch keine echte 3D-Simulation.</p>
-   <div class="field"><label for="worldAufgussType">Aufguss oder Veranstaltung</label><select id="worldAufgussType">
-    <option value="classic">Klassischer Aufguss</option><option value="show">Show-Aufguss – Musik &amp; Wedelchoreografie</option><option value="fire">Eis und Feuer – Themenaufguss</option><option value="orient">Orientalische Nacht</option><option value="viking">Wikinger-Aufguss</option><option value="comedy">Comedy-Aufguss</option><option value="longnight">Lange Saunanacht – Abendprogramm</option>
+   <h3 class="title" style="font-size:18px">♨️ Saunabesuch planen</h3>
+   <p class="hint">Alltäglicher Saunabesuch und besondere Veranstaltungen sind bewusst getrennt. Dies ist eine animierte Ablauf-Vorschau, noch keine echte 3D-Simulation.</p>
+   <div class="field"><label for="worldVisitMode">Was möchtest du erleben?</label><select id="worldVisitMode">
+    <option value="normal">Normaler Saunabesuch – mit gelegentlichem klassischem Aufguss</option>
+    <option value="event">Besonderes Event – Show- oder Themenaufguss</option>
+   </select></div>
+   <div class="field hidden" id="worldSpecialEventField"><label for="worldAufgussType">Besonderes Event auswählen</label><select id="worldAufgussType">
+    <option value="show">Show-Aufguss – Musik &amp; Wedelchoreografie</option><option value="fire">Eis und Feuer – Themenaufguss</option><option value="orient">Orientalische Nacht</option><option value="viking">Wikinger-Aufguss</option><option value="comedy">Comedy-Aufguss</option><option value="longnight">Lange Saunanacht – Abendprogramm</option>
    </select></div>
    <div class="world-event-stage" aria-live="polite"><strong id="worldAufgussStageTitle">Bereit für den Aufguss</strong><p id="worldAufgussStageText">Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf Schritt für Schritt zu erleben.</p><div class="world-event-progress"><span id="worldAufgussProgress"></span></div><small id="worldAufgussStep">Noch nicht gestartet</small></div>
    <div class="actions"><button class="primary" type="button" id="worldAufgussStart">▶ Start</button><button type="button" id="worldAufgussPause" disabled>Ⅱ Pause</button><button type="button" id="worldAufgussStop" disabled>■ Stopp</button></div>
@@ -2475,6 +2479,8 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   const saunaPanel=document.getElementById('worldSaunaEvent');
   const cabinPanel=document.getElementById('worldCabinPanel');
   const eventType=document.getElementById('worldAufgussType');
+  const visitMode=document.getElementById('worldVisitMode');
+  const specialEventField=document.getElementById('worldSpecialEventField');
   const stageTitle=document.getElementById('worldAufgussStageTitle');
   const stageText=document.getElementById('worldAufgussStageText');
   const stageStep=document.getElementById('worldAufgussStep');
@@ -2482,7 +2488,15 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   const startBtn=document.getElementById('worldAufgussStart');
   const pauseBtn=document.getElementById('worldAufgussPause');
   const stopBtn=document.getElementById('worldAufgussStop');
-  const eventNames={classic:'Klassischer Aufguss',show:'Show-Aufguss',fire:'Eis und Feuer',orient:'Orientalische Nacht',viking:'Wikinger-Aufguss',comedy:'Comedy-Aufguss',longnight:'Lange Saunanacht'};
+  const eventNames={show:'Show-Aufguss',fire:'Eis und Feuer',orient:'Orientalische Nacht',viking:'Wikinger-Aufguss',comedy:'Comedy-Aufguss',longnight:'Lange Saunanacht'};
+  const normalVisitSteps=[
+   ['Ankommen & Umkleiden','Die Gäste kommen in Ruhe an, ziehen sich um und verstauen ihre Sachen.'],
+   ['Duschen & vorbereiten','Vor dem Saunagang wird gründlich geduscht und das Handtuch vorbereitet.'],
+   ['Erster Saunagang','Die Gäste wählen eine freie Kabine, setzen sich entspannt hin und legen das Handtuch vollständig unter den Körper.'],
+   ['Klassischer Aufguss','Wenn gerade ein normaler Aufguss angeboten wird, kommt der Aufgussmeister mit rutschfesten Saunaschuhen herein. Wasser kommt auf die Steine; es folgen ruhige Wedelrunden ohne Showprogramm.'],
+   ['Abkühlen','Nach dem Saunagang gehen die Gäste hinaus, duschen oder kühlen sich an der frischen Luft ab.'],
+   ['Ruhepause','Die Gäste entspannen auf den Ruheliegen. Danach können sie einen weiteren Saunagang machen oder den Besuch beenden.']
+  ];
   const eventSteps=[
    ['Einlass & Platz nehmen','Die Gäste betreten die Sauna, wählen ihren Platz und legen ihr Handtuch vollständig unter den Körper.'],
    ['Begrüßung','Der Aufgussmeister kommt mit rutschfesten Saunaschuhen herein, begrüßt die Gäste und erklärt den Ablauf.'],
@@ -2493,11 +2507,20 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    ['Abkühlen & Erholen','Die Gäste verlassen die Sauna, duschen oder kühlen sich ab und ruhen anschließend.']
   ];
   let eventTimer=null,eventIndex=0,eventRunning=false,eventPaused=false;
+  function currentVisitSteps(){return visitMode.value==='normal'?normalVisitSteps:eventSteps}
+  function currentVisitName(){return visitMode.value==='normal'?'Normaler Saunabesuch':eventNames[eventType.value]}
+  function paintVisitMode(){
+   const special=visitMode.value==='event';
+   specialEventField.classList.toggle('hidden',!special);
+   stopEvent();
+   stageTitle.textContent=special?'Besonderes Event bereit':'Normaler Saunabesuch bereit';
+   stageText.textContent=special?'Wähle ein Show- oder Themenprogramm und starte das Event.':'Ein entspannter Saunatag mit normalem Saunieren und gegebenenfalls einem klassischen Aufguss – ohne Showprogramm.';
+  }
   function paintEvent(){
-   const data=eventSteps[eventIndex];
+   const steps=currentVisitSteps(),data=steps[eventIndex];
    stageTitle.textContent=data[0];stageText.textContent=data[1];
-   stageStep.textContent=(eventIndex+1)+' von '+eventSteps.length+' · '+eventNames[eventType.value];
-   stageProgress.style.width=((eventIndex+1)/eventSteps.length*100)+'%';
+   stageStep.textContent=(eventIndex+1)+' von '+steps.length+' · '+currentVisitName();
+   stageProgress.style.width=((eventIndex+1)/steps.length*100)+'%';
    startBtn.disabled=eventRunning&&!eventPaused;
    pauseBtn.disabled=!eventRunning&&!eventPaused;
    pauseBtn.textContent=eventPaused?'▶ Fortsetzen':'Ⅱ Pause';
@@ -2506,14 +2529,14 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   function stopEvent(){
    if(eventTimer){clearInterval(eventTimer);eventTimer=null}
    eventRunning=false;eventPaused=false;eventIndex=0;
-   stageTitle.textContent='Bereit für den Aufguss';
-   stageText.textContent='Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf zu erleben.';
+   stageTitle.textContent=visitMode.value==='normal'?'Normaler Saunabesuch bereit':'Besonderes Event bereit';
+   stageText.textContent=visitMode.value==='normal'?'Ein entspannter Saunatag mit normalem Saunieren und gegebenenfalls klassischem Aufguss.':'Wähle ein Show- oder Themenprogramm und starte das Event.';
    stageStep.textContent='Noch nicht gestartet';stageProgress.style.width='0%';
    startBtn.disabled=false;pauseBtn.disabled=true;pauseBtn.textContent='Ⅱ Pause';stopBtn.disabled=true;
   }
   function advanceEvent(){
-   if(eventIndex<eventSteps.length-1){eventIndex++;paintEvent()}
-   else{clearInterval(eventTimer);eventTimer=null;eventRunning=false;eventPaused=false;stageTitle.textContent='Aufguss beendet';stageText.textContent='Die Vorführung ist abgeschlossen. Jetzt folgen Abkühlung und Ruhephase.';stageStep.textContent='Alle Schritte durchlaufen';startBtn.disabled=false;pauseBtn.disabled=true;stopBtn.disabled=false}
+   if(eventIndex<currentVisitSteps().length-1){eventIndex++;paintEvent()}
+   else{clearInterval(eventTimer);eventTimer=null;eventRunning=false;eventPaused=false;stageTitle.textContent=visitMode.value==='normal'?'Saunabesuch abgeschlossen':'Event beendet';stageText.textContent=visitMode.value==='normal'?'Der normale Saunabesuch ist durchlaufen. Jetzt folgen weitere Ruhe oder ein weiterer Saunagang.':'Das besondere Programm ist abgeschlossen. Jetzt folgen Abkühlung und Ruhephase.';stageStep.textContent='Alle Schritte durchlaufen';startBtn.disabled=false;pauseBtn.disabled=true;stopBtn.disabled=false}
   }
   startBtn.addEventListener('click',()=>{
    if(eventRunning&&!eventPaused)return;
@@ -2527,7 +2550,9 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
    paintEvent();
   });
   stopBtn.addEventListener('click',stopEvent);
-  eventType.addEventListener('change',()=>{stopEvent();stageText.textContent='Ausgewählt: '+eventNames[eventType.value]+'. Starte die Vorführung, um den Ablauf zu erleben.'});
+  eventType.addEventListener('change',()=>{stopEvent();stageText.textContent='Ausgewählt: '+eventNames[eventType.value]+'. Starte das besondere Event.'});
+  visitMode.addEventListener('change',paintVisitMode);
+  paintVisitMode();
 
   const oldPaint=paint;
   paint=function(){oldPaint();const activeStop=document.querySelector('[data-world-stop].active');updateStopLabels();if(discovery&&activeStop)discovery.textContent=stopTexts[place][activeStop.dataset.worldStop]};
