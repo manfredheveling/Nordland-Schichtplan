@@ -642,6 +642,27 @@ header,main{position:relative;z-index:1}
 
 
 .world-discovery{margin-top:14px;background:var(--soft)}
+.world-activity-box{margin-top:14px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--soft)}
+.world-activity-box h4{margin:0 0 9px;font-size:15px}
+.world-activity-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.world-activity-buttons button{min-width:0;min-height:44px;padding:8px 7px;font-size:12px;line-height:1.25}
+.world-activity-buttons button.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 2px #2874b944}
+.world-activity-status{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--text)}
+@media(max-width:560px){.world-activity-buttons{grid-template-columns:1fr}.world-activity-buttons button{text-align:left;min-height:42px;font-size:13px}}
+.world-scene[data-world-activity="family-play"] .world-family-crowd .family-person{animation-duration:1.15s}
+.world-scene[data-world-activity="nature-trail"] .world-nature-life i{filter:brightness(1.25) saturate(1.2)}
+.world-scene[data-world-activity="picnic"] .world-lakeside-lawn{filter:brightness(1.12) saturate(1.15)}
+.world-scene[data-world-activity="water-world"] .world-water{filter:brightness(1.18) saturate(1.28);box-shadow:0 0 28px #8be8ff55}
+.world-scene[data-world-activity="lake-beach"] .world-shore,.world-scene[data-world-activity="fkk-sun"] .world-fkk-cove{filter:brightness(1.12) saturate(1.12)}
+.world-scene[data-world-activity="lake-walk"] .world-pier{filter:brightness(1.2)}
+.world-scene[data-world-activity="fkk-swim"] .world-water{filter:brightness(1.22) saturate(1.35)}
+.world-scene[data-world-activity="fkk-walk"] .world-fkk-cove{filter:brightness(1.12)}
+.world-scene[data-world-activity="zoo-watch"] .world-zoo-creatures span{animation-duration:1.4s;filter:brightness(1.2) drop-shadow(2px 4px 3px #20352b66)}
+.world-scene[data-world-activity="zoo-habitat"] .world-forest{filter:brightness(1.12) saturate(1.2)}
+.world-scene[data-world-activity="park-ride"] .world-park-scene{filter:brightness(1.12)}
+.world-scene[data-world-activity="sauna-rest"] .world-visitor{animation-duration:3.8s}
+.world-scene[data-world-activity="sauna-cool"] .world-scene-caption{filter:brightness(1.15)}
+@media(prefers-reduced-motion:reduce){.world-scene[data-world-activity] .world-family-crowd .family-person,.world-scene[data-world-activity] .world-zoo-creatures span{animation:none!important}}
 .world-discovery-stops{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .world-discovery-stops button{flex:1 1 105px;min-height:44px}
 .world-discovery-stops button.active{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -1196,6 +1217,15 @@ header,main{position:relative;z-index:1}
      <button type="button" data-world-stop="6">⑥ Abkühlung &amp; Ruhe</button>
     </div>
     <p id="worldDiscoveryText">Du stehst am Eingang der Landschaft. Von hier aus kannst du die Umgebung überblicken.</p>
+    <section class="world-activity-box" aria-label="Aktivitäten in der Erlebniswelt">
+     <h4>✨ Was möchtest du hier unternehmen?</h4>
+     <div class="world-activity-buttons">
+      <button type="button" data-world-activity="0" aria-pressed="false">Aktivität 1</button>
+      <button type="button" data-world-activity="1" aria-pressed="false">Aktivität 2</button>
+      <button type="button" data-world-activity="2" aria-pressed="false">Aktivität 3</button>
+     </div>
+     <p id="worldActivityStatus" class="world-activity-status" aria-live="polite">Wähle eine Aktivität, um mehr über diesen Bereich zu erfahren.</p>
+    </section>
    <div id="worldZooPanel" class="world-special-panel hidden" aria-live="polite"><h3 class="title" style="font-size:17px">🦁 Tierpark &amp; Zoo entdecken</h3><p class="hint">Wähle die Tierwelt über die sechs Stationen. Die Tiere werden als animierte Szenen dargestellt.</p><div class="world-zoo-creatures"><span>🦒</span><span>🦓</span><span>🦁</span><span>🐘</span><span>🦩</span><span>🐧</span></div><p class="hint">Geplant sind großzügige Gehege, Rückzugsbereiche, Wasserflächen, Volieren und Rundwege.</p></div>
    <div id="worldParkPanel" class="world-special-panel hidden" aria-live="polite"><h3 class="title" style="font-size:17px">🎢 Fahrgeschäft auswählen und mitfahren</h3><p class="hint">Wähle eine Attraktion und starte deine animierte Mitfahrt direkt in der Erlebniswelt.</p><div class="field"><label for="worldRideSelect">Dein Fahrgeschäft</label><select id="worldRideSelect"><option value="coaster">🎢 Achterbahn</option><option value="wheel">🎡 Riesenrad</option><option value="flume">🛶 Wildwasserbahn</option><option value="carousel">🎠 Karussell</option></select></div><div class="world-ride-status" id="worldRideStatus" aria-live="polite">Noch nicht eingestiegen – wähle eine Attraktion und starte die Fahrt.</div><div class="actions"><button type="button" class="primary" id="worldRideStart">▶ Einsteigen &amp; Start</button><button type="button" id="worldRidePause" disabled>Ⅱ Pause</button><button type="button" id="worldRideStop" disabled>■ Aussteigen</button></div><p class="hint">Die Mitfahrt ist eine lokale animierte Vorschau, noch keine echte VR- oder physikalische 3D-Fahrt.</p></div>
    </div>
@@ -2974,7 +3004,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   function updateFkkExplorer(){scene.style.setProperty('--fkk-x',fkkX+'%');scene.style.setProperty('--fkk-y',fkkY+'%')}
   function syncFkk(){scene.dataset.worldFkk=fkkInside?'inside':'outside';scene.dataset.fkkDestination=fkkDestination;if(enterFkk)enterFkk.classList.toggle('hidden',place!=='lake'||fkkInside);if(exitFkk)exitFkk.classList.toggle('hidden',place!=='lake'||!fkkInside);if(fkkDestinations)fkkDestinations.classList.toggle('hidden',place!=='lake'||!fkkInside);if(fkkDestinations)fkkDestinations.querySelectorAll('[data-fkk-destination]').forEach(b=>b.classList.toggle('active',b.dataset.fkkDestination===fkkDestination));if(fkkInside){title.textContent='Geschützte FKK-Bucht';subtitle.textContent='Separater, ruhiger Naturbereich';if(discovery)discovery.textContent='Du befindest dich jetzt im abgetrennten FKK-Bereich. Mit den Pfeilen kannst du den Blick in der Bucht verändern. Über „Zurück zum allgemeinen Seeufer“ gelangst du wieder hinaus.'}}
   function paint(){const active=season==='auto'?detected:season;scene.dataset.worldSeason=active;scene.dataset.worldPlace=place;if(interior){interior=false;syncExplore()}scene.dataset.worldTime=nightMode?'night':'day';if(place!=='lake')fkkInside=false;syncFkk();if(saunaPanel)saunaPanel.classList.toggle('hidden',place!=='sauna');if(cabinPanel)cabinPanel.classList.toggle('hidden',place!=='sauna');if(place!=='sauna')stopEvent();scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');label.textContent='Jahreszeit: '+names[active]+(season==='auto'?' · automatisch':' · manuell');title.textContent=titles[place][active];subtitle.textContent=subs[place];hint.textContent=season==='auto'?'Automatisch erkannt: '+names[detected]+'. Unabhängig vom aktuellen Wetter.':'Manuell ausgewählt: '+names[active]+'. Mit „Automatisch“ kehrst du zur Datumserkennung zurück.';
-  document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place));updateStopLabels();updateExploreOptions()}
+  document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place));updateStopLabels();updateExploreOptions();renderWorldActivities()}
   if(enterFkk)enterFkk.addEventListener('click',()=>requestAdultAccess('FKK-Bereich',()=>{fkkInside=true;fkkX=50;fkkY=14;fkkDestination='path';x=0;y=0;updateFkkExplorer();paint();if(discovery)discovery.textContent='Du bist in der geschützten FKK-Bucht angekommen. Wähle unten ein Ziel für den Rundgang oder bewege dich mit den Richtungstasten.'}));
   const fkkStops={path:{x:50,y:14,label:'Rundweg',text:'Du folgst dem geschwungenen Weg entlang der grünen Abschirmung. Von hier zweigen die Wege zu Liegewiese, Sandbucht und Wasser ab.'},lawn:{x:25,y:37,label:'Liegewiese',text:'Du bist auf der geschützten Liegewiese. Hier ist Platz zum Sonnen und Ausruhen; die Bucht bleibt durch Bäume und Büsche vom allgemeinen Badeufer getrennt.'},shore:{x:65,y:30,label:'Sandbucht',text:'Du erreichst die kleine Sandbucht mit Liegeplätzen direkt am geschützten Ufer.'},water:{x:84,y:10,label:'Wassereinstieg',text:'Du stehst am flachen Zugang zum Wasser. Achte auf die örtlichen Badehinweise und gehe nur dort ins Wasser, wo das Baden erlaubt und sicher ist.'},rest:{x:39,y:48,label:'Ruheplatz',text:'Du bist am ruhigen Platz unter den Bäumen. Hier kannst du eine Pause machen und die Natur beobachten.'}};
   if(fkkDestinations)fkkDestinations.querySelectorAll('[data-fkk-destination]').forEach(b=>b.addEventListener('click',()=>{if(!fkkInside)return;const d=fkkStops[b.dataset.fkkDestination];if(!d)return;fkkDestination=b.dataset.fkkDestination;fkkX=d.x;fkkY=d.y;updateFkkExplorer();paint();if(discovery)discovery.textContent=d.text}));
@@ -3008,6 +3038,59 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
   exploreExit.addEventListener('click',()=>{interior=false;syncExplore();exploreStatus.textContent='Du bist wieder draußen und kannst die Landschaft weiter erkunden.'});
   exploreNight.addEventListener('click',()=>{nightMode=!nightMode;scene.dataset.worldTime=nightMode?'night':'day';syncExplore();exploreStatus.textContent=nightMode?'Die Erlebniswelt zeigt jetzt eine vereinfachte Nachtstimmung.':'Die Erlebniswelt zeigt wieder die Tagesstimmung.'});
   const discovery=document.getElementById('worldDiscoveryText');
+  const activityStatus=document.getElementById('worldActivityStatus');
+  const activityButtons=[...document.querySelectorAll('[data-world-activity]')];
+  let selectedWorldActivity='',activityContext='';
+  const worldActivities={
+   nature:[
+    {id:'family-play',label:'👨‍👩‍👧 Familienwiese',text:'Auf der Familienwiese können Kinder spielen, Bälle rollen, Drachen steigen lassen und gemeinsam mit Erwachsenen eine Pause machen.'},
+    {id:'nature-trail',label:'🌳 Entdeckerpfad',text:'Folge dem Naturpfad, entdecke Bäume, Vögel und kleine Tiere und halte an den Aussichtspunkten inne.'},
+    {id:'picnic',label:'🧺 Picknickplatz',text:'Am Rastplatz ist Zeit für ein Familienpicknick. Bitte bleibt auf den Wegen und nehmt Abfälle wieder mit.'}
+   ],
+   sauna:[
+    {id:'sauna-rest',label:'🛋️ Ruhebereich',text:'Suche dir eine freie Ruheliege und erhole dich zwischen den Saunagängen. Gönne deinem Körper ausreichend Zeit.'},
+    {id:'sauna-cool',label:'🚿 Abkühlen',text:'Nach dem Saunagang kannst du duschen, an die frische Luft gehen und dich in deinem eigenen Tempo abkühlen.'},
+    {id:'sauna-plan',label:'♨️ Aufguss erleben',text:'Sieh dir den Ablauf für den normalen Saunabesuch oder ein separates Themen- und Showevent im Saunaprogramm an.'}
+   ],
+   lake:[
+    {id:'water-world',label:'💦 Wasserwelt',text:'Entdecke den Wasserbereich mit Badezugang, Steg, Uferflächen und ruhigen Plätzen am See. Achte auf Wassertiefe und örtliche Hinweise.'},
+    {id:'lake-beach',label:'🏖️ Strandpause',text:'Suche dir einen freien Platz am allgemeinen, bekleideten Familienufer. Kinder und Erwachsene können hier gemeinsam entspannen.'},
+    {id:'lake-walk',label:'🚶 Ufer-Rundgang',text:'Folge dem Uferweg und entdecke Steg, Schilfbereiche und unterschiedliche Blicke auf den See.'}
+   ],
+   zoo:[
+    {id:'zoo-watch',label:'🦒 Tiere beobachten',text:'Beobachte die Tiere ruhig aus den vorgesehenen Besucherbereichen. Gib ihnen Abstand und vermeide laute Geräusche.'},
+    {id:'zoo-habitat',label:'🌿 Lebensräume entdecken',text:'Entdecke, wie Gehege mit Schatten, Wasser, Rückzugsorten und abwechslungsreicher Umgebung gestaltet werden.'},
+    {id:'zoo-family',label:'👨‍👩‍👧 Familienrunde',text:'Gehe mit der Familie die Besucherroute entlang und mache an den Infotafeln und Sitzplätzen eine Pause.'}
+   ],
+   amusement:[
+    {id:'park-ride',label:'🎢 Fahrgeschäft',text:'Wähle eine Attraktion im Fahrgeschäft-Feld und starte dort deine animierte Mitfahrt.'},
+    {id:'park-family',label:'🎠 Familienbereich',text:'Entdecke die familienfreundlichen Attraktionen und ruhigeren Plätze im Park.'},
+    {id:'park-parade',label:'🎉 Park erleben',text:'Schlendere über den Themenweg, beobachte das Parkgeschehen und suche dir einen guten Platz für die nächste Vorführung.'}
+   ],
+   fkk:[
+    {id:'fkk-sun',label:'☀️ Sonnenplatz',text:'Suche dir einen freien Platz in der getrennten FKK-Bucht und entspanne in natürlicher Umgebung.'},
+    {id:'fkk-swim',label:'🏊 Schwimmen',text:'Nutze den gekennzeichneten Wassereinstieg. Prüfe die örtlichen Bedingungen; es gibt hier keine erfundene Badeaufsicht.'},
+    {id:'fkk-walk',label:'🌾 Natur-Rundweg',text:'Gehe den geschützten Rundweg entlang und genieße die ruhige Uferlandschaft.'}
+   ]
+  };
+  const activitySeasonNotes={winter:'Im Winter passt sich die Aktivität der kalten Jahreszeit an.',spring:'Im Frühling zeigen sich frisches Grün und erste Blüten.',summer:'Im Sommer stehen lange Tage und die Außenbereiche im Mittelpunkt.',autumn:'Im Herbst prägen bunte Blätter und ruhigere Wege die Umgebung.'};
+  function renderWorldActivities(){
+   const context=place==='lake'&&fkkInside?'fkk':place;
+   const key=context+'|'+(season==='auto'?detected:season);
+   if(key!==activityContext){activityContext=key;selectedWorldActivity='';scene.dataset.worldActivity='none'}
+   const items=worldActivities[context]||worldActivities.nature;
+   activityButtons.forEach((button,index)=>{const item=items[index];button.textContent=item.label;button.dataset.activityId=item.id;button.classList.toggle('active',selectedWorldActivity===item.id);button.setAttribute('aria-pressed',selectedWorldActivity===item.id?'true':'false')});
+   if(!selectedWorldActivity&&activityStatus)activityStatus.textContent=context==='fkk'?'Dieser abgetrennte Bereich ist ausschließlich für Erwachsene ab 18 Jahren. Wähle eine Aktivität in der FKK-Bucht.':'Wähle eine Aktivität für diesen Bereich. '+(activitySeasonNotes[season==='auto'?detected:season]||'');
+  }
+  activityButtons.forEach(button=>button.addEventListener('click',()=>{
+   const items=worldActivities[place==='lake'&&fkkInside?'fkk':place]||worldActivities.nature;
+   const item=items.find(entry=>entry.id===button.dataset.activityId);if(!item)return;
+   selectedWorldActivity=selectedWorldActivity===item.id?'':item.id;
+   scene.dataset.worldActivity=selectedWorldActivity||'none';
+   activityButtons.forEach(b=>{const active=b.dataset.activityId===selectedWorldActivity;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false')});
+   if(activityStatus)activityStatus.textContent=selectedWorldActivity?item.text+' '+(activitySeasonNotes[season==='auto'?detected:season]||''):'Die Aktivität wurde beendet. Du kannst eine andere auswählen.';
+   if(exploreStatus&&selectedWorldActivity)exploreStatus.textContent=item.text;
+  }));
   const stopTexts={
    nature:{1:'Du betrittst den Naturpark. Von hier aus überblickst du Wiesen, Wald und den Spazierweg.',2:'Der Weg führt an einer kleinen Lichtung vorbei. Hier kannst du die Landschaft aus einer anderen Perspektive betrachten.',3:'Ein naturnaher Rastplatz mit Sitzgelegenheiten lädt zu einer Pause ein.',4:'Ein schmaler Waldweg führt tiefer in den Baumbestand. Vögel und jahreszeitliche Veränderungen prägen die Umgebung.',5:'Ein Aussichtspunkt öffnet den Blick auf die Landschaft und den See.',6:'Am ruhigen Rückzugsplatz kannst du verweilen und die Natur beobachten.'},
    sauna:{1:'Du kommst am Wellness-Empfang an. Hier beginnt der Besuch; Informationen und Wegweiser führen zu Umkleiden und Saunabereich.',2:'In der Umkleide werden Kleidung und persönliche Gegenstände sicher verstaut. Anschließend geht es in Richtung Duschbereich.',3:'Vor dem Saunagang wird gründlich geduscht. Das Fußbad ist ein weiterer typischer Schritt zur Vorbereitung.',4:'Im Saunavorraum prüfen die Gäste den Aufgussplan, warten auf den Einlass und nehmen Rücksicht auf die Ruhe im Saunabereich.',5:'Im Aufgussraum nehmen alle Gäste auf ihren Handtüchern Platz. Der Aufgussmeister betritt die Sauna mit rutschfesten Saunaschuhen, begrüßt die Runde und beginnt den angekündigten Ablauf.',6:'Nach dem Aufguss verlassen die Gäste die Sauna, kühlen sich mit Dusche oder Außenbereich ab und gehen anschließend in den Ruhebereich. Zwischen den Saunagängen ist ausreichend Erholung vorgesehen.'},
