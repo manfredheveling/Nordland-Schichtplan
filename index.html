@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-santa-stories-35">
+<meta name="nordland-build" content="2026-12-04-santa-stories-36">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3769,6 +3769,7 @@ var sleigh=craft.querySelector('g[transform="translate(12 20)"]');
 var seated=prop('g',{},sleigh);Array.from(sleigh.children).filter(el=>el!==seated).slice(4,12).forEach(el=>seated.appendChild(el));
 var head=prop('g',{},seated);Array.from(seated.children).slice(1,6).forEach(el=>head.appendChild(el));
 var hand=actor.querySelector('.repair-arm');
+var turnDepth=prop('g',{},craft);turnDepth.style.opacity='0';turnDepth.innerHTML='<g transform="translate(230 0)"><path d="M-32 119 Q-42 139 -20 143 L-15 143 M32 119 Q42 139 20 143 L15 143" stroke="#e9b64e" stroke-width="6" fill="none"/><path d="M-35 77 Q-42 110 -29 125 L29 125 Q42 110 35 77Z" fill="#a71d25" stroke="#f4c45c" stroke-width="4"/><ellipse cy="78" rx="35" ry="12" fill="#6c2222" stroke="#f4c45c" stroke-width="3"/><ellipse cy="61" rx="20" ry="24" fill="#d9292c" stroke="#fff" stroke-width="4"/><circle cy="35" r="13" fill="#f4c39e"/><path d="M-12 38 Q0 60 12 38" fill="#fff"/><path d="M-15 29 L0 7 L15 29Z" fill="#d9292c" stroke="#fff" stroke-width="3"/><ellipse cy="92" rx="12" ry="16" fill="#98613e"/><path d="M-7 82 l-12 -17 m26 17 l12 -17" stroke="#77502e" stroke-width="4"/><circle cy="88" r="5" fill="#f3292b"/></g>';
 var runner=craft.querySelector('g[transform="translate(12 20)"] > path');
 var originalRunner=runner.getAttribute('d');
 var stories=[
@@ -3835,7 +3836,7 @@ y=Math.max(25,Math.min(h-135,y));
 var tilt=event?0:9*Math.cos(t/3900+phase*.7);
 craft.querySelectorAll('.deer-legs,.santa-arm').forEach(el=>el.style.animationPlayState=event?'paused':'running');
 if(event)animateEvent(t);
-if(midTurn){var u=Math.min(1,(t-midTurn.start)/2200),angle=Math.PI*u,scale=midTurn.dir*Math.cos(angle);x=midTurn.x+midTurn.dir*Math.sin(angle)*Math.min(35,w*.04);craft.style.transform='translate('+(x+cw/2)+'px,'+(y-18*Math.sin(angle))+'px) scaleX('+scale+') translateX('+(-cw/2)+'px)';if(u>=1){dir=-midTurn.dir;midTurn=null;nextTurn=t+24000+Math.random()*35000;}}
+if(midTurn){var u=Math.min(1,(t-midTurn.start)/3000),angle=Math.PI*(u*u*(3-2*u)),scale=midTurn.dir*Math.cos(angle),depth=Math.sin(angle);x=midTurn.x+midTurn.dir*depth*Math.min(45,w*.05);craft.style.transform='translate('+(x+cw/2)+'px,'+(y-25*depth)+'px) scaleX('+ (Math.abs(scale)<.12?(scale<0?-.12:.12):scale)+') translateX('+(-cw/2)+'px)';if(turnDepth){turnDepth.style.opacity=String(depth);turnDepth.setAttribute('transform','translate(230 0) scale('+(1/Math.max(.12,Math.abs(scale)))+' 1) translate(-230 0)');}if(u>=1){dir=-midTurn.dir;midTurn=null;nextTurn=t+24000+Math.random()*35000;if(turnDepth)turnDepth.style.opacity='0';}}
 else craft.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) '+(dir===-1?'translateX('+cw.toFixed(1)+'px) scaleX(-1) ':'')+'rotate('+(tilt*dir).toFixed(1)+'deg)';
 if(t-trailLast>95&&x>-cw&&x<w){trailLast=t;var dot=document.createElement('span');dot.textContent='✧';dot.style.cssText='position:absolute;color:#fff3b1;text-shadow:0 0 5px #fff;font-size:13px;pointer-events:none;transition:opacity 1.7s,transform 1.7s';dot.style.left=(x+(dir===1?cw*.08:cw*.92))+'px';dot.style.top=(y+cw*.34)+'px';trail.appendChild(dot);requestAnimationFrame(()=>{dot.style.opacity='0';dot.style.transform='translateY(20px)'});setTimeout(()=>dot.remove(),1800)}
 if(!event&&t>nextGift&&!giftActive&&x>0&&x<w-cw){giftActive=true;giftX=x+(dir===1?cw*.17:cw*.83);giftY=y+cw*.28;giftV=0;gift.style.display='block';nextGift=t+21000+Math.random()*18000;craft.querySelector('.santa-arm').style.animationDuration='.45s';setTimeout(()=>{var arm=craft.querySelector('.santa-arm');if(arm)arm.style.animationDuration=''},2100)}
