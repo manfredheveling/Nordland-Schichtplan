@@ -3827,10 +3827,10 @@ if(k==='heal'&&p>.6){bandage=false;wrap.style.display='none';}
 if(k==='nose'){var nose=deer[2].querySelector('circle[r="5.5"]');if(nose)nose.style.opacity=String(.2+.8*Math.abs(Math.sin(p*30)));}
 if(p>=1){if(e[3])pending.push(e[3]);deer.forEach((d,i)=>d.setAttribute('transform',base[i]));actor.style.display='none';item.style.opacity='0';event=null;nextEvent=t+450+Math.random()*850;}
 }
-var lastInput=performance.now(),cameraZoom=1,saverActive=false;sky.style.visibility='hidden';function saverInput(){lastInput=performance.now();sky.style.visibility='hidden';saverActive=false;}['pointerdown','pointermove','touchstart','touchmove','wheel','keydown','scroll'].forEach(function(type){document.addEventListener(type,saverInput,{capture:true,passive:true});});document.addEventListener('visibilitychange',saverInput);
+var lastInput=performance.now(),cameraZoom=1,saverActive=false;sky.style.visibility='hidden';function saverInput(){lastInput=performance.now();sky.style.visibility='hidden';saverActive=false;}['pointerdown','pointerup','pointermove','touchstart','touchend','touchmove','wheel','keydown','input','change','focusin','focusout','scroll'].forEach(function(type){document.addEventListener(type,saverInput,{capture:true,passive:true});});document.addEventListener('visibilitychange',saverInput);
 function tick(t){
 var dt=Math.max(0,Math.min((t-last)/1000,.10));last=t;
-if(document.hidden||t-lastInput<3000){requestAnimationFrame(tick);return;}
+if(document.hidden||t-lastInput<2000||document.querySelector('input:focus,textarea:focus,select:focus,[contenteditable=true]:focus,dialog[open]')){sky.style.visibility='hidden';saverActive=false;requestAnimationFrame(tick);return;}
 if(!saverActive){saverActive=true;sky.style.visibility='visible';x=-Math.min(460,innerWidth*.88)-20;dir=1;event=null;midTurn=null;visibleSince=0;cameraZoom=1;sky.style.transform='none';giftActive=false;gift.style.display='none';trail.textContent='';speed=168;}
 var w=innerWidth,h=innerHeight,cw=Math.min(460,w*.88);
 var fullyVisible=x>=Math.max(4,cw*.025)&&x+cw<=w-Math.max(4,cw*.025);var wreath=document.querySelector("#adventHeader svg");var wr=wreath?wreath.getBoundingClientRect():null;var clearOfCandles=!wr||wr.bottom<=0||wr.top>=h||x+cw<wr.left-15||x>wr.right+15||y+cw*310/700<wr.top-20||y>wr.bottom+20;
