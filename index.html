@@ -1627,8 +1627,8 @@ header,main{position:relative;z-index:1}
  <section id="lotto" class="hidden">
   <div class="card">
    <h2 class="title">🍀 Lottozahlen-Zufallsgenerator</h2>
-   <p class="hint">Dein persönlicher Glücksschein – der Kobold wirft die Kugeln einzeln für dich! 6 aus 49 plus Superzahl.</p>
-   <div class="lotto-ticket">
+   <p class="hint">Ein Fingertipp startet direkt die große Ziehung: 49 Kugeln, sechs Gewinnzahlen und die Superzahl.</p>
+   <div class="lotto-ticket" style="display:none" aria-hidden="true">
     <div class="lotto-ticket-head">🍀 NORDLAND-GLÜCKSSCHEIN 🍀</div>
     <div class="lotto-ticket-sub">6 AUS 49 · AUTOMATISCH AUSGEFÜLLT</div>
     <div class="hint" style="text-align:center;font-weight:900">🎱 Die Ziehung läuft nach dem Klick im großen Vollbild – mit einer echten 49-Kugel-Trommel!</div>
@@ -2998,6 +2998,7 @@ $('lottoDraw').onclick=async()=>{
  stage.innerHTML='<span class="lotto-mascot">📺🥁</span>Die große Fernseh-Lottoziehung startet …';
  results.innerHTML='';fsSuper.style.display='none';fs.setAttribute('aria-hidden','false');fs.classList.add('active');
  drumBalls.innerHTML='';
+ drum.classList.add('spinning');
  for(let n=1;n<=49;n++){
   const b=document.createElement('div');b.className='lotto-drum-ball';b.textContent=n;
   const angle=(n*137.508)*Math.PI/180,rad=18+Math.sqrt(n/49)*27;
@@ -3011,7 +3012,8 @@ $('lottoDraw').onclick=async()=>{
  const numbers=lottoSample();
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  status.textContent='Die 49 Kugeln werden kräftig durchgemischt …';
- await lottoSay('Meine Damen und Herren, herzlich willkommen zur Nordland Lottoziehung. Wir ziehen sechs aus neunundvierzig. Die Kugeln werden jetzt gemischt.');
+ // Die Ziehung darf nicht auf die Sprachausgabe warten.
+ lottoSay('Willkommen zur Nordland Lottoziehung! Sechs aus neunundvierzig. Die Kugeln werden gemischt.');
  drum.classList.remove('reverse');drum.classList.add('spinning');lottoSound(330,.22);await wait(3200);
  for(let i=0;i<6;i++){
   status.textContent=['Die erste Kugel wird gesucht …','Die zweite Kugel rollt in die Auslaufrinne …','Jetzt wird es spannend – die dritte Kugel!','Die vierte Kugel wird herausgefischt …','Nur noch zwei Kugeln fehlen!','Die letzte der sechs Zahlen wird gezogen!'][i];
@@ -3027,21 +3029,21 @@ $('lottoDraw').onclick=async()=>{
   const result=document.createElement('span');result.className='lotto-fs-result';result.textContent=picked;results.appendChild(result);
   ticketBalls[i].textContent=String(picked);ticketBalls[i].classList.add('filled');
   status.textContent=`🎱 Gezogene Kugel Nummer ${i+1}: ${picked}`;
-  await lottoSay('Die '+['erste','zweite','dritte','vierte','fünfte','sechste'][i]+' Zahl ist: '+picked+'.');
+  lottoSay('Die '+['erste','zweite','dritte','vierte','fünfte','sechste'][i]+' Zahl ist: '+picked+'.');
   await wait(550);
   if(i<5){drum.classList.toggle('reverse',i%2===0);drum.classList.add('spinning');lottoSound(340,.12);await wait(450);}
  }
  drum.classList.remove('spinning');
  status.textContent='Und jetzt entscheidet die Superzahl über das letzte Quäntchen Glück …';
  await wait(1200);
- await lottoSay('Jetzt folgt die Superzahl.');
+ lottoSay('Jetzt folgt die Superzahl.');
  const superValue=lottoRandom(10);fsSuper.style.display='block';fsSuper.querySelector('strong').textContent='?';
  for(let k=0;k<18;k++){fsSuper.querySelector('strong').textContent=String(lottoRandom(10));await wait(100);}
  fsSuper.querySelector('strong').textContent=String(superValue);superBall.textContent=String(superValue);lottoSound(1046,.4);
- await lottoSay('Die Superzahl ist '+superValue+'. Die gezogenen Zahlen lauten: '+numbers.join(', ')+'. Superzahl '+superValue+'. Vielen Dank und viel Glück!');
+ lottoSay('Die Superzahl ist '+superValue+'. Die gezogenen Zahlen lauten: '+numbers.join(', ')+'. Superzahl '+superValue+'.');
  lottoLast={numbers,superValue};
  status.textContent='🎉 Die Ziehung ist beendet! Der Glückskobold drückt alle Daumen!';
- stage.innerHTML='<span class="lotto-mascot">🎉🍀🥳</span>„Der Millionär von morgen? Vielleicht! Erstmal Schein sichern!“';
+ stage.innerHTML='<span class="lotto-mascot">🎉🍀🥳</span>„Fertig gezogen! Die Zahlen kannst du jetzt übernehmen.“';
  copy.disabled=false;btn.disabled=false;btn.textContent='🔄 NEUE LOTTOZIEHUNG STARTEN';lottoBusy=false;
 };
 $('lottoFsClose').onclick=()=>{$('lottoFullscreen').classList.remove('active');$('lottoFullscreen').setAttribute('aria-hidden','true');};
