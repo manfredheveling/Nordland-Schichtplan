@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-santa-stories-52">
+<meta name="nordland-build" content="2026-12-04-santa-stories-53">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -1274,6 +1274,7 @@ header,main{position:relative;z-index:1}
 </style>
 
 
+<style id="advent-wreath-size-60">#adventHeader svg{width:60%!important;max-width:324px!important;height:auto!important;margin-inline:auto!important}</style>
 </head>
 <body>
 <div id="seasonWorld" aria-hidden="true" data-season="winter"></div>
@@ -3752,11 +3753,11 @@ ${i===2?'<circle cx="99" cy="50" r="5.5" fill="#f3292b"/>':'<circle cx="99" cy="
 </g></svg>`;
 document.body.appendChild(sky);
 var craft=document.getElementById('nordland-santa-craft');
-var start=performance.now(),last=start,x=-650,y=70,dir=1,phase=0,rest=0,trip=0,nextRest=0,nextGift=performance.now()+9000,turn=0;
+var start=performance.now(),last=start,x=-360,y=70,dir=1,phase=0,rest=0,trip=0,nextRest=0,nextGift=performance.now()+9000,turn=0;
 var trail=document.createElement('div');trail.style.cssText='position:absolute;inset:0;pointer-events:none';sky.appendChild(trail);
 var gift=document.createElement('div');gift.textContent='🎁';gift.style.cssText='position:absolute;font-size:23px;display:none;will-change:transform';sky.appendChild(gift);
 var giftX=0,giftY=0,giftV=0,giftActive=false,trailLast=0;
-var visibleSince=0, midTurn=null, nextTurn=performance.now()+4500, turnedPhase=-1;var speed=112, event=null, pending=[], bandage=false, repaired=false, lastEvent=-1, nextEvent=performance.now()+3500;
+var visibleSince=0, midTurn=null, nextTurn=performance.now()+4500, turnedPhase=-1;var speed=168, event=null, pending=[], bandage=false, repaired=false, lastEvent=-1, nextEvent=performance.now()+3500;
 var deer=Array.from(craft.querySelector('#deer-group').children).filter(e=>e.tagName.toLowerCase()==='g');
 var ns='http://www.w3.org/2000/svg';
 function prop(tag,attrs,parent){var e=document.createElementNS(ns,tag);Object.keys(attrs).forEach(k=>e.setAttribute(k,attrs[k]));parent.appendChild(e);return e}
@@ -3829,14 +3830,14 @@ if(p>=1){if(e[3])pending.push(e[3]);deer.forEach((d,i)=>d.setAttribute('transfor
 function tick(t){
 var dt=Math.min((t-last)/1000,.06);last=t;
 var w=innerWidth,h=innerHeight,cw=Math.min(340,w*.76);
-var fullyVisible=x>=Math.max(28,cw*.18)&&x+cw<=w-Math.max(28,cw*.18);
+var fullyVisible=x>=Math.max(8,cw*.05)&&x+cw<=w-Math.max(8,cw*.05);var wreath=document.querySelector("#adventHeader svg");var wr=wreath?wreath.getBoundingClientRect():null;var clearOfCandles=!wr||wr.bottom<=0||wr.top>=h||x+cw<wr.left-15||x>wr.right+15||y+cw*310/700<wr.top-20||y>wr.bottom+20;
 if(!fullyVisible)visibleSince=0;else if(!visibleSince)visibleSince=t;
-if(!event&&!midTurn&&t>nextEvent&&fullyVisible&&t-visibleSince>450&&Math.abs(x+cw/2-w/2)<Math.max(18,w*.12))begin(t);
-if(!event&&!midTurn&&fullyVisible&&t>nextTurn&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x,y:y,radius:Math.min(155,w*.18,h*.21),vertical:y<h*.48?1:-1};turnedPhase=phase;}
-var targetSpeed=event||midTurn?0:112;speed+=(targetSpeed-speed)*Math.min(1,dt*(event?8:3));
+if(!event&&!midTurn&&t>nextEvent&&fullyVisible&&clearOfCandles&&t-visibleSince>120&&Math.abs(x+cw/2-w/2)<Math.max(18,w*.12))begin(t);
+if(!event&&!midTurn&&fullyVisible&&clearOfCandles&&t>nextTurn&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x,y:y,radius:Math.min(155,w*.18,h*.21),vertical:y<h*.48?1:-1};turnedPhase=phase;}
+var targetSpeed=event||midTurn?0:168;speed+=(targetSpeed-speed)*Math.min(1,dt*(event?8:3));
 x+=dir*speed*dt;
 /* Leave a generous safety margin for rotated SVG, antlers and shadows. */
-var edgeMargin=Math.max(100,cw*.65);
+var edgeMargin=Math.max(12,cw*.07);
 if(!event&&!midTurn&&((dir===1&&x>w+edgeMargin)||(dir===-1&&x< -cw-edgeMargin))){
 dir=-dir;phase++;visibleSince=0;
 x=dir===1?-cw-edgeMargin:w+edgeMargin;
