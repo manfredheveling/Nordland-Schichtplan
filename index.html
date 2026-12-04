@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-lotto-mechanik-61">
+<meta name="nordland-build" content="2026-12-04-lotto-rotation-62">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -1671,7 +1671,7 @@ header,main{position:relative;z-index:1}
  <div class="lotto-fs-head"><span style="font-size:30px">🍀</span><h2>📺 LOTTOZAHLEN – DIE KLASSISCHE ZIEHUNG 📺</h2><button class="lotto-fs-close" id="lottoFsClose">✕ Zurück</button></div>
  <p class="lotto-fs-sub">Wie damals im Fernsehen: Die Kugeln werden gemischt, einzeln gezogen und anschließend kontrolliert.</p>
  <div class="lotto-classic-machine">
-  <div class="lotto-classic-top"><div class="lotto-classic-label">LOTTO 6 AUS 49 · VERBUNDENE ZIEHUNG · VERSION 61</div><div class="lotto-classic-lamp" id="lottoLamp">● ZIEHUNG BEREIT</div></div>
+  <div class="lotto-classic-top"><div class="lotto-classic-label">LOTTO 6 AUS 49 · VOLLE UMDREHUNGEN · VERSION 62</div><div class="lotto-classic-lamp" id="lottoLamp">● ZIEHUNG BEREIT</div></div>
   <div class="lotto-drum-wrap"><div class="lotto-drum-glass" id="lottoDrumGlass"><div class="lotto-drum-balls" id="lottoDrumBalls"></div><svg class="lotto-classic-spiral" id="lottoClassicSpiral" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="lottoRailMetal" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#9babb4"/><stop offset="1" stop-color="#52646f"/></linearGradient></defs><path id="lottoInnerSpiralPath" d="M160 320 C86 276 96 209 160 158" fill="none" stroke="transparent" stroke-width="18"/><path d="M160 320 C86 276 96 209 160 158" fill="none" stroke="#233e50" stroke-opacity=".5" stroke-width="24" stroke-linecap="round"/><path d="M160 320 C86 276 96 209 160 158" fill="none" stroke="url(#lottoRailMetal)" stroke-width="4" stroke-linecap="round" transform="translate(0 -8)"/><path d="M160 320 C86 276 96 209 160 158" fill="none" stroke="url(#lottoRailMetal)" stroke-width="4" stroke-linecap="round" transform="translate(0 8)"/><g id="lottoRailRungs"></g></svg><div class="lotto-drum-hub">49</div><div class="lotto-spiral-ball" id="lottoSpiralBall"></div></div></div>
   <div class="lotto-classic-neck"></div>
   <div class="lotto-classic-track" id="lottoClassicTrack"><div class="lotto-classic-track-caption">KUGELAUSLAUF →</div><div class="lotto-classic-runner" id="lottoClassicRunner"></div></div>
@@ -3092,12 +3092,12 @@ $('lottoDraw').onclick=async()=>{
  // Trommel läuft ohne Pause. Nur die Drehrichtung ändert sich; Winkel bleibt erhalten.
  const rotatingRail=$('lottoClassicSpiral');let rotationRunning=true,railAngle=0,railSpeed=360/5.2,railTarget=railSpeed,railLast=performance.now();
  function railTick(now){if(!rotationRunning)return;const dt=Math.min(.05,(now-railLast)/1000);railLast=now;
-  railSpeed+=(railTarget-railSpeed)*Math.min(1,dt*2.7);railAngle=(railAngle+railSpeed*dt)%360;
+  railSpeed+=(railTarget-railSpeed)*Math.min(1,dt*5);railAngle=(railAngle+railSpeed*dt)%360;
   rotatingRail.style.transform=`rotate(${railAngle}deg)`;requestAnimationFrame(railTick);
  }requestAnimationFrame(railTick);
  const numbers=lottoSample();
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- status.textContent='Version 61: Ein gleichmäßiger Bogen bis zum Boden, sechs Auffangröhrchen – die Kugeln rollen am Boden – die Gitterbahn dreht sich …';
+ status.textContent='Version 62: Ein gleichmäßiger Bogen bis zum Boden, sechs Auffangröhrchen – die Kugeln rollen am Boden – die Gitterbahn dreht sich …';
  // Die Ziehung darf nicht auf die Sprachausgabe warten.
  lottoSay('Willkommen zur Nordland Lottoziehung! Sechs aus neunundvierzig. Die Kugeln werden gemischt.');
  drum.classList.remove('reverse');railTarget=360/5.2;drum.classList.add('spinning');lottoSound(330,.22);await wait(3200);
@@ -3105,13 +3105,13 @@ $('lottoDraw').onclick=async()=>{
   status.textContent=['Die erste Kugel wird gesucht …','Die zweite Kugel rollt in die Auslaufrinne …','Jetzt wird es spannend – die dritte Kugel!','Die vierte Kugel wird herausgefischt …','Nur noch zwei Kugeln fehlen!','Die letzte der sechs Zahlen wird gezogen!'][i];
   drum.classList.add('reverse','spinning');railTarget=-360/5.2;
   status.textContent='Drehrichtungswechsel – eine Kugel wird auf der Gitterbahn angehoben …';
-  await wait(1150);
+  await wait(1800);
   const picked=numbers[i],ball=drumBalls.querySelector(`[data-number="${picked}"]`);
   if(ball)ball.style.visibility='hidden';lottoSound(880,.18);
   // Die einzelne Kugel steigt vom Boden entlang der mitdrehenden Gitterbahn zur Trommelmitte.
   const spiralPath=$('lottoInnerSpiralPath');spiralBall.textContent=String(picked);spiralBall.style.display='grid';
   const spiralLength=spiralPath.getTotalLength(),spiralStart=performance.now();
-  await new Promise(resolve=>{function spiralFrame(now){const progress=Math.min(1,(now-spiralStart)/2100),point=spiralPath.getPointAtLength(spiralLength*progress);const svg=$('lottoClassicSpiral'),box=svg.getBoundingClientRect(),glass=drum.getBoundingClientRect();const px=box.left-glass.left+point.x*box.width/320-spiralBall.offsetWidth/2,py=box.top-glass.top+point.y*box.height/320-spiralBall.offsetHeight/2;spiralBall.style.left=px+'px';spiralBall.style.top=py+'px';if(progress<1)requestAnimationFrame(spiralFrame);else resolve()}requestAnimationFrame(spiralFrame)});
+  await new Promise(resolve=>{function spiralFrame(now){const progress=Math.min(1,(now-spiralStart)/2100),point=spiralPath.getPointAtLength(spiralLength*progress);const svg=$('lottoClassicSpiral'),box=svg.getBoundingClientRect(),glass=drum.getBoundingClientRect();const svgPoint=svg.createSVGPoint();svgPoint.x=point.x;svgPoint.y=point.y;const world=svgPoint.matrixTransform(svg.getScreenCTM());const px=world.x-glass.left-spiralBall.offsetWidth/2,py=world.y-glass.top-spiralBall.offsetHeight/2;spiralBall.style.left=px+'px';spiralBall.style.top=py+'px';if(progress<1)requestAnimationFrame(spiralFrame);else resolve()}requestAnimationFrame(spiralFrame)});
   spiralBall.style.display='none';railTarget=360/5.2;drum.classList.remove('reverse');
   // Fallrohr: Die Kugel fällt von der Trommelmitte abwärts in das nächste transparente Röhrchen.
   runner.textContent=String(picked);runner.style.display='grid';runner.style.transition='none';runner.style.left='50%';runner.style.top='-35px';runner.style.opacity='1';runner.style.transform='translateX(-50%)';
@@ -3124,7 +3124,7 @@ $('lottoDraw').onclick=async()=>{
   status.textContent=`🎱 Gezogene Kugel Nummer ${i+1}: ${picked}`;
   lottoSay('Die '+['erste','zweite','dritte','vierte','fünfte','sechste'][i]+' Zahl ist: '+picked+'.');
   await wait(550);
-  if(i<5){railTarget=360/5.2;drum.classList.remove('reverse');lottoSound(340,.12);await wait(1500);}
+  if(i<5){railTarget=360/5.2;drum.classList.remove('reverse');lottoSound(340,.12);await wait(3200);}
  }
  ticketBalls.forEach((b,i)=>{b.textContent=String(numbers[i]);b.classList.add('filled')});
  rotationRunning=false;rotatingRail.style.transform='';drum.classList.remove('spinning');
