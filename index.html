@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-lotto-gitter-55">
+<meta name="nordland-build" content="2026-12-04-lotto-bogen-56">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -273,6 +273,18 @@ body:has(#lottoFullscreen.active) #adventHeader .santa-flight{display:none!impor
 .lotto-fs-results{display:flex;align-items:end;justify-content:center;gap:7px;flex-wrap:wrap}
 .lotto-fs-result{position:relative;min-width:40px;padding:22px 6px 6px!important;border:3px solid #b5dce7!important;border-radius:8px 8px 16px 16px!important;background:linear-gradient(90deg,#d9faff55,#ffffff19,#b4e8f744)!important;box-shadow:inset 3px 0 6px #fff7,3px 3px 7px #0005}
 .lotto-fs-result:before{content:'';position:absolute;top:-7px;left:4px;right:4px;height:7px;background:#a5c3cc;border-radius:6px 6px 1px 1px}
+
+/* Version 56: sechs ständig sichtbare Auffangröhrchen, eine einfache Bogenbahn. */
+.lotto-fs-chute{flex-direction:column;gap:4px;padding:8px 4px;overflow:visible}
+.lotto-fs-results{display:flex;flex-wrap:nowrap;gap:clamp(3px,1vw,12px);align-items:end;justify-content:center;width:100%;transition:transform .35s ease}
+.lotto-tube{display:flex;justify-content:center;align-items:end;position:relative;width:clamp(35px,8vw,60px);height:clamp(62px,13vw,100px);border:4px solid #c5e6f4;border-top:8px solid #8eacbd;border-bottom:7px solid #b3c5cd;border-radius:7px 7px 14px 14px;background:linear-gradient(90deg,#ffffff33,#80c8e733 45%,#ffffff66 68%,#5ca4c522);box-shadow:inset 4px 0 7px #ffffff77,3px 4px 8px #0005;transition:transform .4s ease}
+.lotto-tube-ball{width:clamp(25px,6vw,43px);height:clamp(25px,6vw,43px);margin-bottom:3px;display:grid;place-items:center;border-radius:50%;font-weight:1000;font-size:clamp(15px,3vw,23px);color:#182331;background:radial-gradient(circle at 30% 25%,#fff,#eee8c7 55%,#a7a08a);border:2px solid white;box-shadow:0 3px 5px #0007;opacity:0;transform:translateY(-42px);transition:opacity .25s,transform .45s}
+.lotto-tube.filled .lotto-tube-ball{opacity:1;transform:translateY(0)}
+.lotto-tube.next{border-color:#ffe28d;box-shadow:0 0 12px #ffd65b,inset 4px 0 7px #fff8}
+.lotto-classic-track{height:55px;max-width:90px;overflow:visible;background:linear-gradient(90deg,#718997,#e5f7fc,#708998);border-radius:8px;margin:auto}
+.lotto-classic-track-caption{font-size:9px;white-space:nowrap;top:3px;left:-15px}
+.lotto-classic-runner{left:50%!important;top:0;width:31px;height:31px;transform:translateX(-50%)!important}
+.lotto-classic-spiral{opacity:1}
 /* Lottozahlen-Zufallsgenerator */
 .lotto-nav{grid-column:span 1;justify-self:stretch;width:100%;background:linear-gradient(145deg,#075b32,#16a34a)!important;color:#fff!important;border-color:#f6c744!important;font-weight:950!important}
 .tabs button.random-nav{grid-column:span 1;width:100%;justify-self:stretch}
@@ -1638,13 +1650,13 @@ header,main{position:relative;z-index:1}
  <div class="lotto-fs-head"><span style="font-size:30px">🍀</span><h2>📺 LOTTOZAHLEN – DIE KLASSISCHE ZIEHUNG 📺</h2><button class="lotto-fs-close" id="lottoFsClose">✕ Zurück</button></div>
  <p class="lotto-fs-sub">Wie damals im Fernsehen: Die Kugeln werden gemischt, einzeln gezogen und anschließend kontrolliert.</p>
  <div class="lotto-classic-machine">
-  <div class="lotto-classic-top"><div class="lotto-classic-label">LOTTO 6 AUS 49 · GITTERBAHN · VERSION 55</div><div class="lotto-classic-lamp" id="lottoLamp">● ZIEHUNG BEREIT</div></div>
-  <div class="lotto-drum-wrap"><div class="lotto-drum-glass" id="lottoDrumGlass"><div class="lotto-drum-balls" id="lottoDrumBalls"></div><svg class="lotto-classic-spiral" id="lottoClassicSpiral" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="lottoRailMetal" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#9babb4"/><stop offset="1" stop-color="#52646f"/></linearGradient></defs><path id="lottoInnerSpiralPath" d="M155 279 C95 277 67 250 76 217 C85 184 144 205 194 207 C246 210 253 157 215 137 C191 124 169 135 160 157" fill="none" stroke="transparent" stroke-width="18"/><path d="M155 279 C95 277 67 250 76 217 C85 184 144 205 194 207 C246 210 253 157 215 137 C191 124 169 135 160 157" fill="none" stroke="#233e50" stroke-opacity=".5" stroke-width="24" stroke-linecap="round"/><path d="M155 279 C95 277 67 250 76 217 C85 184 144 205 194 207 C246 210 253 157 215 137 C191 124 169 135 160 157" fill="none" stroke="url(#lottoRailMetal)" stroke-width="4" stroke-linecap="round" transform="translate(0 -8)"/><path d="M155 279 C95 277 67 250 76 217 C85 184 144 205 194 207 C246 210 253 157 215 137 C191 124 169 135 160 157" fill="none" stroke="url(#lottoRailMetal)" stroke-width="4" stroke-linecap="round" transform="translate(0 8)"/><g id="lottoRailRungs"></g></svg><div class="lotto-drum-hub">49</div><div class="lotto-spiral-ball" id="lottoSpiralBall"></div></div></div>
+  <div class="lotto-classic-top"><div class="lotto-classic-label">LOTTO 6 AUS 49 · EIN BOGEN · VERSION 56</div><div class="lotto-classic-lamp" id="lottoLamp">● ZIEHUNG BEREIT</div></div>
+  <div class="lotto-drum-wrap"><div class="lotto-drum-glass" id="lottoDrumGlass"><div class="lotto-drum-balls" id="lottoDrumBalls"></div><svg class="lotto-classic-spiral" id="lottoClassicSpiral" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="lottoRailMetal" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#9babb4"/><stop offset="1" stop-color="#52646f"/></linearGradient></defs><path id="lottoInnerSpiralPath" d="M151 281 C103 265 97 219 125 194 C143 177 155 164 160 158" fill="none" stroke="transparent" stroke-width="18"/><path d="M151 281 C103 265 97 219 125 194 C143 177 155 164 160 158" fill="none" stroke="#233e50" stroke-opacity=".5" stroke-width="24" stroke-linecap="round"/><path d="M151 281 C103 265 97 219 125 194 C143 177 155 164 160 158" fill="none" stroke="url(#lottoRailMetal)" stroke-width="4" stroke-linecap="round" transform="translate(0 -8)"/><path d="M151 281 C103 265 97 219 125 194 C143 177 155 164 160 158" fill="none" stroke="url(#lottoRailMetal)" stroke-width="4" stroke-linecap="round" transform="translate(0 8)"/><g id="lottoRailRungs"></g></svg><div class="lotto-drum-hub">49</div><div class="lotto-spiral-ball" id="lottoSpiralBall"></div></div></div>
   <div class="lotto-classic-neck"></div>
   <div class="lotto-classic-track" id="lottoClassicTrack"><div class="lotto-classic-track-caption">KUGELAUSLAUF →</div><div class="lotto-classic-runner" id="lottoClassicRunner"></div></div>
   <div class="lotto-classic-base">NORDLAND · KLASSISCHE FERNSEHZIEHUNG</div>
  </div>
- <div class="lotto-fs-chute"><span class="lotto-fs-chute-label">GEZOGENE ZAHLEN</span><div class="lotto-fs-results" id="lottoFsResults"></div></div>
+ <div class="lotto-fs-chute"><span class="lotto-fs-chute-label">GEZOGENE ZAHLEN</span><div class="lotto-fs-results" id="lottoFsResults"><span class="lotto-tube" aria-label="Auffangröhrchen 1"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 2"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 3"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 4"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 5"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 6"><span class="lotto-tube-ball"></span></span></div></div>
  <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:5px auto 9px"><label for="lottoVoice" style="font-weight:800">🎙️ Ansagestimme:</label><select id="lottoVoice" style="max-width:220px;padding:8px;border-radius:9px"><option value="auto">Deutsch – automatisch</option></select><button id="lottoMute" type="button" style="padding:8px;border-radius:9px">🔊 Ansage an</button></div>
   <div class="lotto-fs-status" id="lottoFsStatus">Der Glückskobold prüft die Trommel …</div>
  <div class="lotto-fs-super" id="lottoFsSuper">SUPERZAHL <strong>?</strong></div>
@@ -3022,7 +3034,7 @@ $('lottoDraw').onclick=async()=>{
  btn.disabled=true;copy.disabled=true;lottoLast=null;btn.textContent='⏳ DIE ZIEHUNG LÄUFT …';
  ticketBalls.forEach(b=>{b.textContent='?';b.classList.remove('filled')});superBall.textContent='?';superBall.classList.remove('spinning');
  stage.innerHTML='<span class="lotto-mascot">📺🥁</span>Die große Fernseh-Lottoziehung startet …';
- results.innerHTML='';spiralBall.style.display='none';runner.style.display='none';lamp.textContent='● MISCHVORGANG';lamp.classList.add('on');fsSuper.style.display='none';fs.setAttribute('aria-hidden','false');fs.classList.add('active');document.body.classList.add('lotto-drawing-active');
+ results.querySelectorAll('.lotto-tube').forEach((tube,i)=>{tube.classList.remove('filled','next');tube.querySelector('.lotto-tube-ball').textContent='';if(i===0)tube.classList.add('next')});spiralBall.style.display='none';runner.style.display='none';lamp.textContent='● MISCHVORGANG';lamp.classList.add('on');fsSuper.style.display='none';fs.setAttribute('aria-hidden','false');fs.classList.add('active');document.body.classList.add('lotto-drawing-active');
  // Querstäbe machen die offene Gitterlaufbahn statt einer geschlossenen Spirale sichtbar.
  const rail=$('lottoInnerSpiralPath'),rungs=$('lottoRailRungs');rungs.innerHTML='';const railLen=rail.getTotalLength();
  // Räumliche Metall-Gitterbahn: zwei getrennte Holme, Tiefenstreben und Querverbindungen.
@@ -3046,7 +3058,7 @@ $('lottoDraw').onclick=async()=>{
  }
  const numbers=lottoSample();
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- status.textContent='Version 55: Die Kugeln rollen am Boden – die Gitterbahn dreht sich …';
+ status.textContent='Version 56: Ein geschwungener Bogen, sechs Auffangröhrchen – die Kugeln rollen am Boden – die Gitterbahn dreht sich …';
  // Die Ziehung darf nicht auf die Sprachausgabe warten.
  lottoSay('Willkommen zur Nordland Lottoziehung! Sechs aus neunundvierzig. Die Kugeln werden gemischt.');
  drum.classList.remove('reverse');drum.classList.add('spinning');lottoSound(330,.22);await wait(3200);
@@ -3063,12 +3075,11 @@ $('lottoDraw').onclick=async()=>{
   await new Promise(resolve=>{function spiralFrame(now){const progress=Math.min(1,(now-spiralStart)/2100),point=spiralPath.getPointAtLength(spiralLength*progress);const svg=$('lottoClassicSpiral'),box=svg.getBoundingClientRect(),glass=drum.getBoundingClientRect();const px=box.left-glass.left+point.x*box.width/320-spiralBall.offsetWidth/2,py=box.top-glass.top+point.y*box.height/320-spiralBall.offsetHeight/2;spiralBall.style.left=px+'px';spiralBall.style.top=py+'px';if(progress<1)requestAnimationFrame(spiralFrame);else resolve()}requestAnimationFrame(spiralFrame)});
   spiralBall.style.display='none';drum.classList.remove('spinning','reverse');
   // Fallrohr: Die Kugel fällt von der Trommelmitte abwärts in das nächste transparente Röhrchen.
-  runner.textContent=String(picked);runner.style.display='grid';runner.style.transition='none';runner.style.left='0px';runner.style.transform='rotate(0deg)';
-  await wait(50);const track=$('lottoClassicTrack');const distance=Math.max(0,track.clientWidth-runner.offsetWidth-16);
-  runner.style.transition='left 1.65s cubic-bezier(.12,.62,.48,1),transform 1.65s linear';runner.style.left=distance+'px';runner.style.transform='rotate(720deg)';
-  await wait(1750);runner.style.display='none';
-  await wait(350);
-  const result=document.createElement('span');result.className='lotto-fs-result';result.textContent=picked;results.appendChild(result);
+  runner.textContent=String(picked);runner.style.display='grid';runner.style.transition='none';runner.style.left='50%';runner.style.top='-35px';runner.style.opacity='1';runner.style.transform='translateX(-50%)';
+  await wait(50);runner.style.transition='top .85s ease-in,opacity .2s ease .7s';runner.style.top='32px';runner.style.opacity='0';
+  await wait(900);runner.style.display='none';
+  const tubes=[...results.querySelectorAll('.lotto-tube')],tube=tubes[i];tube.classList.remove('next');tube.querySelector('.lotto-tube-ball').textContent=String(picked);tube.classList.add('filled');
+  if(tubes[i+1]){tubes[i+1].classList.add('next');results.style.transform='translateX(-7px)';await wait(250);results.style.transform='translateX(0)';}
   ticketBalls[i].textContent=String(picked);ticketBalls[i].classList.add('filled');
   status.textContent=`🎱 Gezogene Kugel Nummer ${i+1}: ${picked}`;
   lottoSay('Die '+['erste','zweite','dritte','vierte','fünfte','sechste'][i]+' Zahl ist: '+picked+'.');
