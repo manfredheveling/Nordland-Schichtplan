@@ -3753,7 +3753,7 @@ ${i===2?'<circle cx="99" cy="50" r="5.5" fill="#f3292b"/>':'<circle cx="99" cy="
 </g></svg>`;
 document.body.appendChild(sky);
 var craft=document.getElementById('nordland-santa-craft');
-var start=performance.now(),last=start,x=-360,y=70,dir=1,phase=0,rest=0,trip=0,nextRest=0,nextGift=performance.now()+9000,turn=0;
+var start=performance.now(),last=start,x=-360,y=70,dir=1,phase=0,incidentPhase=-1,rest=0,trip=0,nextRest=0,nextGift=performance.now()+9000,turn=0;
 var trail=document.createElement('div');trail.style.cssText='position:absolute;inset:0;pointer-events:none';sky.appendChild(trail);
 var gift=document.createElement('div');gift.textContent='🎁';gift.style.cssText='position:absolute;font-size:23px;display:none;will-change:transform';sky.appendChild(gift);
 var giftX=0,giftY=0,giftV=0,giftActive=false,trailLast=0;
@@ -3790,7 +3790,7 @@ var stories=[
 stories.push(['lostmap','🗺️',9,'map'],['lostbell','🔔',8,'bell'],['frozenrope','🧊',10,'rope'],['loosebolt','🔩',9,'check'],['sparepart','🧰',10,'repair'],['hungry','🥕',8,'carrot'],['thirsty','💧',8,'water'],['lostparcel','🎁',9,'pack'],['tornpaper','🎀',8,'pack'],['loststar','⭐',8,'tree'],['coldfeet','🧦',9,'boot'],['coldhands','🧤',8,'glove'],['owl','🦉',8,'bird'],['dove','🕊️',8,'bird'],['elf','🧝',10,'pack'],['moon','🌙',7,'telescope'],['lantern','🏮',8,'nose'],['frost','❄️',9,'ice'],['tea','🍵',8,'cookie'],['sandwich','🥪',8,'water'],['yawn','',7,'sleep'],['cramp','',8,'stretch'],['tangled','🪢',9,'rope'],['soreback','',9,'back']);
 var base=deer.map(d=>d.getAttribute('transform'));
 var history=[],variants=['gentle','clumsy','hurried','careful','surprised'];var follow={map:['compass','telescope','turn'],compass:['map','turn'],gift:['pack','sack'],sack:['pack','gift'],wind:['hat','ice','rope'],coffee:['cookie','stretch'],carrot:['water','sleep'],bird:['bell','snowball'],fall:['bandage'],break:['repair'],repair:['check'],bandage:['checkleg'],checkleg:['heal'],ice:['break','check'],rope:['bell','check'],sleep:['coffee','stretch'],cookie:['water','back'],snowman:['snowball','glove'],nose:['checkleg','carrot']};
-function begin(t){var key=pending.length&&Math.random()<.95?pending.shift():null;var pool=stories.filter(z=>!history.includes(z[0])&&!['repair','checkleg','heal','bandage'].includes(z[0]));var e=key?stories.find(z=>z[0]===key):null;if(!e)e=pool[Math.floor(Math.random()*pool.length)]||stories[0];history.push(e[0]);if(history.length>12)history.shift();var v=Math.floor(Math.random()*variants.length);event={e:[e[0],e[1],Math.max(2.2,e[2]*(.58+v*.07)),e[3]],t:t,v:v};item.textContent=e[1];if(!e[3]&&follow[e[0]]&&Math.random()<.55){var f=follow[e[0]];pending.push(f[Math.floor(Math.random()*f.length)]);}}
+function begin(t){var key=null;while(pending.length&&!key){var candidate=pending.shift();if(!history.includes(candidate))key=candidate;}var pool=stories.filter(z=>!history.includes(z[0])&&!['repair','checkleg','heal','bandage'].includes(z[0]));var e=key?stories.find(z=>z[0]===key):null;if(!e)e=pool[Math.floor(Math.random()*pool.length)]||stories[0];history.push(e[0]);if(history.length>12)history.shift();var v=Math.floor(Math.random()*variants.length);event={e:[e[0],e[1],Math.max(2.2,e[2]*(.58+v*.07)),e[3]],t:t,v:v};item.textContent=e[1];if(!e[3]&&follow[e[0]]&&Math.random()<.55){var f=follow[e[0]];pending.push(f[Math.floor(Math.random()*f.length)]);}}
 function animateEvent(t){var e=event.e,k=e[0],p=Math.min(1,(t-event.t)/(e[2]*1000)),q=Math.sin(Math.PI*p),work=['break','repair','check','fall','bandage','checkleg','heal','rope','ice','back','snowman','pack','sack','boot','tree'].includes(k);
 var px=['fall','bandage','checkleg','heal'].includes(k)?395:110;
 actor.style.display=work?'':'none';actor.setAttribute('transform','translate('+(70+(px-70)*Math.min(1,p*5,(1-p)*5))+' '+(100+45*q)+') rotate('+ (k==='back'?-22*q:(5+event.v*5)*Math.sin(p*(16+event.v*5))*q)+')');
@@ -3832,8 +3832,8 @@ var dt=Math.max(0,Math.min((t-last)/1000,.10));last=t;
 var w=innerWidth,h=innerHeight,cw=Math.min(460,w*.88);
 var fullyVisible=x>=Math.max(4,cw*.025)&&x+cw<=w-Math.max(4,cw*.025);var wreath=document.querySelector("#adventHeader svg");var wr=wreath?wreath.getBoundingClientRect():null;var clearOfCandles=!wr||wr.bottom<=0||wr.top>=h||x+cw<wr.left-15||x>wr.right+15||y+cw*310/700<wr.top-20||y>wr.bottom+20;
 if(!fullyVisible)visibleSince=0;else if(!visibleSince)visibleSince=t;
-if(!event&&!midTurn&&t>nextEvent&&fullyVisible&&clearOfCandles&&t-visibleSince>50)begin(t);
-if(!event&&!midTurn&&fullyVisible&&clearOfCandles&&t>nextTurn&&turnedPhase!==phase&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x,y:y,radius:Math.min(155,w*.18,h*.21),vertical:y<h*.48?1:-1};turnedPhase=phase;}
+if(!event&&!midTurn&&phase%2===1&&incidentPhase!==phase&&fullyVisible&&clearOfCandles){incidentPhase=phase;begin(t);}
+if(!event&&!midTurn&&(phase%2===0||incidentPhase===phase)&&fullyVisible&&clearOfCandles&&t>nextTurn&&turnedPhase!==phase&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x,y:y,radius:Math.min(155,w*.18,h*.21),vertical:y<h*.48?1:-1};turnedPhase=phase;}
 var targetSpeed=event||midTurn?0:168;speed+=(targetSpeed-speed)*(1-Math.exp(-dt*(event?5:3)));
 x+=dir*speed*dt;
 /* Leave a generous safety margin for rotated SVG, antlers and shadows. */
