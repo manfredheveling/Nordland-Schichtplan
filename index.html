@@ -3079,9 +3079,9 @@ function tick(){try{
 const now=new Date(),date=iso(now);
 document.body.classList.add('nordland-normal-day');card.hidden=false;
 const plan=activePlan,events=shiftStatusEvents(now),mine=events.filter(x=>x.plan===plan),cur=mine.find(x=>x.start<=now&&now<x.end),prev=mine.filter(x=>x.end<=now).pop(),next=mine.find(x=>x.start>now),other=events.find(x=>x.plan!==plan&&x.start<=now&&now<x.end);
-let kind,label,slot=Math.floor(now.getTime()/3600000);
-if(cur){let elapsed=Math.floor((now-cur.start)/3600000),remaining=Math.ceil((cur.end-now)/60000);slot=cur.start.getTime()+elapsed;kind=remaining<=65?'end':elapsed===0?'start':cur.start.getDay()===0&&elapsed%2===0?'sunday':cur.code==='N'?'night':'work';label=({F:'Frühschicht',S:'Spätschicht',N:'Nachtschicht'})[cur.code]+' · '+elapsed+' Std. gearbeitet · noch '+Math.floor(remaining/60)+' Std. '+remaining%60+' Min.';}
-else if(prev&&now-prev.end<3*3600000){kind='after';label='Feierabend';slot=prev.end.getTime()+Math.floor((now-prev.end)/3600000);}
+let kind,label,slot=Math.floor(now.getTime()/900000);
+if(cur){let elapsed=Math.floor((now-cur.start)/3600000),remaining=Math.ceil((cur.end-now)/60000);kind=remaining<=65?'end':elapsed===0?'start':cur.start.getDay()===0&&elapsed%2===0?'sunday':cur.code==='N'?'night':'work';label=({F:'Frühschicht',S:'Spätschicht',N:'Nachtschicht'})[cur.code]+' · '+elapsed+' Std. gearbeitet · noch '+Math.floor(remaining/60)+' Std. '+remaining%60+' Min.';}
+else if(prev&&now-prev.end<3*3600000){kind='after';label='Feierabend';}
 else if(next&&iso(next.start)===date){kind='before'+next.code;label='Schicht steht bevor';}
 else if(next&&iso(next.start)===iso(plus(now,1))){kind='last';label='Letzter freier Tag';}
 else{kind='free';label='Freier Tag';}
