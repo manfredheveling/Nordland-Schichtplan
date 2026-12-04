@@ -3076,26 +3076,23 @@ const harderRhymes={"beforeF":["Der Wecker klingelt, der Arsch sagt Nein|doch ir
 const extras=['Das Leben ist ein schlechter Witz|besonders auf dem Staplersitz','Der liebe Gott hat gut gelacht|als er den Schichtplan ausgedacht','Der Kontostand ist dein Motiv|der Rest läuft ohnehin schon schief','Ein bisschen Anstand wäre nett|doch der liegt heute noch im Bett','Die Moral liegt irgendwo im Dreck|und der gute Vorsatz ist schon weg','Das Leben wäre halb so schwer|gäb es vom schönen Urlaub mehr','Der Kalender grinst dich dreckig an|weil er dich so gut verarschen kann','Der gute Wille ist dahin|doch wenigstens stimmt der Gewinn','Ein frecher Spruch ist Medizin|da muss der ganze Frust mal hin','Der Hintern hat schon viel erlebt|kein Wunder, dass die Hose klebt','Die Welt ist manchmal ziemlich fies|da hilft ein kleines Paradies','Der Humor ist tief im Keller|und die Zeit vergeht nicht schneller','Der gute Geschmack ging längst nach Haus|jetzt packt der schwarze Humor sich aus','Der Ernst des Lebens kann dich mal|Humor ist heute erste Wahl','Die guten Sitten sind passé|der freche Spruch tut keinem weh','Der ganze Frust muss einmal raus|sonst hält das keine Sau mehr aus','Der Witz ist dreckig, keine Frage|das passt perfekt zur heutigen Lage','Der Alltag ist ein Affenzirkus hier|zum Glück bleibt noch ein kühles Bier','Die Pointe kommt mit voller Kraft|bis selbst der letzte Depp es rafft','Der gute Ruf ist längst dahin|jetzt macht das Lachen wieder Sinn','Der Witz kommt aus dem tiefsten Schacht|und hat den Anstand umgebracht','Die Welt ist schief, der Humor gemein|so soll es heute einfach sein','Ein bisschen Spott, ein bisschen Hohn|das ist der Trost zum Arbeitslohn'];
 let lastKey='';
 function tick(){try{
-const now=new Date(),date=iso(now);
+const slot=Math.floor(Date.now()/900000),now=new Date(slot*900000),date=iso(now);
 document.body.classList.add('nordland-normal-day');card.hidden=false;
 const plan=activePlan,events=shiftStatusEvents(now),mine=events.filter(x=>x.plan===plan),cur=mine.find(x=>x.start<=now&&now<x.end),prev=mine.filter(x=>x.end<=now).pop(),next=mine.find(x=>x.start>now),other=events.find(x=>x.plan!==plan&&x.start<=now&&now<x.end);
-let kind,label,slot=Math.floor(now.getTime()/900000);
+let kind,label;
 if(cur){let elapsed=Math.floor((now-cur.start)/3600000),remaining=Math.ceil((cur.end-now)/60000);kind=remaining<=65?'end':elapsed===0?'start':cur.start.getDay()===0&&elapsed%2===0?'sunday':cur.code==='N'?'night':'work';label=({F:'Frühschicht',S:'Spätschicht',N:'Nachtschicht'})[cur.code]+' · '+elapsed+' Std. gearbeitet · noch '+Math.floor(remaining/60)+' Std. '+remaining%60+' Min.';}
 else if(prev&&now-prev.end<3*3600000){kind='after';label='Feierabend';}
 else if(next&&iso(next.start)===date){kind='before'+next.code;label='Schicht steht bevor';}
 else if(next&&iso(next.start)===iso(plus(now,1))){kind='last';label='Letzter freier Tag';}
 else{kind='free';label='Freier Tag';}
 const key=plan+'|'+kind+'|'+slot;if(key===lastKey)return;lastKey=key;
-let saved={};try{saved=JSON.parse(localStorage.getItem('nordlandRhymeSlotsV1')||'{}')||{};}catch(_){}
-if(typeof saved[key]==='string'){card.querySelector('.rhyme-text').textContent=saved[key];return;}
-let history=[];try{history=JSON.parse(localStorage.getItem('nordlandRhymeHistoryV1')||'[]');if(!Array.isArray(history))history=[];}catch(_){}
-const pool=pools[kind],choices=[];for(let i=0;i<pool.length;i++)for(let j=0;j<extras.length;j++)choices.push([i,j,kind+':'+i+':'+j]);
-let available=choices.filter(x=>!history.includes(x[2]));if(!available.length){history=history.filter(x=>!x.startsWith(kind+':'));available=choices;}
-const pick=available[Math.floor(Math.random()*available.length)];history.push(pick[2]);try{localStorage.setItem('nordlandRhymeHistoryV1',JSON.stringify(history.slice(-1800)));}catch(_){}
-
-const verse=(pool[pick[0]]+'|'+extras[pick[1]]).replace('{other}',other?other.plan:'andere').split('|').join('\n');
+const pool=pools[kind],count=pool.length*extras.length;
+const shiftIndex=Math.max(0,['A','B','C','D'].indexOf(String(plan).toUpperCase()));
+function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
+let stride=37;while(gcd(stride,count)!==1)stride+=2;
+const index=((slot*stride+shiftIndex*31)%count+count)%count;
+const verse=(pool[Math.floor(index/extras.length)]+'|'+extras[index%extras.length]).replace('{other}',other?other.plan:'andere').split('|').join('\n');
 card.querySelector('.rhyme-text').textContent=verse;
-saved[key]=verse;try{localStorage.setItem('nordlandRhymeSlotsV1',JSON.stringify(Object.fromEntries(Object.entries(saved).slice(-256))));}catch(_){}
 }catch(e){console.warn('Schichthumor',e);}}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 })();
