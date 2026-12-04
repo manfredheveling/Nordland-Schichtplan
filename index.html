@@ -3835,9 +3835,9 @@ if(!saverActive){saverActive=true;sky.style.visibility='visible';x=-Math.min(460
 var w=innerWidth,h=innerHeight,cw=Math.min(460,w*.88);
 var fullyVisible=x>=Math.max(4,cw*.025)&&x+cw<=w-Math.max(4,cw*.025);var wreath=document.querySelector("#adventHeader svg");var wr=wreath?wreath.getBoundingClientRect():null;var clearOfCandles=!wr||wr.bottom<=0||wr.top>=h||x+cw<wr.left-15||x>wr.right+15||y+cw*310/700<wr.top-20||y>wr.bottom+20;
 if(!fullyVisible)visibleSince=0;else if(!visibleSince)visibleSince=t;
-if(!event&&!midTurn&&phase%2===1&&incidentPhase!==phase&&fullyVisible&&clearOfCandles){incidentPhase=phase;begin(t);}
-if(!event&&!midTurn&&(phase%2===0||incidentPhase===phase)&&fullyVisible&&clearOfCandles&&t>nextTurn&&turnedPhase!==phase&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x,y:y,radius:Math.min(155,w*.18,h*.21),vertical:y<h*.48?1:-1};turnedPhase=phase;}
-var targetSpeed=event||midTurn?0:168;speed+=(targetSpeed-speed)*(1-Math.exp(-dt*(event?5:3)));
+var dueIncident=phase%2===1&&incidentPhase!==phase;var safeY=null;if(wr&&wr.bottom>0&&wr.top<h){var teamH=cw*310/700;if(wr.bottom+teamH+12<=h)safeY=wr.bottom+6;else if(wr.top>teamH+12)safeY=wr.top-teamH-6;}if(!event&&!midTurn&&dueIncident&&fullyVisible){if(!clearOfCandles&&safeY!==null){y+=(safeY-y)*(1-Math.exp(-dt*5));speed=0;}else if(clearOfCandles){incidentPhase=phase;speed=0;begin(t);}}
+if(!event&&!midTurn&&phase%2===1&&incidentPhase===phase&&fullyVisible&&clearOfCandles&&t>nextTurn&&turnedPhase!==phase&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x,y:y,radius:Math.min(155,w*.18,h*.21),vertical:y<h*.48?1:-1};turnedPhase=phase;}
+var targetSpeed=event||midTurn||(dueIncident&&fullyVisible&&!clearOfCandles&&safeY!==null)?0:168;speed+=(targetSpeed-speed)*(1-Math.exp(-dt*(event?5:3)));
 x+=dir*speed*dt;
 /* Leave a generous safety margin for rotated SVG, antlers and shadows. */
 var edgeMargin=Math.max(12,cw*.07);
@@ -3847,7 +3847,7 @@ x=dir===1?-cw-edgeMargin:w+edgeMargin;
 y=Math.max(35,Math.min(h-160,h*(.12+Math.random()*.65)));
 }
 var targetY=h*(.35+.13*Math.sin(t/6500+phase*.7)+.05*Math.sin(t/11000));
-if(!event&&!midTurn)y+=(targetY-y)*(1-Math.exp(-dt*.75));
+if(!event&&!midTurn&&!(dueIncident&&fullyVisible&&!clearOfCandles&&safeY!==null))y+=(targetY-y)*(1-Math.exp(-dt*.75));
 y=Math.max(25,Math.min(Math.max(25,h-cw*310/700-8),y));
 var tilt=event?0:9*Math.cos(t/3900+phase*.7);
 craft.querySelectorAll('.deer-legs,.santa-arm').forEach(el=>el.style.animationPlayState=event?'paused':'running');
