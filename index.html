@@ -3692,7 +3692,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 
 <style id="nordland-santa-realistic-style">
 #nordland-santa-sky{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:9000;contain:layout style;opacity:1}
-#nordland-santa-craft{position:absolute;width:min(340px,76vw);height:auto;overflow:visible;filter:drop-shadow(0 3px 5px #0017);will-change:transform}
+#nordland-santa-craft{position:absolute;width:min(460px,88vw);height:auto;overflow:visible;filter:drop-shadow(0 3px 5px #0017);will-change:transform}
 #nordland-santa-craft .deer-legs{transform-box:fill-box;transform-origin:50% 8%;animation:nordlandDeerGallop .34s ease-in-out infinite alternate}
 #nordland-santa-craft .deer-legs.alt{animation-delay:-.17s}
 #nordland-santa-craft .deer-leg-back{animation-direction:alternate-reverse;animation-delay:-.17s}
@@ -3770,7 +3770,7 @@ var sleigh=craft.querySelector('g[transform="translate(12 20)"]');
 var seated=prop('g',{},sleigh);Array.from(sleigh.children).filter(el=>el!==seated).slice(4,12).forEach(el=>seated.appendChild(el));
 var head=prop('g',{},seated);Array.from(seated.children).slice(1,6).forEach(el=>head.appendChild(el));
 var hand=actor.querySelector('.repair-arm');
-var model=document.createElement('canvas');model.width=700;model.height=310;model.style.cssText='position:absolute;width:min(340px,76vw);height:auto;pointer-events:none';sky.appendChild(model);var ctx=model.getContext('2d');var hitTargets=[],reaction=null,lastReaction=-1,reactionHistory={};
+var model=document.createElement('canvas');model.width=700;model.height=310;model.style.cssText='position:absolute;width:min(460px,88vw);height:auto;pointer-events:none';sky.appendChild(model);var ctx=model.getContext('2d');var hitTargets=[],reaction=null,lastReaction=-1,reactionHistory={};
 model.style.pointerEvents='none';
 document.addEventListener('click',function(e){if(model.style.display==='none')return;var rect=model.getBoundingClientRect(),px=(e.clientX-rect.left)*700/rect.width,py=(e.clientY-rect.top)*310/rect.height;var hits=hitTargets.filter(h=>Math.hypot(px-h.p[0],py-h.p[1])<h.r).sort((a,b)=>Math.hypot(px-a.p[0],py-a.p[1])-Math.hypot(px-b.p[0],py-b.p[1]));if(!hits.length)return;var h=hits[0],pool=Array.from({length:64},(_,i)=>i).filter(i=>!(reactionHistory[h.i]||[]).includes(i));if(!pool.length){reactionHistory[h.i]=[];pool=Array.from({length:64},(_,i)=>i)}var n=pool[Math.floor(Math.random()*pool.length)];(reactionHistory[h.i]||(reactionHistory[h.i]=[])).push(n);reaction={i:h.i,start:performance.now(),kind:n};e.preventDefault();e.stopImmediatePropagation();},true);
 function renderModel(yaw,t,stopped){if(!ctx)return;ctx.clearRect(0,0,700,310);var parts=[],co=Math.cos(yaw),si=Math.sin(yaw);hitTargets=[];var active=reaction&&t-reaction.start<1800?reaction:null;var k=active?active.kind:0,age=active?(t-active.start)/1800:0,env=Math.sin(Math.PI*Math.min(1,age)),wave=Math.sin(age*Math.PI*2*(1+k%8)),bounce=active?wave*env*(5+Math.floor(k/8)*3):0;
@@ -3829,8 +3829,8 @@ if(p>=1){if(e[3])pending.push(e[3]);deer.forEach((d,i)=>d.setAttribute('transfor
 }
 function tick(t){
 var dt=Math.max(0,Math.min((t-last)/1000,.10));last=t;
-var w=innerWidth,h=innerHeight,cw=Math.min(340,w*.76);
-var fullyVisible=x>=Math.max(8,cw*.05)&&x+cw<=w-Math.max(8,cw*.05);var wreath=document.querySelector("#adventHeader svg");var wr=wreath?wreath.getBoundingClientRect():null;var clearOfCandles=!wr||wr.bottom<=0||wr.top>=h||x+cw<wr.left-15||x>wr.right+15||y+cw*310/700<wr.top-20||y>wr.bottom+20;
+var w=innerWidth,h=innerHeight,cw=Math.min(460,w*.88);
+var fullyVisible=x>=Math.max(4,cw*.025)&&x+cw<=w-Math.max(4,cw*.025);var wreath=document.querySelector("#adventHeader svg");var wr=wreath?wreath.getBoundingClientRect():null;var clearOfCandles=!wr||wr.bottom<=0||wr.top>=h||x+cw<wr.left-15||x>wr.right+15||y+cw*310/700<wr.top-20||y>wr.bottom+20;
 if(!fullyVisible)visibleSince=0;else if(!visibleSince)visibleSince=t;
 if(!event&&!midTurn&&t>nextEvent&&fullyVisible&&clearOfCandles&&t-visibleSince>120&&Math.abs(x+cw/2-w/2)<Math.max(18,w*.12))begin(t);
 if(!event&&!midTurn&&fullyVisible&&clearOfCandles&&t>nextTurn&&turnedPhase!==phase&&Math.abs(x+cw/2-w/2)<w*.1){midTurn={start:t,dir:dir,x:x,y:y,radius:Math.min(155,w*.18,h*.21),vertical:y<h*.48?1:-1};turnedPhase=phase;}
@@ -3845,7 +3845,7 @@ y=Math.max(35,Math.min(h-160,h*(.12+Math.random()*.65)));
 }
 var targetY=h*(.35+.13*Math.sin(t/6500+phase*.7)+.05*Math.sin(t/11000));
 if(!event&&!midTurn)y+=(targetY-y)*(1-Math.exp(-dt*.75));
-y=Math.max(25,Math.min(h-135,y));
+y=Math.max(25,Math.min(Math.max(25,h-cw*310/700-8),y));
 var tilt=event?0:9*Math.cos(t/3900+phase*.7);
 craft.querySelectorAll('.deer-legs,.santa-arm').forEach(el=>el.style.animationPlayState=event?'paused':'running');
 if(event)animateEvent(t);
