@@ -1,6 +1,6 @@
 
 // Nordland-Schichtplan – automatisches Update der Programmdateien
-const CACHE_NAME = 'nordland-app-v11-lotto-bogen-59';
+const CACHE_NAME = 'nordland-app-v12-lotto-schieber-60';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', event => {
