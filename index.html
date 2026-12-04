@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-rhymes-only-65">
+<meta name="nordland-build" content="2026-12-04-rhymes-only-66">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3085,12 +3085,16 @@ else if(next&&iso(next.start)===date){kind='before'+next.code;label='Schicht ste
 else if(next&&iso(next.start)===iso(plus(now,1))){kind='last';label='Letzter freier Tag';}
 else{kind='free';label='Freier Tag';}
 const key=plan+'|'+kind+'|'+slot;if(key===lastKey)return;lastKey=key;
+let saved={};try{saved=JSON.parse(localStorage.getItem('nordlandRhymeSlotsV1')||'{}')||{};}catch(_){}
+if(typeof saved[key]==='string'){card.querySelector('.rhyme-text').textContent=saved[key];return;}
 let history=[];try{history=JSON.parse(localStorage.getItem('nordlandRhymeHistoryV1')||'[]');if(!Array.isArray(history))history=[];}catch(_){}
 const pool=pools[kind],choices=[];for(let i=0;i<pool.length;i++)for(let j=0;j<extras.length;j++)choices.push([i,j,kind+':'+i+':'+j]);
 let available=choices.filter(x=>!history.includes(x[2]));if(!available.length){history=history.filter(x=>!x.startsWith(kind+':'));available=choices;}
 const pick=available[Math.floor(Math.random()*available.length)];history.push(pick[2]);try{localStorage.setItem('nordlandRhymeHistoryV1',JSON.stringify(history.slice(-1800)));}catch(_){}
 
-card.querySelector('.rhyme-text').textContent=(pool[pick[0]]+'|'+extras[pick[1]]).replace('{other}',other?other.plan:'andere').split('|').join('\n');
+const verse=(pool[pick[0]]+'|'+extras[pick[1]]).replace('{other}',other?other.plan:'andere').split('|').join('\n');
+card.querySelector('.rhyme-text').textContent=verse;
+saved[key]=verse;try{localStorage.setItem('nordlandRhymeSlotsV1',JSON.stringify(Object.fromEntries(Object.entries(saved).slice(-256))));}catch(_){}
 }catch(e){console.warn('Schichthumor',e);}}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);
 })();
