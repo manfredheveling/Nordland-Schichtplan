@@ -261,6 +261,7 @@ body:has(#lottoFullscreen.active) #adventHeader .santa-flight{display:none!impor
 .lotto-classic-machine{width:min(850px,98%);margin:4px auto 12px;padding:12px 14px 15px;box-sizing:border-box;background:linear-gradient(135deg,#c4c6c7,#f7f7f3 18%,#a8aeb3 45%,#e6e9eb 70%,#8b939c);border:8px ridge #c4a661;border-radius:20px;box-shadow:0 12px 35px #000b;color:#1c2932;display:flex;flex-direction:column;align-items:center}
 .lotto-classic-top{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.lotto-classic-label{font-weight:950;letter-spacing:1px;font-size:clamp(12px,2.4vw,18px)}.lotto-classic-lamp{background:#28343a;color:#e6efbd;border:2px solid #fff8;border-radius:8px;padding:6px 9px;font-size:11px;font-weight:900}.lotto-classic-lamp.on{color:#fbe78b;text-shadow:0 0 8px #ffc400}
 .lotto-classic-machine .lotto-drum-wrap{width:min(58vw,370px,42vh);height:min(58vw,370px,42vh);min-width:220px;min-height:220px;margin:7px auto 0}.lotto-classic-machine .lotto-drum-glass{border:13px ridge #c8cbd0;background:radial-gradient(circle at 36% 28%,#fff9,#b6d4e15e 45%,#4d6a7c55 100%);box-shadow:inset 0 0 15px #172c4266,0 0 0 6px #8b9299,0 7px 15px #0006}.lotto-classic-machine .lotto-drum-balls{inset:11%}.lotto-classic-machine .lotto-drum-ball{width:clamp(20px,3.5vw,28px);height:clamp(20px,3.5vw,28px);font-size:clamp(9px,1.6vw,12px);background:radial-gradient(circle at 32% 23%,white 0 18%,#f5f4df 42%,#c9c7b5 78%,#8d8d7e 100%);border:1px solid #667;color:#18202b}.lotto-drum-hub{position:absolute;left:45%;top:45%;width:10%;height:10%;border-radius:50%;background:radial-gradient(circle,#f6f6f6,#79848c);border:3px solid #e2e2e2;display:grid;place-items:center;font-size:10px;font-weight:900;box-shadow:0 2px 7px #0007;pointer-events:none}.lotto-classic-neck{height:30px;width:16px;background:linear-gradient(90deg,#6d7a83,#fafafa,#77828a);border:2px solid #67727a}.lotto-classic-track{width:95%;height:68px;border:7px ridge #9ba4ab;border-radius:10px;background:linear-gradient(180deg,#b8d6e6a8,#fff9 48%,#8095a2aa);position:relative;overflow:hidden;box-shadow:inset 0 5px 9px #27384766}.lotto-classic-track-caption{position:absolute;top:4px;left:9px;font-size:10px;font-weight:900;color:#243a4d}.lotto-classic-runner{position:absolute;left:0;top:24px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 20%,white,#e8dfb2 60%,#9b8e5d);border:2px solid #fff;color:#152333;font-size:18px;font-weight:950;display:none;place-items:center;box-shadow:0 3px 8px #0008}.lotto-classic-base{font-size:11px;font-weight:950;letter-spacing:1.5px;margin-top:9px}.lotto-fs-chute{background:linear-gradient(#374955,#1c2932);border:5px ridge #b4b9c0}.lotto-fs-result{background:radial-gradient(circle at 30% 20%,#fff,#e8e4d1 55%,#a6a395);border:3px solid #d3d3d3;animation:lottoSettle .4s ease-out}@keyframes lottoSettle{from{transform:translateY(-28px) rotate(-90deg);opacity:.2}to{transform:translateY(0) rotate(0);opacity:1}}@media(max-width:600px){.lotto-classic-machine{padding:8px}.lotto-classic-track{height:55px}.lotto-classic-runner{top:17px}}
+.lotto-classic-spiral{position:absolute;inset:7%;width:86%;height:86%;z-index:4;overflow:visible;filter:drop-shadow(0 3px 3px #152b3a88);pointer-events:none;transform-origin:50% 50%}.lotto-drum-glass.spinning .lotto-classic-spiral{animation:lottoInnerSpin 1.45s linear infinite}.lotto-drum-glass.spinning.reverse .lotto-classic-spiral{animation-direction:reverse}@keyframes lottoInnerSpin{to{transform:rotate(360deg)}}.lotto-spiral-ball{position:absolute;z-index:6;width:29px;height:29px;border-radius:50%;display:none;place-items:center;background:radial-gradient(circle at 28% 24%,white,#e8e4d1 55%,#aaa18a);border:2px solid #f9f9f9;box-shadow:0 2px 8px #0008;color:#18212b;font-weight:950;font-size:12px;pointer-events:none}.lotto-drum-hub{z-index:5}.lotto-classic-machine .lotto-drum-ball{z-index:2}
 /* Lottozahlen-Zufallsgenerator */
 .lotto-nav{grid-column:span 1;justify-self:stretch;width:100%;background:linear-gradient(145deg,#075b32,#16a34a)!important;color:#fff!important;border-color:#f6c744!important;font-weight:950!important}
 .tabs button.random-nav{grid-column:span 1;width:100%;justify-self:stretch}
@@ -1627,7 +1628,7 @@ header,main{position:relative;z-index:1}
  <p class="lotto-fs-sub">Wie damals im Fernsehen: Die Kugeln werden gemischt, einzeln gezogen und anschließend kontrolliert.</p>
  <div class="lotto-classic-machine">
   <div class="lotto-classic-top"><div class="lotto-classic-label">LOTTO 6 AUS 49 · ZIEHUNGSMASCHINE</div><div class="lotto-classic-lamp" id="lottoLamp">● ZIEHUNG BEREIT</div></div>
-  <div class="lotto-drum-wrap"><div class="lotto-drum-glass" id="lottoDrumGlass"><div class="lotto-drum-balls" id="lottoDrumBalls"></div><div class="lotto-drum-hub">49</div></div></div>
+  <div class="lotto-drum-wrap"><div class="lotto-drum-glass" id="lottoDrumGlass"><div class="lotto-drum-balls" id="lottoDrumBalls"></div><svg class="lotto-classic-spiral" id="lottoClassicSpiral" viewBox="0 0 320 320" aria-hidden="true"><path id="lottoInnerSpiralPath" d="M160 160 C160 132 195 125 210 150 C234 194 181 231 139 209 C80 177 105 96 173 87 C252 77 280 170 229 232 C176 298 68 261 54 179 C39 88 127 38 208 65 C277 87 293 155 267 218" fill="none" stroke="#e5edf3" stroke-width="13" stroke-linecap="round"/><path d="M160 160 C160 132 195 125 210 150 C234 194 181 231 139 209 C80 177 105 96 173 87 C252 77 280 170 229 232 C176 298 68 261 54 179 C39 88 127 38 208 65 C277 87 293 155 267 218" fill="none" stroke="#728795" stroke-width="3" stroke-linecap="round"/></svg><div class="lotto-drum-hub">49</div><div class="lotto-spiral-ball" id="lottoSpiralBall"></div></div></div>
   <div class="lotto-classic-neck"></div>
   <div class="lotto-classic-track" id="lottoClassicTrack"><div class="lotto-classic-track-caption">KUGELAUSLAUF →</div><div class="lotto-classic-runner" id="lottoClassicRunner"></div></div>
   <div class="lotto-classic-base">NORDLAND · KLASSISCHE FERNSEHZIEHUNG</div>
@@ -3006,11 +3007,11 @@ $('lottoDraw').onclick=async()=>{
  if(lottoBusy)return;
  lottoBusy=true;
  const btn=$('lottoDraw'),ticketBalls=[...$('lottoBalls').children],superBall=$('lottoSuper'),stage=$('lottoStage'),copy=$('lottoCopy');
- const fs=$('lottoFullscreen'),drum=$('lottoDrumGlass'),drumBalls=$('lottoDrumBalls'),results=$('lottoFsResults'),status=$('lottoFsStatus'),fsSuper=$('lottoFsSuper'),runner=$('lottoClassicRunner'),lamp=$('lottoLamp');
+ const fs=$('lottoFullscreen'),drum=$('lottoDrumGlass'),drumBalls=$('lottoDrumBalls'),results=$('lottoFsResults'),status=$('lottoFsStatus'),fsSuper=$('lottoFsSuper'),runner=$('lottoClassicRunner'),lamp=$('lottoLamp'),spiralBall=$('lottoSpiralBall');
  btn.disabled=true;copy.disabled=true;lottoLast=null;btn.textContent='⏳ DIE ZIEHUNG LÄUFT …';
  ticketBalls.forEach(b=>{b.textContent='?';b.classList.remove('filled')});superBall.textContent='?';superBall.classList.remove('spinning');
  stage.innerHTML='<span class="lotto-mascot">📺🥁</span>Die große Fernseh-Lottoziehung startet …';
- results.innerHTML='';runner.style.display='none';lamp.textContent='● MISCHVORGANG';lamp.classList.add('on');fsSuper.style.display='none';fs.setAttribute('aria-hidden','false');fs.classList.add('active');document.body.classList.add('lotto-drawing-active');
+ results.innerHTML='';spiralBall.style.display='none';runner.style.display='none';lamp.textContent='● MISCHVORGANG';lamp.classList.add('on');fsSuper.style.display='none';fs.setAttribute('aria-hidden','false');fs.classList.add('active');document.body.classList.add('lotto-drawing-active');
  drumBalls.innerHTML='';
  drum.classList.add('spinning');
  for(let n=1;n<=49;n++){
@@ -3033,13 +3034,18 @@ $('lottoDraw').onclick=async()=>{
   status.textContent=['Die erste Kugel wird gesucht …','Die zweite Kugel rollt in die Auslaufrinne …','Jetzt wird es spannend – die dritte Kugel!','Die vierte Kugel wird herausgefischt …','Nur noch zwei Kugeln fehlen!','Die letzte der sechs Zahlen wird gezogen!'][i];
   await wait(1150);
   const picked=numbers[i],ball=drumBalls.querySelector(`[data-number="${picked}"]`);
-  if(ball)ball.style.visibility='hidden';lottoSound(880,.18);
+  if(ball)ball.style.visibility='hidden';drum.classList.remove('spinning');lottoSound(880,.18);
+  // Die gezogene Kugel läuft sichtbar über die innere Spirale bis zum äußeren Auslass.
+  const spiralPath=$('lottoInnerSpiralPath');spiralBall.textContent=String(picked);spiralBall.style.display='grid';
+  const spiralLength=spiralPath.getTotalLength(),spiralStart=performance.now();
+  await new Promise(resolve=>{function spiralFrame(now){const progress=Math.min(1,(now-spiralStart)/2100),point=spiralPath.getPointAtLength(spiralLength*progress);const svg=$('lottoClassicSpiral'),box=svg.getBoundingClientRect(),glass=drum.getBoundingClientRect();const px=box.left-glass.left+point.x*box.width/320-spiralBall.offsetWidth/2,py=box.top-glass.top+point.y*box.height/320-spiralBall.offsetHeight/2;spiralBall.style.left=px+'px';spiralBall.style.top=py+'px';if(progress<1)requestAnimationFrame(spiralFrame);else resolve()}requestAnimationFrame(spiralFrame)});
+  spiralBall.style.display='none';
   // Mechanischer Auslauf: Die gezogene Kugel rollt sichtbar von der Trommel in die Ablage.
   runner.textContent=String(picked);runner.style.display='grid';runner.style.transition='none';runner.style.left='0px';runner.style.transform='rotate(0deg)';
   await wait(50);const track=$('lottoClassicTrack');const distance=Math.max(0,track.clientWidth-runner.offsetWidth-16);
   runner.style.transition='left 1.65s cubic-bezier(.12,.62,.48,1),transform 1.65s linear';runner.style.left=distance+'px';runner.style.transform='rotate(720deg)';
   await wait(1750);runner.style.display='none';
-  drum.classList.remove('spinning');await wait(650);
+  await wait(350);
   const result=document.createElement('span');result.className='lotto-fs-result';result.textContent=picked;results.appendChild(result);
   ticketBalls[i].textContent=String(picked);ticketBalls[i].classList.add('filled');
   status.textContent=`🎱 Gezogene Kugel Nummer ${i+1}: ${picked}`;
