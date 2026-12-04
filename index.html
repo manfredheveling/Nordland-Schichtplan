@@ -1635,8 +1635,8 @@ header,main{position:relative;z-index:1}
     <div class="lotto-balls" id="lottoBalls"><div class="lotto-ball">?</div><div class="lotto-ball">?</div><div class="lotto-ball">?</div><div class="lotto-ball">?</div><div class="lotto-ball">?</div><div class="lotto-ball">?</div></div>
     <div class="lotto-super-wrap">SUPERZAHL <span class="lotto-super" id="lottoSuper">?</span></div>
    </div>
-   <div class="lotto-stage" id="lottoStage" aria-live="polite"><span class="lotto-mascot">🧝🍀</span>„Na los, Glück muss man schließlich herausfordern!“</div>
-   <button class="primary lotto-action" id="lottoDraw">🎱 LOTTO-SCHEIN AUSFÜLLEN!</button>
+   <div class="lotto-stage" id="lottoStage" aria-live="polite"><span class="lotto-mascot">🧝🍀</span>„Einmal tippen – sechs Zahlen und Superzahl werden gezogen!“</div>
+   <button class="primary lotto-action" id="lottoDraw">🎱 LOTTOZIEHUNG SOFORT STARTEN</button>
    <div class="actions" style="margin-top:12px"><button id="lottoCopy" disabled>📋 Zahlen kopieren</button></div>
    <div class="notice" style="margin-top:14px;border:1px dashed var(--border);background:var(--surface);text-align:center">
     <strong>🧝 Kleingedrucktes vom Glückskobold</strong><br>
@@ -3042,7 +3042,7 @@ $('lottoDraw').onclick=async()=>{
  lottoLast={numbers,superValue};
  status.textContent='🎉 Die Ziehung ist beendet! Der Glückskobold drückt alle Daumen!';
  stage.innerHTML='<span class="lotto-mascot">🎉🍀🥳</span>„Der Millionär von morgen? Vielleicht! Erstmal Schein sichern!“';
- copy.disabled=false;btn.disabled=false;btn.textContent='🔄 NOCHMAL GLÜCK VERSUCHEN';lottoBusy=false;
+ copy.disabled=false;btn.disabled=false;btn.textContent='🔄 NEUE LOTTOZIEHUNG STARTEN';lottoBusy=false;
 };
 $('lottoFsClose').onclick=()=>{$('lottoFullscreen').classList.remove('active');$('lottoFullscreen').setAttribute('aria-hidden','true');};
 
