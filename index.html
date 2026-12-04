@@ -227,6 +227,9 @@ dialog::backdrop{background:#06101dcc}.dialog-actions{display:flex;justify-conte
 /* Vollbild-Lotto-Trommel */
 #lottoFullscreen{position:fixed;inset:0;z-index:99999;display:none;overflow:auto;background:radial-gradient(ellipse at 50% 35%,#164f79 0,#071b31 68%,#020812 100%);color:#fff;padding:clamp(10px,2vw,26px);box-sizing:border-box}
 #lottoFullscreen.active{display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+/* Während der Lottoziehung bleibt das Weihnachtsgespann vollständig unsichtbar. */
+body.lotto-drawing-active #nordland-santa-sky,body:has(#lottoFullscreen.active) #nordland-santa-sky{display:none!important}
+body:has(#lottoFullscreen.active) #adventHeader .santa-flight{display:none!important}
 .lotto-fs-head{width:min(1100px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 auto 8px}
 .lotto-fs-head h2{margin:0;color:#ffe58a;text-align:center;font-size:clamp(19px,3vw,30px);text-shadow:0 2px 8px #000}
 .lotto-fs-close{background:#fff!important;color:#123!important;border:2px solid #e8c75a!important;border-radius:12px;padding:9px 13px;font-weight:900}
@@ -2996,7 +2999,7 @@ $('lottoDraw').onclick=async()=>{
  btn.disabled=true;copy.disabled=true;lottoLast=null;btn.textContent='⏳ DIE ZIEHUNG LÄUFT …';
  ticketBalls.forEach(b=>{b.textContent='?';b.classList.remove('filled')});superBall.textContent='?';superBall.classList.remove('spinning');
  stage.innerHTML='<span class="lotto-mascot">📺🥁</span>Die große Fernseh-Lottoziehung startet …';
- results.innerHTML='';fsSuper.style.display='none';fs.setAttribute('aria-hidden','false');fs.classList.add('active');
+ results.innerHTML='';fsSuper.style.display='none';fs.setAttribute('aria-hidden','false');fs.classList.add('active');document.body.classList.add('lotto-drawing-active');
  drumBalls.innerHTML='';
  drum.classList.add('spinning');
  for(let n=1;n<=49;n++){
@@ -3046,7 +3049,7 @@ $('lottoDraw').onclick=async()=>{
  stage.innerHTML='<span class="lotto-mascot">🎉🍀🥳</span>„Fertig gezogen! Die Zahlen kannst du jetzt übernehmen.“';
  copy.disabled=false;btn.disabled=false;btn.textContent='🔄 NEUE LOTTOZIEHUNG STARTEN';lottoBusy=false;
 };
-$('lottoFsClose').onclick=()=>{$('lottoFullscreen').classList.remove('active');$('lottoFullscreen').setAttribute('aria-hidden','true');};
+$('lottoFsClose').onclick=()=>{document.body.classList.remove('lotto-drawing-active');$('lottoFullscreen').classList.remove('active');$('lottoFullscreen').setAttribute('aria-hidden','true');};
 
 $('lottoCopy').onclick=async()=>{if(!lottoLast)return;const value='Nordland-Lotto: '+lottoLast.numbers.join(', ')+' | Superzahl: '+lottoLast.superValue;try{await navigator.clipboard.writeText(value);$('lottoStage').insertAdjacentHTML('beforeend','<br><strong>📋 Zahlen wurden kopiert!</strong>')}catch(e){alert(value)}};
 
