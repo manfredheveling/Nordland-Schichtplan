@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-lotto-rotation-62">
+<meta name="nordland-build" content="2026-12-04-remove-world-lotto-63">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -1360,7 +1360,6 @@ header,main{position:relative;z-index:1}
     <div class="shift-status-item current"><span>Wer arbeitet momentan?</span><strong id="shiftStatusCurrent">–</strong><small id="shiftStatusHandover" class="shift-status-handover" aria-live="polite"></small></div>
     <div class="shift-status-item"><span>Wer kommt nach uns?</span><strong id="shiftStatusNext">–</strong></div>
    </div>
-   <div class="world-entry-cta"><button type="button" class="primary" data-open-world>🌍 Erlebniswelt entdecken <span aria-hidden="true">➜</span></button><span>Wische auf der Schichtübersicht nach links, um Seite 2 zu öffnen.</span></div>
    <div class="calendar-layout"><div class="month-side" aria-hidden="true"><div class="month-picker" id="monthPicker"></div></div><div class="days-side"><h3 class="title shift-plan-heading" id="shiftPlanHeading">C-Schicht</h3><p class="hint">F = Früh · S = Spät · N = Nacht · 🙂 = Frei. Lange drücken (2 Sekunden) und über die Tage ziehen, um einen Zeitraum zu markieren.</p><div id="monthDayList" class="day-list compact"></div></div></div>
   </div>
   <div class="card" id="weatherCard">
@@ -1405,7 +1404,6 @@ header,main{position:relative;z-index:1}
  </div>
  <nav class="tabs" aria-label="Hauptbereiche">
   <button class="active" data-tab="calendar"><span style="display:block;font-size:25px;margin-bottom:5px">▦</span>Schichtkalender</button>
-  <button data-tab="world"><span style="display:block;font-size:25px;margin-bottom:5px">🌍</span>3D-Erlebniswelt (demnächst verfügbar)</button>
   <button data-tab="leave"><span style="display:block;font-size:25px;margin-bottom:5px">🏖️</span>Urlaubsplaner</button>
   <button data-tab="day"><span style="display:block;font-size:25px;margin-bottom:5px">☷</span>Terminübersicht</button>
   <button data-tab="year"><span style="display:block;font-size:25px;margin-bottom:5px">▤</span>Jahresübersicht</button>
@@ -1414,106 +1412,10 @@ header,main{position:relative;z-index:1}
   <button data-tab="tasks"><span style="display:block;font-size:25px;margin-bottom:5px">☑</span>Aufgaben &amp; Notizen</button>
   <button class="birthday-nav" data-tab="birthdays"><span style="display:block;font-size:25px;margin-bottom:5px">🎂</span>Geburtstagskalender</button>
   <button class="random-nav" data-tab="random" aria-label="Knobelbecher öffnen" title="Knobelbecher öffnen"><svg class="knobelbecher-icon" viewBox="0 0 120 92" role="img" aria-label="Abbildung eines Knobelbechers mit zwei Würfeln" style="display:block;width:100%;max-width:190px;height:72px;margin:0 auto"><defs><linearGradient id="cupLeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8d5634"/><stop offset=".55" stop-color="#4b2819"/><stop offset="1" stop-color="#24130e"/></linearGradient><linearGradient id="cupRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6a46b"/><stop offset="1" stop-color="#754321"/></linearGradient></defs><ellipse cx="59" cy="80" rx="43" ry="7" fill="#000" opacity=".18"/><path d="M24 22 Q60 10 96 22 L87 70 Q60 84 33 70 Z" fill="url(#cupLeather)" stroke="#2a170f" stroke-width="3"/><ellipse cx="60" cy="22" rx="36" ry="11" fill="url(#cupRim)" stroke="#3b2115" stroke-width="3"/><ellipse cx="60" cy="22" rx="28" ry="6" fill="#1d120d"/><path d="M34 37 Q60 48 86 37" fill="none" stroke="#d6a46b" stroke-width="2" opacity=".55"/><g transform="translate(4 1) rotate(-13 26 19)"><rect x="10" y="3" width="30" height="30" rx="6" fill="#fff" stroke="#aab3c0" stroke-width="2"/><g fill="#202631"><circle cx="18" cy="11" r="3"/><circle cx="32" cy="25" r="3"/><circle cx="25" cy="18" r="3"/></g></g><g transform="translate(73 2) rotate(12 16 17)"><rect x="2" y="2" width="29" height="29" rx="6" fill="#fff" stroke="#aab3c0" stroke-width="2"/><g fill="#202631"><circle cx="9" cy="9" r="2.7"/><circle cx="24" cy="9" r="2.7"/><circle cx="9" cy="24" r="2.7"/><circle cx="24" cy="24" r="2.7"/></g></g></svg></button>
-  <button class="lotto-nav" data-tab="lotto" aria-label="Lottozahlen-Zufallsgenerator öffnen"><span style="display:block;font-size:35px;margin-bottom:4px">🍀🎱</span>Lottozahlen-<br>Zufallsgenerator</button>
   <button class="reminder-nav" data-tab="reminders" id="reminderNav"><span style="display:block;font-size:27px;margin-bottom:4px">🔔</span>WICHTIGE ERINNERUNGEN <span id="reminderNavCount" class="reminder-count">0</span><small style="display:block;font-size:11px;font-weight:700;margin-top:3px">Fällige Erinnerungen ansehen</small></button>
   <button class="share-nav" type="button" data-action="share"><span style="display:block;font-size:25px;margin-bottom:5px">↗</span>Daten teilen</button>
 
  </nav>
- <section id="world" class="hidden">
-  <div class="world-back-row"><button type="button" data-open-calendar>← Zurück zum Schichtkalender</button><span>Seite 2 · Erlebniswelt</span></div>
-  <div class="card">
-   <div class="row" style="align-items:flex-start;flex-wrap:wrap"><div><h2 class="title">🌍 Erlebniswelt entdecken</h2><p class="sub">Eine eigene Erlebnis-Seite – unabhängig vom aktuellen Wetter auf der Kalenderseite.</p></div><span class="pill" id="worldSeasonLabel">Jahreszeit wird erkannt …</span></div>
-   <div class="world-place-picker"><button type="button" class="active" data-world-place="nature">🌲 Naturwelt</button><button type="button" data-world-place="sauna">♨️ Sauna &amp; Wellness</button><button type="button" data-world-place="lake">🏞️ FKK-Badesee</button><button type="button" data-world-place="zoo">🦁 Tierpark &amp; Zoo</button><button type="button" data-world-place="amusement">🎢 Großer Freizeitpark</button></div>
-   
-  <dialog id="worldAdultGate" aria-labelledby="worldAdultGateTitle">
-   <h3 id="worldAdultGateTitle" class="title">🔒 Erwachsenenbereich</h3>
-   <p id="worldAdultGateText">Dieser Bereich ist ausschließlich für Erwachsene ab 18 Jahren bestimmt. Wenn du jünger bist, wähle bitte „Zurück“.</p>
-   <div class="dialog-actions"><button type="button" id="worldAdultGateCancel">Zurück</button><button type="button" class="primary" id="worldAdultGateConfirm">Weiter</button></div>
-  </dialog>
-  <div class="world-season-picker"><button type="button" data-world-season="auto" class="active">Automatisch</button><button type="button" data-world-season="winter">❄️ Winter</button><button type="button" data-world-season="spring">🌷 Frühling</button><button type="button" data-world-season="summer">☀️ Sommer</button><button type="button" data-world-season="autumn">🍂 Herbst</button></div>
-   <p class="hint" id="worldSeasonHint">Die Erlebniswelt richtet sich automatisch nach der Jahreszeit – nicht nach dem aktuellen Wetter.</p>
-  </div>
-  <div class="card">
-   <div class="world-scene-wrap"><div id="worldExperience" class="world-scene" data-world-season="winter" data-world-place="nature" role="img" aria-label="Räumliche Landschaftsvorschau">
-    <div class="world-sky"></div><div class="world-sun"></div><div class="world-mountains"></div><div class="world-cloud cloud-one"></div><div class="world-cloud cloud-two"></div><div class="world-hill hill-back"></div><div class="world-hill hill-front"></div><div class="world-forest"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="world-path"></div><div class="world-water"></div>
-    <div class="world-area-expansions" aria-hidden="true">
-     <div class="area-waterpark"><i class="water-slide"></i><i class="splash-pool"></i><i class="pool-lane"></i><i class="pool-lane"></i></div>
-     <div class="area-zoo"><i class="zoo-aviary"></i><i class="zoo-rock"></i><i class="zoo-pond"></i><i class="zoo-sign"></i></div>
-     <div class="area-amusement"><i class="park-food-hall"></i><i class="park-ferris"></i><i class="park-flowerbed"></i></div>
-     <div class="area-sauna"><i class="sauna-terrace"></i><i class="sauna-plunge"></i><i class="sauna-rest-hut"></i></div>
-     <div class="area-nature"><i class="nature-playground"></i><i class="nature-picnic-table"></i><i class="nature-signpost"></i></div>
-     <div class="area-fkk"><i class="fkk-shade-pergola"></i><i class="fkk-rinse-station"></i><i class="fkk-bird bird-one">🕊️</i><i class="fkk-bird bird-two">🕊️</i></div>
-    </div><div class="world-shore"></div><div class="world-pier"><i></i><i></i><i></i><i></i></div><div class="world-lakeside-lawn"></div><div class="world-beach-umbrella"><i></i></div><div class="world-bench"><i></i><i></i></div><div class="world-fkk-cove"><div class="fkk-sand"></div><div class="fkk-screen"></div><div class="fkk-sign">FKK-Bereich</div><div class="fkk-lounger fkk-lounger-one"></div><div class="fkk-lounger fkk-lounger-two"></div><div class="fkk-path"></div><div class="fkk-towel towel-one"></div><div class="fkk-towel towel-two"></div><div class="fkk-towel towel-three"></div><div class="fkk-outdoor-shower" aria-hidden="true"><i></i><b></b></div><div class="fkk-bench" aria-hidden="true"><i></i><b></b></div><div class="fkk-reeds reeds-one" aria-hidden="true"><i></i><i></i><i></i></div><div class="fkk-reeds reeds-two" aria-hidden="true"><i></i><i></i><i></i></div><div class="fkk-stones stones-one" aria-hidden="true"></div><div class="fkk-stones stones-two" aria-hidden="true"></div><div class="fkk-parasol parasol-one" aria-hidden="true"></div><div class="fkk-parasol parasol-two" aria-hidden="true"></div><div class="fkk-beachbag bag-one" aria-hidden="true"></div><div class="fkk-beachbag bag-two" aria-hidden="true"></div><div class="fkk-explorer" aria-label="Dein Standort"><i></i><b></b></div><div class="fkk-destination-marker" aria-hidden="true"></div><div class="fkk-visitor fkk-visitor-walk" aria-hidden="true"><i></i></div><div class="fkk-visitor fkk-visitor-rest" aria-hidden="true"><i></i></div><div class="fkk-visitor fkk-visitor-water" aria-hidden="true"><i></i></div><div class="fkk-bather female bather-a" aria-hidden="true"></div><div class="fkk-bather male bather-b" aria-hidden="true"></div><div class="fkk-bather female bather-c" aria-hidden="true"></div><div class="fkk-bather male bather-d" aria-hidden="true"></div><div class="fkk-bather female bather-e" aria-hidden="true"></div><div class="fkk-bather male bather-f" aria-hidden="true"></div><div class="fkk-bather female bather-g" aria-hidden="true"></div><div class="fkk-bather male bather-h" aria-hidden="true"></div><div class="fkk-bather female crowd-1" aria-hidden="true"></div><div class="fkk-bather male crowd-2" aria-hidden="true"></div><div class="fkk-bather female crowd-3" aria-hidden="true"></div><div class="fkk-bather male crowd-4" aria-hidden="true"></div><div class="fkk-bather female crowd-5" aria-hidden="true"></div><div class="fkk-bather male crowd-6" aria-hidden="true"></div><div class="fkk-bather female crowd-7" aria-hidden="true"></div><div class="fkk-bather male crowd-8" aria-hidden="true"></div><div class="fkk-bather female crowd-9" aria-hidden="true"></div><div class="fkk-bather male crowd-10" aria-hidden="true"></div><div class="fkk-bather female crowd-11" aria-hidden="true"></div><div class="fkk-bather male crowd-12" aria-hidden="true"></div><div class="fkk-bather female crowd-13" aria-hidden="true"></div><div class="fkk-bather male crowd-14" aria-hidden="true"></div><div class="fkk-bather female crowd-15" aria-hidden="true"></div><div class="fkk-bather male crowd-16" aria-hidden="true"></div><div class="fkk-bather female crowd-17" aria-hidden="true"></div><div class="fkk-bather male crowd-18" aria-hidden="true"></div><div class="fkk-bather female crowd-19" aria-hidden="true"></div><div class="fkk-bather male crowd-20" aria-hidden="true"></div><div class="fkk-bather female crowd-21" aria-hidden="true"></div><div class="fkk-bather male crowd-22" aria-hidden="true"></div><div class="fkk-bather female crowd-23" aria-hidden="true"></div><div class="fkk-bather male crowd-24" aria-hidden="true"></div><div class="fkk-bather female crowd-25" aria-hidden="true"></div><div class="fkk-bather male crowd-26" aria-hidden="true"></div><div class="fkk-bather female crowd-27" aria-hidden="true"></div><div class="fkk-bather male crowd-28" aria-hidden="true"></div><div class="fkk-bather female crowd-29" aria-hidden="true"></div><div class="fkk-bather male crowd-30" aria-hidden="true"></div><div class="fkk-bather female crowd-31" aria-hidden="true"></div><div class="fkk-bather male crowd-32" aria-hidden="true"></div><div class="fkk-bather female crowd-33" aria-hidden="true"></div><div class="fkk-bather male crowd-34" aria-hidden="true"></div><div class="fkk-bather female crowd-35" aria-hidden="true"></div><div class="fkk-bather male crowd-36" aria-hidden="true"></div><div class="fkk-bather female crowd-37" aria-hidden="true"></div><div class="fkk-bather male crowd-38" aria-hidden="true"></div><div class="fkk-bather female crowd-39" aria-hidden="true"></div><div class="fkk-bather male crowd-40" aria-hidden="true"></div><div class="fkk-bather female crowd-41" aria-hidden="true"></div><div class="fkk-bather male crowd-42" aria-hidden="true"></div><div class="fkk-bather female crowd-43" aria-hidden="true"></div><div class="fkk-bather male crowd-44" aria-hidden="true"></div><div class="fkk-bather female crowd-45" aria-hidden="true"></div><div class="fkk-bather male crowd-46" aria-hidden="true"></div><div class="fkk-bather female crowd-47" aria-hidden="true"></div><div class="fkk-bather male crowd-48" aria-hidden="true"></div><div class="fkk-swim-ripple ripple-a" aria-hidden="true"></div><div class="fkk-swim-ripple ripple-b" aria-hidden="true"></div><div class="fkk-swimmer swimmer-one" aria-hidden="true"></div><div class="fkk-swimmer swimmer-two" aria-hidden="true"></div><div class="fkk-swimmer swimmer-three" aria-hidden="true"></div></div><div class="world-changing-hut"><i></i></div><div class="world-lake-shower"><i></i></div><div class="world-lake-sign">Badebereich</div><div class="world-water-entry"></div><div class="world-nature-life" aria-hidden="true"><i class="world-bird bird-one"></i><i class="world-bird bird-two"></i><i class="world-butterfly butterfly-one"></i><i class="world-butterfly butterfly-two"></i><i class="world-reed reed-one"></i><i class="world-reed reed-two"></i><i class="world-ripple ripple-one"></i><i class="world-ripple ripple-two"></i><i class="world-leaf leaf-one"></i><i class="world-leaf leaf-two"></i><i class="world-duck duck-one"></i><i class="world-duck duck-two"></i><i class="world-duck duck-three"></i><i class="world-fish fish-one"></i><i class="world-fish fish-two"></i><i class="world-rabbit"></i><i class="world-squirrel"></i></div><div class="world-family-crowd" aria-hidden="true">
-<i class="family-person child child-1"></i><i class="family-person child child-2"></i><i class="family-person child child-3"></i><i class="family-person child child-4"></i><i class="family-person child child-5"></i><i class="family-person child child-6"></i><i class="family-person child child-7"></i><i class="family-person child child-8"></i>
-<i class="family-person teen teen-1"></i><i class="family-person teen teen-2"></i>
-<i class="family-person adult adult-1"></i><i class="family-person adult adult-2"></i><i class="family-person adult adult-3"></i><i class="family-person adult adult-4"></i><i class="family-person adult adult-5"></i><i class="family-person adult adult-6"></i><i class="family-person adult adult-7"></i><i class="family-person adult adult-8"></i>
-</div><div class="world-family-activities" aria-hidden="true"><i class="family-ball"></i><i class="family-kite"><b></b></i><i class="family-picnic"></i><i class="family-frisbee"></i></div><div class="world-sauna"></div><div class="world-sauna-window"></div><div class="world-sauna-steam"></div><div class="world-sauna-sign"></div><div class="world-sauna-terrace"></div><div class="world-sauna-shower"></div><div class="world-sauna-lounger lounger-one"></div><div class="world-sauna-lounger lounger-two"></div><div class="world-sauna-cool-pool"></div><div class="world-visitor visitor-one"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-visitor visitor-two"><i class="visitor-arm arm-left"></i><i class="visitor-arm arm-right"></i><i class="visitor-leg leg-left"></i><i class="visitor-leg leg-right"></i></div><div class="world-towel-show" aria-hidden="true"><i></i><i></i></div><div class="world-interior-room" id="worldInteriorRoom" aria-hidden="true"><div class="world-interior-backdrop"></div><div class="world-interior-window"></div><div class="world-interior-furniture"></div><div class="world-interior-prop"></div><div class="world-interior-actions" aria-label="Gegenstände im Innenraum"><button type="button" data-interior-action="window">Aussicht ansehen</button><button type="button" data-interior-action="seat">Sitzplatz ansehen</button><button type="button" data-interior-action="detail">Raumdetail ansehen</button><button type="button" id="worldInteriorLight" aria-pressed="false">💡 Licht einschalten</button></div><div class="world-interior-copy"><strong id="worldInteriorTitle">Innenraum</strong><span id="worldInteriorSubtitle">Ein geschützter Aufenthaltsraum</span></div></div><div class="world-scene-caption"><strong id="worldSceneTitle">Winterliche Naturwelt</strong><span id="worldSceneSubtitle">Ein ruhiger Weg durch die Landschaft</span></div>
-   </div></div>
-   <div class="world-fkk-controls"><button type="button" id="worldEnterFkk" class="hidden">FKK-Bereich betreten</button><button type="button" id="worldExitFkk" class="hidden">Zurück zum allgemeinen Seeufer</button><div id="worldFkkDestinations" class="world-fkk-destinations hidden" aria-label="Ziele in der FKK-Bucht"><strong>Wohin möchtest du gehen?</strong><button type="button" data-fkk-destination="path">Rundweg</button><button type="button" data-fkk-destination="lawn">Liegewiese</button><button type="button" data-fkk-destination="shore">Sandbucht</button><button type="button" data-fkk-destination="water">Wassereinstieg</button><button type="button" data-fkk-destination="rest">Ruheplatz</button></div></div>
-   <div class="world-move-controls"><button type="button" data-world-move="forward" aria-label="Vorwärts">▲</button><button type="button" data-world-move="left" aria-label="Nach links">◀</button><button type="button" data-world-move="back" aria-label="Zurück">▼</button><button type="button" data-world-move="right" aria-label="Nach rechts">▶</button><button type="button" data-world-move="reset">Blick zurücksetzen</button></div>
-   <p class="hint">Mit den Pfeilen oder durch Ziehen in der Landschaft kannst du deinen Blick verändern.</p>
-   <div class="world-explore-tools" aria-label="Freie Erkundung">
-    <div class="field"><label for="worldExploreDestination">Wohin möchtest du gehen?</label><select id="worldExploreDestination"><option value="1">Eingang / Hauptweg</option><option value="2">Lichtung / Seitenweg</option><option value="3">Rastplatz</option><option value="4">Waldweg</option><option value="5">Aussichtspunkt</option><option value="6">Ruhebereich</option></select></div>
-    <button type="button" class="primary" id="worldExploreGo">🚶 Weg gehen</button>
-    <button type="button" id="worldExploreDoor">🚪 Gebäude betreten</button>
-    <button type="button" id="worldExploreExit" class="hidden">↩ Gebäude verlassen</button>
-    <button type="button" id="worldExploreNight">🌙 Nacht ansehen</button>
-   </div>
-   <p class="hint world-explore-note" id="worldExploreStatus" aria-live="polite">Wische oder ziehe direkt in der Landschaft: links/rechts für verbundene Wege, nach oben/unten für Abzweigungen. Die Bereiche gehen ohne Menü ineinander über.</p>
-
-   <div class="world-discovery card" aria-live="polite">
-    <h3 class="title" style="font-size:17px">🧭 Was möchtest du entdecken?</h3>
-    <div class="world-discovery-stops">
-     <button type="button" data-world-stop="1" class="active">① Eingang</button>
-     <button type="button" data-world-stop="2">② Umkleide</button>
-     <button type="button" data-world-stop="3">③ Dusche &amp; Fußbad</button>
-     <button type="button" data-world-stop="4">④ Saunavorraum</button>
-     <button type="button" data-world-stop="5">⑤ Aufgussraum</button>
-     <button type="button" data-world-stop="6">⑥ Abkühlung &amp; Ruhe</button>
-    </div>
-    <p id="worldDiscoveryText">Du stehst am Eingang der Landschaft. Von hier aus kannst du die Umgebung überblicken.</p>
-    <section class="world-activity-box" aria-label="Aktivitäten in der Erlebniswelt">
-     <h4>✨ Was möchtest du hier unternehmen?</h4>
-     <div class="world-activity-buttons">
-      <button type="button" data-world-activity="0" aria-pressed="false">Aktivität 1</button>
-      <button type="button" data-world-activity="1" aria-pressed="false">Aktivität 2</button>
-      <button type="button" data-world-activity="2" aria-pressed="false">Aktivität 3</button>
-      <button type="button" data-world-activity="3" aria-pressed="false">Aktivität 4</button>
-     </div>
-     <p id="worldActivityStatus" class="world-activity-status" aria-live="polite">Wähle eine Aktivität, um mehr über diesen Bereich zu erfahren.</p>
-    </section>
-   <div id="worldZooPanel" class="world-special-panel hidden" aria-live="polite"><h3 class="title" style="font-size:17px">🦁 Tierpark &amp; Zoo entdecken</h3><p class="hint">Wähle die Tierwelt über die sechs Stationen. Die Tiere werden als animierte Szenen dargestellt.</p><div class="world-zoo-creatures"><span>🦒</span><span>🦓</span><span>🦁</span><span>🐘</span><span>🦩</span><span>🐧</span></div><p class="hint">Geplant sind großzügige Gehege, Rückzugsbereiche, Wasserflächen, Volieren und Rundwege.</p></div>
-   <div id="worldParkPanel" class="world-special-panel hidden" aria-live="polite"><h3 class="title" style="font-size:17px">🎢 Fahrgeschäft auswählen und mitfahren</h3><p class="hint">Wähle eine Attraktion und starte deine animierte Mitfahrt direkt in der Erlebniswelt.</p><div class="field"><label for="worldRideSelect">Dein Fahrgeschäft</label><select id="worldRideSelect"><option value="coaster">🎢 Achterbahn</option><option value="wheel">🎡 Riesenrad</option><option value="flume">🛶 Wildwasserbahn</option><option value="carousel">🎠 Karussell</option></select></div><div class="world-ride-status" id="worldRideStatus" aria-live="polite">Noch nicht eingestiegen – wähle eine Attraktion und starte die Fahrt.</div><div class="actions"><button type="button" class="primary" id="worldRideStart">▶ Einsteigen &amp; Start</button><button type="button" id="worldRidePause" disabled>Ⅱ Pause</button><button type="button" id="worldRideStop" disabled>■ Aussteigen</button></div><p class="hint">Die Mitfahrt ist eine lokale animierte Vorschau, noch keine echte VR- oder physikalische 3D-Fahrt.</p></div>
-   </div>
-  </div>
-
-  <div class="card world-sauna-event hidden" id="worldSaunaEvent">
-   <h3 class="title" style="font-size:18px">♨️ Saunabesuch planen</h3>
-   <p class="hint">Alltäglicher Saunabesuch und besondere Veranstaltungen sind bewusst getrennt. Dies ist eine animierte Ablauf-Vorschau, noch keine echte 3D-Simulation.</p>
-   <div class="field"><label for="worldVisitMode">Was möchtest du erleben?</label><select id="worldVisitMode">
-    <option value="normal">Normaler Saunabesuch – mit gelegentlichem klassischem Aufguss</option>
-    <option value="event">Besonderes Event – Show- oder Themenaufguss</option>
-   </select></div>
-   <div class="field hidden" id="worldSpecialEventField"><label for="worldAufgussType">Besonderes Event auswählen</label><select id="worldAufgussType">
-    <option value="show">Show-Aufguss – Musik &amp; Wedelchoreografie</option><option value="fire">Eis und Feuer – Themenaufguss</option><option value="orient">Orientalische Nacht</option><option value="viking">Wikinger-Aufguss</option><option value="comedy">Comedy-Aufguss</option><option value="longnight">Lange Saunanacht – Abendprogramm</option><option value="banja">Russisches Banja-Ritual – Wenik &amp; Dampf</option>
-   </select></div>
-   <div class="world-event-stage" aria-live="polite"><strong id="worldAufgussStageTitle">Bereit für den Aufguss</strong><p id="worldAufgussStageText">Die Gäste nehmen Platz. Starte die Vorführung, um den Ablauf Schritt für Schritt zu erleben.</p><div class="world-event-progress"><span id="worldAufgussProgress"></span></div><small id="worldAufgussStep">Noch nicht gestartet</small></div>
-   <div class="actions"><button class="primary" type="button" id="worldAufgussStart">▶ Start</button><button type="button" id="worldAufgussPause" disabled>Ⅱ Pause</button><button type="button" id="worldAufgussStop" disabled>■ Stopp</button></div>
-   <p class="hint">Mit Musik- und Lichtshow, Duftwechseln, Handtuch-Akrobatik mit Achterfiguren und Drehungen, kräftigen Wedelrunden, kontrolliertem Eis-Moment auf den heißen Steinen, großem Finale, Abkühlung und Ruhephase. Eis wird niemals in Richtung Gäste geworfen; offenes Feuer gibt es nicht.</p>
-  </div>
-  <div class="card world-cabin-panel hidden" id="worldCabinPanel">
-   <h3 class="title" style="font-size:18px">🏡 Saunakabinen entdecken</h3>
-   <p class="hint">Wähle einen Kabinentyp. Die Vorschau zeigt die jeweilige Atmosphäre und erklärt die Unterschiede.</p>
-   <div class="field"><label for="worldSaunaCabin">Kabine auswählen</label><select id="worldSaunaCabin">
-    <option value="finnish">Finnische Sauna – heiß und trocken</option>
-    <option value="sanarium">Sanarium – mildes Klima</option>
-    <option value="steam">Dampfbad – warm und sehr feucht</option>
-    <option value="show">Show-Aufgussraum – Musik und Licht</option>
-   </select></div>
-   <div class="world-cabin-info" aria-live="polite"><strong id="worldCabinTitle">Finnische Sauna</strong><p id="worldCabinDescription">Ein klassischer heißer Saunaraum mit Holzverkleidung, mehreren Sitzebenen und einem Ofen mit heißen Steinen.</p></div>
-  </div>
-  <div class="notice"><strong>Ausbaustand:</strong> Dies ist die erste leichte, offlinefähige räumliche Grundlage. Eine vollständig begehbare 3D-Welt mit frei beweglicher Kamera, Figuren, Tieren und realistischen Abläufen ist damit noch nicht fertig. Sie wird schrittweise ergänzt und auf älteren Android-Geräten geprüft.</div>
- </section>
  <section id="admin" class="hidden">
   <div class="card">
    <div class="row"><h2 class="title">🔐 Admin-Bereich</h2><button type="button" id="adminExitBtn">Schließen</button></div>
@@ -1667,43 +1569,6 @@ header,main{position:relative;z-index:1}
   </div>
  </section>
 
-<div id="lottoFullscreen" aria-hidden="true">
- <div class="lotto-fs-head"><span style="font-size:30px">🍀</span><h2>📺 LOTTOZAHLEN – DIE KLASSISCHE ZIEHUNG 📺</h2><button class="lotto-fs-close" id="lottoFsClose">✕ Zurück</button></div>
- <p class="lotto-fs-sub">Wie damals im Fernsehen: Die Kugeln werden gemischt, einzeln gezogen und anschließend kontrolliert.</p>
- <div class="lotto-classic-machine">
-  <div class="lotto-classic-top"><div class="lotto-classic-label">LOTTO 6 AUS 49 · VOLLE UMDREHUNGEN · VERSION 62</div><div class="lotto-classic-lamp" id="lottoLamp">● ZIEHUNG BEREIT</div></div>
-  <div class="lotto-drum-wrap"><div class="lotto-drum-glass" id="lottoDrumGlass"><div class="lotto-drum-balls" id="lottoDrumBalls"></div><svg class="lotto-classic-spiral" id="lottoClassicSpiral" viewBox="0 0 320 320" aria-hidden="true"><defs><linearGradient id="lottoRailMetal" x2="0" y2="1"><stop stop-color="#ffffff"/><stop offset=".48" stop-color="#9babb4"/><stop offset="1" stop-color="#52646f"/></linearGradient></defs><path id="lottoInnerSpiralPath" d="M160 320 C86 276 96 209 160 158" fill="none" stroke="transparent" stroke-width="18"/><path d="M160 320 C86 276 96 209 160 158" fill="none" stroke="#233e50" stroke-opacity=".5" stroke-width="24" stroke-linecap="round"/><path d="M160 320 C86 276 96 209 160 158" fill="none" stroke="url(#lottoRailMetal)" stroke-width="4" stroke-linecap="round" transform="translate(0 -8)"/><path d="M160 320 C86 276 96 209 160 158" fill="none" stroke="url(#lottoRailMetal)" stroke-width="4" stroke-linecap="round" transform="translate(0 8)"/><g id="lottoRailRungs"></g></svg><div class="lotto-drum-hub">49</div><div class="lotto-spiral-ball" id="lottoSpiralBall"></div></div></div>
-  <div class="lotto-classic-neck"></div>
-  <div class="lotto-classic-track" id="lottoClassicTrack"><div class="lotto-classic-track-caption">KUGELAUSLAUF →</div><div class="lotto-classic-runner" id="lottoClassicRunner"></div></div>
-  <div class="lotto-classic-base">NORDLAND · KLASSISCHE FERNSEHZIEHUNG</div>
- <div class="lotto-fs-chute"><span class="lotto-fs-chute-label">GEZOGENE ZAHLEN</span><div class="lotto-fs-results" id="lottoFsResults"><span class="lotto-tube" aria-label="Auffangröhrchen 1"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 2"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 3"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 4"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 5"><span class="lotto-tube-ball"></span></span><span class="lotto-tube" aria-label="Auffangröhrchen 6"><span class="lotto-tube-ball"></span></span></div></div>
- </div>
- <div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:5px auto 9px"><label for="lottoVoice" style="font-weight:800">🎙️ Ansagestimme:</label><select id="lottoVoice" style="max-width:220px;padding:8px;border-radius:9px"><option value="auto">Deutsch – automatisch</option></select><button id="lottoMute" type="button" style="padding:8px;border-radius:9px">🔊 Ansage an</button></div>
-  <div class="lotto-fs-status" id="lottoFsStatus">Der Glückskobold prüft die Trommel …</div>
- <div class="lotto-fs-super" id="lottoFsSuper">SUPERZAHL <strong>?</strong></div>
-</div>
-
- <section id="lotto" class="hidden">
-  <div class="card">
-   <h2 class="title">🍀 Lottozahlen-Zufallsgenerator</h2>
-   <p class="hint">Ein Fingertipp startet direkt die große Ziehung: 49 Kugeln, sechs Gewinnzahlen und die Superzahl.</p>
-   <div class="lotto-ticket" style="display:none" aria-hidden="true">
-    <div class="lotto-ticket-head">🍀 NORDLAND-GLÜCKSSCHEIN 🍀</div>
-    <div class="lotto-ticket-sub">6 AUS 49 · AUTOMATISCH AUSGEFÜLLT</div>
-    <div class="hint" style="text-align:center;font-weight:900">🎱 Die Ziehung läuft nach dem Klick im großen Vollbild – mit einer echten 49-Kugel-Trommel!</div>
-    <div class="lotto-balls" id="lottoBalls"><div class="lotto-ball">?</div><div class="lotto-ball">?</div><div class="lotto-ball">?</div><div class="lotto-ball">?</div><div class="lotto-ball">?</div><div class="lotto-ball">?</div></div>
-    <div class="lotto-super-wrap">SUPERZAHL <span class="lotto-super" id="lottoSuper">?</span></div>
-   </div>
-   <div class="lotto-stage" id="lottoStage" aria-live="polite"><span class="lotto-mascot">🧝🍀</span>„Einmal tippen – sechs Zahlen und Superzahl werden gezogen!“</div>
-   <button class="primary lotto-action" id="lottoDraw">🎱 LOTTOZIEHUNG SOFORT STARTEN</button>
-   <div class="actions" style="margin-top:12px"><button id="lottoCopy" disabled>📋 Zahlen kopieren</button></div>
-   <div class="notice" style="margin-top:14px;border:1px dashed var(--border);background:var(--surface);text-align:center">
-    <strong>🧝 Kleingedrucktes vom Glückskobold</strong><br>
-    „Alle Zahlen sind reine Zufallstreffer – der Ersteller würfelt nur, er zaubert nicht! Für falsche Zahlen, verpasste Millionen oder enttäuschte Lottoträume wird keine Haftung übernommen. Beschwerden bitte direkt an den Zufall richten. Der Kobold war's nicht!“ 🍀😂<br>
-    <small>Nur Unterhaltung, keine offizielle Lottoannahmestelle und keine Gewinnzusage. Bitte Zahlen vor einer echten Spielteilnahme selbst prüfen.</small>
-   </div>
-  </div>
- </section>
  <section id="reminders" class="hidden">
   <div class="card">
    <h2 class="title">Wichtige Erinnerungen</h2>
@@ -2677,7 +2542,7 @@ function weatherTranslateControls(){
 
 function scrollReminderAboveCalendar(){const reminder=$('reminderNav');if(!reminder)return;requestAnimationFrame(()=>{const top=reminder.getBoundingClientRect().top+window.scrollY-12;window.scrollTo({top:Math.max(0,top),behavior:'smooth'});});}
 function tab(name,preserveDueReminders=false){if(name==='admin'&&!adminUnlocked){return}if(name==='reminders'&&!preserveDueReminders)dismissDueReminderAlerts();document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',s.id!==name));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));if(name==='day')render();if(name==='tasks')renderTasks();if(name==='year')renderYearOverview();if(name==='bridge')renderBridgePlanner();if(name==='birthdays')renderBirthdays();if(name==='reminders')renderReminders();if(name==='vacation'){$('vacYear').value=String(Math.max(2026,new Date().getFullYear()));$('vacYearLabel').textContent=$('vacYear').value;$('vacResults').innerHTML='';$('vacAllocation').innerHTML=''}if(name==='calendar'){scrollReminderAboveCalendar();weatherReport('calendar')}if(name==='leave'){renderLeaveDrafts();renderSavedVacationList()}requestAnimationFrame(()=>{const target=$(name);if(target)window.scrollTo({top:Math.max(0,target.getBoundingClientRect().top+window.scrollY-8),behavior:'smooth'})})}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='lotto'){ $('lottoDraw').click(); }else{tab(b.dataset.tab);}});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 document.querySelector('[data-action=share]').onclick=()=>$('shareDialog').showModal();
 $('yearPrev').onclick=()=>{overviewYear--;renderYearOverview()};$('yearNext').onclick=()=>{overviewYear++;renderYearOverview()};
 $('bridgePrev').onclick=()=>{bridgeYear--;renderBridgePlanner()};$('bridgeNext').onclick=()=>{bridgeYear++;renderBridgePlanner()};
@@ -3034,117 +2899,6 @@ $('doShare').onclick=async()=>{
   alert('Der Übernahme-Link konnte nicht erstellt werden: '+(err&&err.message?err.message:'Unbekannter Fehler'));
  }finally{$('doShare').disabled=false;}
 };
-let lottoAudioContext=null;
-function lottoSound(freq=660,duration=.12){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;lottoAudioContext=lottoAudioContext||new AC();if(lottoAudioContext.state==='suspended')lottoAudioContext.resume();const osc=lottoAudioContext.createOscillator(),gain=lottoAudioContext.createGain(),t=lottoAudioContext.currentTime;osc.type='sine';osc.frequency.setValueAtTime(freq,t);osc.frequency.exponentialRampToValueAtTime(Math.max(80,freq*.65),t+duration);gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.09,t+.015);gain.gain.exponentialRampToValueAtTime(.0001,t+duration);osc.connect(gain);gain.connect(lottoAudioContext.destination);osc.start(t);osc.stop(t+duration+.02)}catch(e){}}
-let lottoBusy=false,lottoLast=null;
-const lottoJokes=['Der Kobold schüttelt die Trommel. Hoffentlich auch dein Glück!','Eine Kugel nach der anderen – Spannung muss sein!','Wenn das kein Volltreffer wird, war es wenigstens unterhaltsam!','Der Glückskobold gibt alles. Mehr kann man von ihm nicht verlangen!','Achtung: Gleich könnten sechs kleine Hoffnungsträger landen!'];
-function lottoRandom(max){const a=new Uint32Array(1);if(window.crypto&&crypto.getRandomValues){crypto.getRandomValues(a);return Math.floor(a[0]/4294967296*max)}return Math.floor(Math.random()*max)}
-function lottoSample(){const pool=Array.from({length:49},(_,i)=>i+1);for(let i=pool.length-1;i>0;i--){const j=lottoRandom(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}return pool.slice(0,6)}
-let lottoVoiceEnabled=true;
-let lottoSpeech=null;
-function lottoVoices(){if(!('speechSynthesis' in window))return [];return speechSynthesis.getVoices().filter(v=>/^de([-_]|$)/i.test(v.lang));}
-function lottoFillVoices(){const select=$('lottoVoice');if(!select)return;const previous=select.value;select.innerHTML='<option value="auto">Deutsch – automatisch</option>';lottoVoices().forEach((v,i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=v.name+' ('+v.lang+')';select.appendChild(o)});if([...select.options].some(o=>o.value===previous))select.value=previous;}
-if('speechSynthesis' in window){lottoFillVoices();speechSynthesis.addEventListener?.('voiceschanged',lottoFillVoices);}
-$('lottoMute').onclick=()=>{lottoVoiceEnabled=!lottoVoiceEnabled;$('lottoMute').textContent=lottoVoiceEnabled?'🔊 Ansage an':'🔇 Ansage aus';if(!lottoVoiceEnabled&&'speechSynthesis' in window)speechSynthesis.cancel();};
-function lottoSay(message){return new Promise(resolve=>{if(!lottoVoiceEnabled||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){resolve();return;}let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);resolve()};const u=new SpeechSynthesisUtterance(message);u.lang='de-DE';u.rate=.88;u.pitch=1;const choices=lottoVoices(),index=$('lottoVoice').value;if(index!=='auto'&&choices[Number(index)])u.voice=choices[Number(index)];else if(choices.length)u.voice=choices[0];u.onend=finish;u.onerror=finish;const timer=setTimeout(()=>{speechSynthesis.cancel();finish()},Math.max(4000,message.length*145));try{speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){finish()}})}
-$('lottoDraw').onclick=async()=>{
- if(lottoBusy)return;
- lottoBusy=true;
- const btn=$('lottoDraw'),ticketBalls=[...$('lottoBalls').children],superBall=$('lottoSuper'),stage=$('lottoStage'),copy=$('lottoCopy');
- const fs=$('lottoFullscreen'),drum=$('lottoDrumGlass'),drumBalls=$('lottoDrumBalls'),results=$('lottoFsResults'),status=$('lottoFsStatus'),fsSuper=$('lottoFsSuper'),runner=$('lottoClassicRunner'),lamp=$('lottoLamp'),spiralBall=$('lottoSpiralBall');
- btn.disabled=true;copy.disabled=true;lottoLast=null;btn.textContent='⏳ DIE ZIEHUNG LÄUFT …';
- ticketBalls.forEach(b=>{b.textContent='?';b.classList.remove('filled')});superBall.textContent='?';superBall.classList.remove('spinning');
- stage.innerHTML='<span class="lotto-mascot">📺🥁</span>Die große Fernseh-Lottoziehung startet …';
- results.style.transform='translateX(0px)';results.querySelectorAll('.lotto-tube').forEach((tube,i)=>{tube.classList.remove('filled','next');tube.querySelector('.lotto-tube-ball').textContent='';if(i===0)tube.classList.add('next')});spiralBall.style.display='none';runner.style.display='none';lamp.textContent='● MISCHVORGANG';lamp.classList.add('on');fsSuper.style.display='none';fs.setAttribute('aria-hidden','false');fs.classList.add('active');document.body.classList.add('lotto-drawing-active');
- // Querstäbe machen die offene Gitterlaufbahn statt einer geschlossenen Spirale sichtbar.
- const rail=$('lottoInnerSpiralPath'),rungs=$('lottoRailRungs');rungs.innerHTML='';const railLen=rail.getTotalLength();
- // Räumliche Metall-Gitterbahn: zwei getrennte Holme, Tiefenstreben und Querverbindungen.
- const svg=$('lottoClassicSpiral'),ns='http://www.w3.org/2000/svg';
- let depth=svg.querySelector('#lottoRailDepth');if(!depth){depth=document.createElementNS(ns,'g');depth.id='lottoRailDepth';rail.parentNode.insertBefore(depth,rail);}
- depth.replaceChildren();const d=rail.getAttribute('d');
- for(const [dx,dy,color,width] of [[5,10,'#334958',5],[3,7,'#6d8795',3],[-4,-11,'#e7f2f7',3]]){const p=document.createElementNS(ns,'path');p.setAttribute('d',d);p.setAttribute('transform',`translate(${dx} ${dy})`);p.setAttribute('fill','none');p.setAttribute('stroke',color);p.setAttribute('stroke-width',width);p.setAttribute('stroke-linecap','round');depth.appendChild(p);}
- for(let t=10;t<railLen;t+=19){const p=rail.getPointAtLength(t),q=rail.getPointAtLength(Math.min(railLen,t+1)),a=Math.atan2(q.y-p.y,q.x-p.x),nx=-Math.sin(a)*8,ny=Math.cos(a)*8;const brace=document.createElementNS(ns,'line');brace.setAttribute('x1',p.x-nx-4);brace.setAttribute('y1',p.y-ny-11);brace.setAttribute('x2',p.x+nx+5);brace.setAttribute('y2',p.y+ny+10);brace.setAttribute('stroke','#91aebc');brace.setAttribute('stroke-width','2');brace.setAttribute('opacity','.8');depth.appendChild(brace);}
- for(let s=12;s<railLen-8;s+=13){const p=rail.getPointAtLength(s),q=rail.getPointAtLength(Math.min(railLen,s+1)),angle=Math.atan2(q.y-p.y,q.x-p.x),nx=-Math.sin(angle)*8,ny=Math.cos(angle)*8;const rung=document.createElementNS('http://www.w3.org/2000/svg','line');rung.setAttribute('x1',p.x-nx);rung.setAttribute('y1',p.y-ny);rung.setAttribute('x2',p.x+nx);rung.setAttribute('y2',p.y+ny);rung.setAttribute('stroke','#e8f4fa');rung.setAttribute('stroke-width','2.5');rung.setAttribute('stroke-linecap','round');rungs.appendChild(rung);}
- drumBalls.innerHTML='';
- drum.classList.add('spinning');
- for(let n=1;n<=49;n++){
-  const b=document.createElement('div');b.className='lotto-drum-ball';b.textContent=n;
-  const angle=n*2.39996,radius=Math.sqrt(n/49)*32;
-  b.style.left=`calc(${50+Math.cos(angle)*radius}% - 10px)`;
-  b.style.top=`calc(${76+Math.sin(angle)*radius*.32}% - 10px)`;
-  b.dataset.number=String(n);drumBalls.appendChild(b);
- }
- // Sichtbares Mischen: viele Kugeln rollen, springen und stoßen im unteren Trommelbereich.
- let mixingActive=true;const particles=[...drumBalls.children].map((el,i)=>({el,x:50+Math.cos(i*2.39996)*Math.sqrt(i/49)*30,y:81+Math.sin(i*2.39996)*Math.sqrt(i/49)*9,vx:(Math.random()-.5)*40,vy:(Math.random()-.5)*27,phase:Math.random()*6.28}));
- let lastMix=performance.now();
- function animateLottoMix(now){if(!mixingActive)return;const dt=Math.min(.04,(now-lastMix)/1000);lastMix=now;const elapsed=now/1000;
-  for(const p of particles){if(p.el.style.visibility==='hidden')continue;
-   p.vx+=(Math.sin(elapsed*6+p.phase)*120-p.vx*1.1)*dt;
-   p.vy+=(Math.cos(elapsed*8+p.phase)*95+(78-p.y)*8-p.vy*1.5)*dt;
-   p.x+=p.vx*dt;p.y+=p.vy*dt;
-   const nx=(p.x-50)/43,ny=(p.y-79)/16;
-   if(nx*nx+ny*ny>1){p.x-=p.vx*dt*1.6;p.y-=p.vy*dt*1.6;p.vx*=-.75;p.vy*=-.7;}
-   p.x=Math.max(9,Math.min(91,p.x));p.y=Math.max(64,Math.min(94,p.y));
-   p.el.style.left=`calc(${p.x}% - 10px)`;p.el.style.top=`calc(${p.y}% - 10px)`;
-   p.el.style.transform=`rotate(${Math.round(elapsed*130+p.phase*80)}deg)`;
-  }requestAnimationFrame(animateLottoMix);
- }requestAnimationFrame(animateLottoMix);
- // Trommel läuft ohne Pause. Nur die Drehrichtung ändert sich; Winkel bleibt erhalten.
- const rotatingRail=$('lottoClassicSpiral');let rotationRunning=true,railAngle=0,railSpeed=360/5.2,railTarget=railSpeed,railLast=performance.now();
- function railTick(now){if(!rotationRunning)return;const dt=Math.min(.05,(now-railLast)/1000);railLast=now;
-  railSpeed+=(railTarget-railSpeed)*Math.min(1,dt*5);railAngle=(railAngle+railSpeed*dt)%360;
-  rotatingRail.style.transform=`rotate(${railAngle}deg)`;requestAnimationFrame(railTick);
- }requestAnimationFrame(railTick);
- const numbers=lottoSample();
- const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
- status.textContent='Version 62: Ein gleichmäßiger Bogen bis zum Boden, sechs Auffangröhrchen – die Kugeln rollen am Boden – die Gitterbahn dreht sich …';
- // Die Ziehung darf nicht auf die Sprachausgabe warten.
- lottoSay('Willkommen zur Nordland Lottoziehung! Sechs aus neunundvierzig. Die Kugeln werden gemischt.');
- drum.classList.remove('reverse');railTarget=360/5.2;drum.classList.add('spinning');lottoSound(330,.22);await wait(3200);
- for(let i=0;i<6;i++){
-  status.textContent=['Die erste Kugel wird gesucht …','Die zweite Kugel rollt in die Auslaufrinne …','Jetzt wird es spannend – die dritte Kugel!','Die vierte Kugel wird herausgefischt …','Nur noch zwei Kugeln fehlen!','Die letzte der sechs Zahlen wird gezogen!'][i];
-  drum.classList.add('reverse','spinning');railTarget=-360/5.2;
-  status.textContent='Drehrichtungswechsel – eine Kugel wird auf der Gitterbahn angehoben …';
-  await wait(1800);
-  const picked=numbers[i],ball=drumBalls.querySelector(`[data-number="${picked}"]`);
-  if(ball)ball.style.visibility='hidden';lottoSound(880,.18);
-  // Die einzelne Kugel steigt vom Boden entlang der mitdrehenden Gitterbahn zur Trommelmitte.
-  const spiralPath=$('lottoInnerSpiralPath');spiralBall.textContent=String(picked);spiralBall.style.display='grid';
-  const spiralLength=spiralPath.getTotalLength(),spiralStart=performance.now();
-  await new Promise(resolve=>{function spiralFrame(now){const progress=Math.min(1,(now-spiralStart)/2100),point=spiralPath.getPointAtLength(spiralLength*progress);const svg=$('lottoClassicSpiral'),box=svg.getBoundingClientRect(),glass=drum.getBoundingClientRect();const svgPoint=svg.createSVGPoint();svgPoint.x=point.x;svgPoint.y=point.y;const world=svgPoint.matrixTransform(svg.getScreenCTM());const px=world.x-glass.left-spiralBall.offsetWidth/2,py=world.y-glass.top-spiralBall.offsetHeight/2;spiralBall.style.left=px+'px';spiralBall.style.top=py+'px';if(progress<1)requestAnimationFrame(spiralFrame);else resolve()}requestAnimationFrame(spiralFrame)});
-  spiralBall.style.display='none';railTarget=360/5.2;drum.classList.remove('reverse');
-  // Fallrohr: Die Kugel fällt von der Trommelmitte abwärts in das nächste transparente Röhrchen.
-  runner.textContent=String(picked);runner.style.display='grid';runner.style.transition='none';runner.style.left='50%';runner.style.top='-35px';runner.style.opacity='1';runner.style.transform='translateX(-50%)';
-  await wait(50);runner.style.transition='top .85s ease-in,opacity .2s ease .7s';runner.style.top='32px';runner.style.opacity='0';
-  await wait(900);runner.style.display='none';
-  const tubes=[...results.querySelectorAll('.lotto-tube')],tube=tubes[i];tube.classList.remove('next');tube.querySelector('.lotto-tube-ball').textContent=String(picked);tube.classList.add('filled');
-  // Mechanischer Röhrchenschieber: nach jedem Einwurf um genau einen Röhrchenabstand versetzen.
-  if(tubes[i+1]){tubes[i+1].classList.add('next');const pitch=tubes[1].offsetLeft-tubes[0].offsetLeft;results.style.transform=`translateX(${-(i+1)*pitch}px)`;await wait(480);}
-  // Die Hauptübersicht bekommt die Zahlen erst nach dem Abschluss der Ziehung.
-  status.textContent=`🎱 Gezogene Kugel Nummer ${i+1}: ${picked}`;
-  lottoSay('Die '+['erste','zweite','dritte','vierte','fünfte','sechste'][i]+' Zahl ist: '+picked+'.');
-  await wait(550);
-  if(i<5){railTarget=360/5.2;drum.classList.remove('reverse');lottoSound(340,.12);await wait(3200);}
- }
- ticketBalls.forEach((b,i)=>{b.textContent=String(numbers[i]);b.classList.add('filled')});
- rotationRunning=false;rotatingRail.style.transform='';drum.classList.remove('spinning');
- status.textContent='Die sechs gezogenen Kugeln werden kontrolliert …';lamp.textContent='● ZAHLENKONTROLLE';
- await wait(1600);status.textContent='Die sechs gezogenen Zahlen sind überprüft worden. Es folgt die Superzahl.';
- lottoSay('Die sechs gezogenen Lottozahlen sind überprüft worden. Es folgt die Superzahl.');
- await wait(1200);
- lottoSay('Jetzt folgt die Superzahl.');
- const superValue=lottoRandom(10);fsSuper.style.display='block';fsSuper.querySelector('strong').textContent='?';
- for(let k=0;k<18;k++){fsSuper.querySelector('strong').textContent=String(lottoRandom(10));await wait(100);}
- fsSuper.querySelector('strong').textContent=String(superValue);superBall.textContent=String(superValue);lottoSound(1046,.4);
- lottoSay('Die Superzahl ist '+superValue+'. Die gezogenen Zahlen lauten: '+numbers.join(', ')+'. Superzahl '+superValue+'.');
- lottoLast={numbers,superValue};
- status.textContent='Die Ziehung ist abgeschlossen. Alle Zahlen sind kontrolliert. Viel Glück!';lamp.textContent='● ZIEHUNG BEENDET';lamp.classList.remove('on');
- stage.innerHTML='<span class="lotto-mascot">🎉🍀🥳</span>„Fertig gezogen! Die Zahlen kannst du jetzt übernehmen.“';
- copy.disabled=false;btn.disabled=false;btn.textContent='🔄 NEUE LOTTOZIEHUNG STARTEN';lottoBusy=false;
-};
-$('lottoFsClose').onclick=()=>{document.body.classList.remove('lotto-drawing-active');$('lottoFullscreen').classList.remove('active');$('lottoFullscreen').setAttribute('aria-hidden','true');};
-
-$('lottoCopy').onclick=async()=>{if(!lottoLast)return;const value='Nordland-Lotto: '+lottoLast.numbers.join(', ')+' | Superzahl: '+lottoLast.superValue;try{await navigator.clipboard.writeText(value);$('lottoStage').insertAdjacentHTML('beforeend','<br><strong>📋 Zahlen wurden kopiert!</strong>')}catch(e){alert(value)}};
 
 function reminderCheck(){if(!state.reminders)return;const now=new Date();const offsets={'1d':86400000,'2d':172800000,'3h':10800000,'2h':7200000,'1h':3600000,'30m':1800000,'ontime':0};state.events.forEach(e=>{if(!e.reminder)return;[['one',e.reminderOne,e.reminderOneTime],['two',e.reminderTwo,e.reminderTwoTime]].forEach(([slot,kind,clock])=>{if(!kind||kind==='off')return;let eventDate=parseDate(e.date);if(e.time){let [hh,mm]=e.time.split(':').map(Number);eventDate.setHours(hh,mm,0,0)}else eventDate.setHours(9,0,0,0);let target;if(kind==='ontime'){target=parseDate(e.date);let [hh,mm]=(clock||'07:00').split(':').map(Number);target.setHours(hh,mm,0,0)}else{target=new Date(eventDate.getTime()-offsets[kind]);let [hh,mm]=(clock||'09:00').split(':').map(Number);target.setHours(hh,mm,0,0)}let delta=now-target;if(delta>=0&&delta<60000){let key='notified_'+e.id+'_'+slot+'_'+e.date;if(!localStorage.getItem(key)){const pack=REMINDER_VOICE[currentLanguage]||REMINDER_VOICE.de;const title=e.title;const body=(currentLanguage==='de'?'Termin am ':'')+fmt(parseDate(e.date))+(e.time?(currentLanguage==='de'?' um ':' · ')+e.time+(currentLanguage==='de'?' Uhr':''):'');const id=`event-${e.id}-${e.date}-${slot}`;const alert={id,title,body,type:'Termin'};addDueReminderAlert(id,title,body,'Termin');if('Notification'in window&&Notification.permission==='granted'){const copy=reminderLocalizedNotification(alert);new Notification(copy.title,{body:copy.body,tag:id})}localStorage.setItem(key,'1')}}})})}
 setInterval(reminderCheck,30000);setInterval(birthdayReminderCheck,30000);setInterval(()=>{if(!document.hidden)weatherReport('change')},30*60*1000);
@@ -3295,15 +3049,6 @@ $('pinResetDialog').addEventListener('cancel',e=>e.preventDefault());
 })();
 render();initWeatherModerator();weatherPreload();weatherReport('startup');reminderCheck();birthdayReminderCheck();if(getDueReminderAlerts().length){startReminderFireworks(false);showReminderToast(getDueReminderAlerts()[getDueReminderAlerts().length-1])}updateReminderNav();applyLanguage(currentLanguage);requestAnimationFrame(()=>{const picker=document.getElementById('shift-plan-picker');if(picker){const y=picker.getBoundingClientRect().top+window.scrollY-10;window.scrollTo({top:Math.max(0,y),left:0,behavior:'auto'});}});checkIncomingShare();
 
- // Navigation zur zweiten Seite: Schaltflächen, Wischgeste und Ziehen in der Landschaft.
- (function(){
-  const openWorld=()=>tab('world'),openCalendar=()=>tab('calendar');
-  document.querySelectorAll('[data-open-world]').forEach(b=>b.addEventListener('click',openWorld));
-  document.querySelectorAll('[data-open-calendar]').forEach(b=>b.addEventListener('click',openCalendar));
-  let touchStart=null;
-  document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.target,fromCalendar=!!t.closest('#shiftStatusBoard,.shift-plan-picker,.monthhead'),fromWorld=!!t.closest('#world .world-scene-wrap,.world-back-row');if(fromCalendar||fromWorld)touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY,fromCalendar,fromWorld}},{passive:true});
-  document.addEventListener('touchend',e=>{if(!touchStart||!e.changedTouches.length){touchStart=null;return}const dx=e.changedTouches[0].clientX-touchStart.x,dy=e.changedTouches[0].clientY-touchStart.y;if(Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.45){if(dx<0&&touchStart.fromCalendar)openWorld();else if(dx>0&&touchStart.fromWorld)openCalendar()}touchStart=null},{passive:true});
- })();
 
 </script>
 <script>
@@ -3360,364 +3105,6 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 })();
 
 
- // Erlebniswelt-Grundlage: automatische Jahreszeit, drei Erlebnisbereiche und Perspektivsteuerung.
- (function(){
-  const scene=document.getElementById('worldExperience');if(!scene)return;
-  const label=document.getElementById('worldSeasonLabel'),title=document.getElementById('worldSceneTitle'),subtitle=document.getElementById('worldSceneSubtitle'),hint=document.getElementById('worldSeasonHint');
-  const names={winter:'Winter',spring:'Frühling',summer:'Sommer',autumn:'Herbst'};
-  const titles={nature:{winter:'Winterliche Naturwelt',spring:'Frühlingswald',summer:'Sommerliche Naturwelt',autumn:'Goldener Herbstwald'},sauna:{winter:'Winterliche Sauna & Wellness',spring:'Saunagarten im Frühling',summer:'Sommerlicher Wellnessgarten',autumn:'Herbstliche Sauna & Wellness'},lake:{winter:'Winterlicher Natursee',spring:'Natursee im Frühling',summer:'FKK-Badesee im Sommer',autumn:'Herbstlicher See'},zoo:{winter:'Tierpark im Winter',spring:'Tierpark im Frühling',summer:'Großer Tierpark & Zoo',autumn:'Tierpark im Herbst'},amusement:{winter:'Winterlicher Freizeitpark',spring:'Freizeitpark im Frühling',summer:'Großer Freizeitpark',autumn:'Freizeitpark im Herbst'}};
-  const subs={nature:'Ein ruhiger Weg durch die Landschaft',sauna:'Saunahaus, Wasser und Garten – der Wellnessbereich wird weiter ausgebaut',lake:'Ufer, Wasser und Natur – der Badesee-Bereich wird weiter ausgebaut',zoo:'Weitläufige Tieranlagen, Wasserbereiche, Volieren und Beobachtungswege',amusement:'Achterbahn, Riesenrad, Wildwasserbahn und Familienattraktionen'};
-  const m=new Date().getMonth()+1,detected=m===12||m<=2?'winter':m<=5?'spring':m<=8?'summer':'autumn';let season='auto',place='nature',x=0,y=0;
-  const enterFkk=document.getElementById('worldEnterFkk'),exitFkk=document.getElementById('worldExitFkk'),fkkDestinations=document.getElementById('worldFkkDestinations');let fkkInside=false,fkkX=50,fkkY=14,fkkDestination='path';
-  // Zweistufige, einfache Jugendschutz-Abfrage für Sauna und FKK – ohne Ausweis- oder Datenerfassung.
-  const adultGate=document.getElementById('worldAdultGate'),adultGateText=document.getElementById('worldAdultGateText'),adultGateConfirm=document.getElementById('worldAdultGateConfirm'),adultGateCancel=document.getElementById('worldAdultGateCancel');
-  let adultGateStage=0,adultGateAction=null;
-  function requestAdultAccess(area,onAllowed){if(!adultGate)return;adultGateStage=1;adultGateAction=onAllowed;adultGateText.textContent='Der Bereich „'+area+'“ ist ausschließlich für Erwachsene ab 18 Jahren bestimmt. Wenn du jünger bist, wähle bitte „Zurück“. Möchtest du fortfahren?';adultGateConfirm.textContent='Ja, weiter';if(!adultGate.open)adultGate.showModal()}
-  function closeAdultGate(){if(adultGate.open)adultGate.close();adultGateStage=0;adultGateAction=null;adultGateConfirm.textContent='Weiter'}
-  adultGateConfirm.addEventListener('click',()=>{if(adultGateStage===1){adultGateStage=2;adultGateText.textContent='Bitte bestätige ein zweites Mal: Du bist mindestens 18 Jahre alt und möchtest den Bereich betreten. Wenn nicht, gehe bitte zurück.';adultGateConfirm.textContent='Ja, ich bestätige';return}const action=adultGateAction;closeAdultGate();if(action)action()});
-  adultGateCancel.addEventListener('click',closeAdultGate);
-  adultGate.addEventListener('cancel',()=>{adultGateStage=0;adultGateAction=null;adultGateConfirm.textContent='Weiter'});
-  function updateFkkExplorer(){scene.style.setProperty('--fkk-x',fkkX+'%');scene.style.setProperty('--fkk-y',fkkY+'%')}
-  function syncFkk(){scene.dataset.worldFkk=fkkInside?'inside':'outside';scene.dataset.fkkDestination=fkkDestination;if(enterFkk)enterFkk.classList.toggle('hidden',place!=='lake'||fkkInside);if(exitFkk)exitFkk.classList.toggle('hidden',place!=='lake'||!fkkInside);if(fkkDestinations)fkkDestinations.classList.toggle('hidden',place!=='lake'||!fkkInside);if(fkkDestinations)fkkDestinations.querySelectorAll('[data-fkk-destination]').forEach(b=>b.classList.toggle('active',b.dataset.fkkDestination===fkkDestination));if(fkkInside){title.textContent='Geschützte FKK-Bucht';subtitle.textContent='Separater, ruhiger Naturbereich';if(discovery)discovery.textContent='Du befindest dich jetzt im abgetrennten FKK-Bereich. Mit den Pfeilen kannst du den Blick in der Bucht verändern. Über „Zurück zum allgemeinen Seeufer“ gelangst du wieder hinaus.'}}
-  function paint(){const active=season==='auto'?detected:season;scene.dataset.worldSeason=active;scene.dataset.worldPlace=place;if(interior){interior=false;syncExplore()}scene.dataset.worldTime=nightMode?'night':'day';if(place!=='lake')fkkInside=false;syncFkk();if(saunaPanel)saunaPanel.classList.toggle('hidden',place!=='sauna');if(cabinPanel)cabinPanel.classList.toggle('hidden',place!=='sauna');if(place!=='sauna')stopEvent();scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');label.textContent='Jahreszeit: '+names[active]+(season==='auto'?' · automatisch':' · manuell');title.textContent=titles[place][active];subtitle.textContent=subs[place];hint.textContent=season==='auto'?'Automatisch erkannt: '+names[detected]+'. Unabhängig vom aktuellen Wetter.':'Manuell ausgewählt: '+names[active]+'. Mit „Automatisch“ kehrst du zur Datumserkennung zurück.';
-  document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.classList.toggle('active',b.dataset.worldSeason===season));document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.classList.toggle('active',b.dataset.worldPlace===place));updateStopLabels();updateExploreOptions();renderWorldActivities();updateExpansionStatus()}
-  if(enterFkk)enterFkk.addEventListener('click',()=>requestAdultAccess('FKK-Bereich',()=>{fkkInside=true;fkkX=50;fkkY=14;fkkDestination='path';x=0;y=0;updateFkkExplorer();paint();if(discovery)discovery.textContent='Du bist in der geschützten FKK-Bucht angekommen. Wähle unten ein Ziel für den Rundgang oder bewege dich mit den Richtungstasten.'}));
-  const fkkStops={path:{x:50,y:14,label:'Rundweg',text:'Du folgst dem geschwungenen Weg entlang der grünen Abschirmung. Von hier zweigen die Wege zu Liegewiese, Sandbucht und Wasser ab.'},lawn:{x:25,y:37,label:'Liegewiese',text:'Du bist auf der geschützten Liegewiese. Hier ist Platz zum Sonnen und Ausruhen; die Bucht bleibt durch Bäume und Büsche vom allgemeinen Badeufer getrennt.'},shore:{x:65,y:30,label:'Sandbucht',text:'Du erreichst die kleine Sandbucht mit Liegeplätzen direkt am geschützten Ufer.'},water:{x:84,y:10,label:'Wassereinstieg',text:'Du stehst am flachen Zugang zum Wasser. Achte auf die örtlichen Badehinweise und gehe nur dort ins Wasser, wo das Baden erlaubt und sicher ist.'},rest:{x:39,y:48,label:'Ruheplatz',text:'Du bist am ruhigen Platz unter den Bäumen. Hier kannst du eine Pause machen und die Natur beobachten.'}};
-  if(fkkDestinations)fkkDestinations.querySelectorAll('[data-fkk-destination]').forEach(b=>b.addEventListener('click',()=>{if(!fkkInside)return;const d=fkkStops[b.dataset.fkkDestination];if(!d)return;fkkDestination=b.dataset.fkkDestination;fkkX=d.x;fkkY=d.y;updateFkkExplorer();paint();if(discovery)discovery.textContent=d.text}));
-  if(exitFkk)exitFkk.addEventListener('click',()=>{fkkInside=false;x=0;y=0;paint();if(discovery)discovery.textContent=stopTexts.lake[5]});
-  updateFkkExplorer();
-  document.querySelectorAll('.world-season-picker [data-world-season]').forEach(b=>b.addEventListener('click',()=>{season=b.dataset.worldSeason;paint()}));
-  document.querySelectorAll('.world-place-picker [data-world-place]').forEach(b=>b.addEventListener('click',()=>{const next=b.dataset.worldPlace;if(next==='sauna'){requestAdultAccess('Sauna & Wellness',()=>{place=next;paint()});return}place=next;paint()}));
-  document.querySelectorAll('[data-world-move]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.worldMove;if(v==='reset'){x=0;y=0;if(fkkInside){fkkX=50;fkkY=14;fkkDestination='path'}}else if(v==='left'){x=Math.max(-90,x-24);if(fkkInside){fkkX=Math.max(8,fkkX-6);fkkDestination='path'}}else if(v==='right'){x=Math.min(90,x+24);if(fkkInside){fkkX=Math.min(92,fkkX+6);fkkDestination='path'}}else if(v==='forward'){y=Math.max(-45,y-12);if(fkkInside){fkkY=Math.min(50,fkkY+6);fkkDestination='path'}}else if(v==='back'){y=Math.min(45,y+12);if(fkkInside){fkkY=Math.max(7,fkkY-6);fkkDestination='path'}}updateFkkExplorer();paint()}));
-  let drag=null;
-  const walkRoutes={
-   nature:{left:'lake',up:'zoo'},
-   lake:{right:'nature',left:'sauna'},
-   sauna:{right:'lake',left:'amusement'},
-   amusement:{right:'sauna',up:'zoo'},
-   zoo:{down:'nature',right:'amusement'}
-  };
-  let walkingTransition=false;
-  function announceWalk(message){if(exploreStatus)exploreStatus.textContent=message}
-  function moveToConnectedArea(direction){
-   if(walkingTransition)return;
-   if(interior){announceWalk('Verlasse zuerst das Gebäude über den Ausgang, bevor du den Weg weitergehst.');return}
-   if(fkkInside){
-    if(direction==='down'){
-     fkkInside=false;fkkDestination='path';paint();
-     announceWalk('Du gehst über den geschützten Zugangsweg zurück zum allgemeinen Seeufer.');
-    }else if(direction==='left'||direction==='right'){
-     fkkX=Math.max(12,Math.min(88,fkkX+(direction==='left'?12:-12)));fkkDestination='path';updateFkkExplorer();paint();
-     announceWalk('Du gehst auf dem Rundweg durch die separate FKK-Bucht. Der Familien- und Kinderbereich bleibt räumlich getrennt.');
-    }else announceWalk('Hier endet der Weg am geschützten Ufer. Mit einer Wischbewegung nach unten kommst du zurück zum allgemeinen Seeufer.');
-    return;
-   }
-   if(place==='lake'&&direction==='up'){
-    requestAdultAccess('FKK-Bereich',()=>{fkkInside=true;fkkX=50;fkkY=14;fkkDestination='path';x=0;y=0;updateFkkExplorer();paint();announceWalk('Du hast den getrennten, ausschließlich Erwachsenen vorbehaltenen FKK-Bereich betreten. Nach unten wischst du zurück zum allgemeinen Seeufer.')});
-    return;
-   }
-   const next=walkRoutes[place]?.[direction];
-   if(!next){announceWalk('In diese Richtung führt hier kein Weg weiter. Wische in eine andere Richtung, um den verbundenen Weg zu erkunden.');return}
-   const arrive=()=>{
-    walkingTransition=true;scene.classList.add('is-walking-transition');
-    announceWalk('Du folgst dem verbundenen Weg in den nächsten Landschaftsbereich …');
-    setTimeout(()=>{
-     place=next;x=0;y=0;interior=false;
-     if(next!=='lake')fkkInside=false;
-     paint();scene.classList.remove('is-walking-transition');walkingTransition=false;
-     const descriptions={
-      nature:'Du erreichst die Naturlichtung mit Waldwegen, Spiel- und Picknickbereich.',
-      lake:'Der Waldweg öffnet sich direkt zum Strand und zum Natursee.',
-      sauna:'Vom Uferweg kommst du über einen bepflanzten Gartenweg in die Sauna- und Wellnesslandschaft.',
-      amusement:'Der Gartenweg führt dich weiter zum Freizeitpark mit Riesenrad und Fahrgeschäften.',
-      zoo:'Du erreichst den Tierpark über einen begrünten Familienweg mit Gehegen und Volieren.'
-     };
-     announceWalk(descriptions[next]+' Wische weiter, um den nächsten verbundenen Bereich zu erreichen.');
-    },240);
-   };
-   if(next==='sauna')requestAdultAccess('Sauna & Wellness',arrive);else arrive();
-  }
-  scene.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button!==0)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,baseX:x,baseY:y};scene.classList.add('is-dragging');try{scene.setPointerCapture(e.pointerId)}catch(_){}});
-  scene.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;x=Math.max(-90,Math.min(90,drag.baseX+(e.clientX-drag.x)*.5));y=Math.max(-45,Math.min(45,drag.baseY+(e.clientY-drag.y)*.28));paint()});
-  const stopDrag=()=>{drag=null;scene.classList.remove('is-dragging')};
-  scene.addEventListener('pointerup',e=>{
-   if(!drag||drag.id!==e.pointerId)return;
-   const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-   stopDrag();
-   if(Math.max(Math.abs(dx),Math.abs(dy))<72)return;
-   if(Math.abs(dx)>Math.abs(dy)*1.25)moveToConnectedArea(dx<0?'left':'right');
-   else if(Math.abs(dy)>Math.abs(dx)*1.25)moveToConnectedArea(dy<0?'up':'down');
-  });
-  scene.addEventListener('pointercancel',stopDrag);scene.addEventListener('lostpointercapture',stopDrag);
-  // Freie Erkundung: Ziele ansteuern, Gebäude betreten und Tag-/Nachtstimmung umschalten.
-  const exploreSelect=document.getElementById('worldExploreDestination'),exploreGo=document.getElementById('worldExploreGo'),exploreDoor=document.getElementById('worldExploreDoor'),exploreExit=document.getElementById('worldExploreExit'),exploreNight=document.getElementById('worldExploreNight'),exploreStatus=document.getElementById('worldExploreStatus');
-  let interior=false,nightMode=false,interiorLightOn=false,interiorWindowOpen=false,interiorSeatSelected=false,interiorDetailFocused=false;
-  const placeBuildings={nature:'Waldhütte – gemütlicher Innenraum mit Sitzbank und Blick auf die Natur',sauna:'Saunahaus – Empfang, Umkleide und warme Ruheräume',lake:'Seehaus – Umkleide und geschützter Aufenthaltsbereich',zoo:'Tierhaus – überdachter Beobachtungsbereich mit Informationstafeln',amusement:'Parkgebäude – Eingangsbereich mit Fahrgeschäft-Informationen'};
-  const interiorDetails={nature:['Waldhütte','Eine rustikale Holzhütte mit Sitzbank, warmem Licht und Blick auf die Bäume.'],sauna:['Saunahaus','Holzverkleideter Ruheraum mit warmem Licht, Saunabänken und Ofenbereich.'],lake:['Seehaus','Geschützter Umkleide- und Aufenthaltsraum mit Blick auf das Wasser.'],zoo:['Tierhaus','Überdachter Beobachtungsraum mit großem Fenster zum begrünten Außengehege.'],amusement:['Parkgebäude','Eingangs- und Wartebereich mit Infotafel und Blick auf die Attraktionen.']};
-  const interiorRoom=document.getElementById('worldInteriorRoom'),interiorTitle=document.getElementById('worldInteriorTitle'),interiorSubtitle=document.getElementById('worldInteriorSubtitle');
-  function syncExplore(){scene.dataset.worldInterior=interior?'inside':'outside';scene.dataset.worldInteriorPlace=place;scene.classList.toggle('interior-light-on',interior&&interiorLightOn);scene.classList.toggle('interior-window-open',interior&&interiorWindowOpen);scene.classList.toggle('interior-seat-selected',interior&&interiorSeatSelected);scene.classList.toggle('interior-detail-focused',interior&&interiorDetailFocused);const detailButton=document.querySelector('[data-interior-action="detail"]');if(detailButton){detailButton.setAttribute('aria-pressed',interiorDetailFocused?'true':'false');detailButton.textContent=interiorDetailFocused?'🔎 Raumdetail ausblenden':'🔎 Raumdetail ansehen'}const seatButton=document.querySelector('[data-interior-action="seat"]');if(seatButton){seatButton.setAttribute('aria-pressed',interiorSeatSelected?'true':'false');seatButton.textContent=interiorSeatSelected?'🪑 Sitzplatz abwählen':'🪑 Sitzplatz auswählen'}const windowButton=document.querySelector('[data-interior-action="window"]');if(windowButton)windowButton.textContent=interiorWindowOpen?'🪟 Fenster schließen':'🪟 Fenster öffnen';const lightButton=document.getElementById('worldInteriorLight');if(lightButton){lightButton.setAttribute('aria-pressed',interiorLightOn?'true':'false');lightButton.textContent=interiorLightOn?'💡 Licht ausschalten':'💡 Licht einschalten'}if(interior){const detail=interiorDetails[place]||['Innenraum',placeBuildings[place]];interiorTitle.textContent=detail[0];interiorSubtitle.textContent=detail[1]}if(interiorRoom)interiorRoom.setAttribute('aria-hidden',interior?'false':'true');exploreDoor.classList.toggle('hidden',interior);exploreExit.classList.toggle('hidden',!interior);exploreDoor.disabled=place==='lake'&&fkkInside;exploreNight.textContent=nightMode?'☀️ Tag ansehen':'🌙 Nacht ansehen';}
-  const interiorActions={
-   nature:{window:['Blick durch das Fenster','Draußen siehst du die Waldkante und die Lichtung.'],seat:['Sitzbank','Ein ruhiger Platz für eine kurze Pause in der Waldhütte.'],detail:['Holzofen und Ausstattung','Die Hütte ist schlicht eingerichtet und bietet Schutz bei jedem Wetter.']},
-   sauna:{window:['Warmes Licht','Das Fenster gibt einen Blick auf den ruhigen Wellnessgarten frei.'],seat:['Saunabänke','Die Sitzebenen sind aus Holz. Während eines Aufgusses bleiben alle Gäste sitzen.'],detail:['Saunaofen','Der Ofenbereich ist abgesperrt und wird nur vom geschulten Personal bedient.']},
-   lake:{window:['Blick zum See','Du siehst das Wasser und den Uferbereich durch das Fenster.'],seat:['Umkleidebank','Hier kannst du dich in Ruhe für den Aufenthalt am See vorbereiten.'],detail:['Schließfächer','Persönliche Sachen lassen sich im Umkleidebereich verstauen.']},
-   zoo:{window:['Beobachtungsfenster','Von hier kannst du die begrünte Außenanlage aus sicherer Entfernung beobachten.'],seat:['Sitzbank','Ein geschützter Platz zum Ausruhen und Beobachten.'],detail:['Infotafel','Die Tafel informiert über Tiere, Lebensräume und Rücksichtnahme.']},
-   amusement:{window:['Blick in den Park','Du erkennst Wege und Fahrgeschäfte im Freizeitpark.'],seat:['Wartebereich','Hier können Besucher kurz warten und sich orientieren.'],detail:['Fahrgeschäft-Information','Die Infotafel zeigt Hinweise zu Wartezeiten, Sicherheit und Zugang.']}
-  };
-  document.querySelectorAll('[data-interior-action]').forEach(button=>button.addEventListener('click',()=>{if(!interior)return;if(button.dataset.interiorAction==='seat'){interiorSeatSelected=!interiorSeatSelected;syncExplore();const data=(interiorActions[place]||{}).seat;interiorTitle.textContent=interiorSeatSelected?(data?data[0]+' ausgewählt':'Sitzplatz ausgewählt'):(data?data[0]:'Sitzplatz');interiorSubtitle.textContent=interiorSeatSelected?(place==='sauna'?'Du hast eine Sitzbank gewählt. Auch während eines Aufgusses bleiben alle Gäste sitzen.':'Du hast diesen Platz für eine Pause ausgewählt.'):'Der Sitzplatz ist wieder freigegeben.';exploreStatus.textContent=interiorSubtitle.textContent;return}if(button.dataset.interiorAction==='window'){interiorWindowOpen=!interiorWindowOpen;syncExplore();const message=interiorWindowOpen?'Das Fenster ist geöffnet. Frische Luft und die Geräusche der Umgebung kommen herein.':'Das Fenster ist geschlossen. Der Innenraum ist wieder geschützt.';interiorTitle.textContent=interiorWindowOpen?'Frische Luft hereinlassen':'Fenster geschlossen';interiorSubtitle.textContent=message;exploreStatus.textContent=message;return}const data=(interiorActions[place]||{})[button.dataset.interiorAction];if(!data)return;interiorDetailFocused=!interiorDetailFocused;syncExplore();interiorTitle.textContent=interiorDetailFocused?data[0]+' hervorgehoben':data[0];interiorSubtitle.textContent=interiorDetailFocused?data[1]+' Das passende Raumelement ist jetzt optisch hervorgehoben.':'Die Hervorhebung wurde ausgeschaltet. '+data[1];exploreStatus.textContent=interiorSubtitle.textContent}));
-  document.getElementById('worldInteriorLight').addEventListener('click',()=>{if(!interior)return;interiorLightOn=!interiorLightOn;syncExplore();exploreStatus.textContent=interiorLightOn?'Das Innenlicht ist eingeschaltet. Der Raum ist heller und gemütlicher.':'Das Innenlicht ist ausgeschaltet. Es bleibt die natürliche Raumbeleuchtung.'});
-  exploreGo.addEventListener('click',()=>{if(interior){interior=false;syncExplore()}const n=exploreSelect.value;const target=document.querySelector('[data-world-stop="'+n+'"]');if(target)target.click();x=Math.max(-90,Math.min(90,(Number(n)-3.5)*18));y=Math.max(-25,Math.min(25,(Number(n)-3.5)*6));scene.style.setProperty('--move-x',x+'px');scene.style.setProperty('--move-y',y+'px');exploreStatus.textContent='Du bist am Wegpunkt „'+(target?target.textContent:'Station '+n)+'“ angekommen. Mit den Richtungstasten oder durch Ziehen kannst du dich von hier aus weiter umsehen.'});
-  exploreDoor.addEventListener('click',()=>{if(place==='lake'&&fkkInside){exploreStatus.textContent='Im getrennten FKK-Bereich gibt es hier keinen zusätzlichen Innenraum.';return}interior=true;syncExplore();exploreStatus.textContent='Du hast '+placeBuildings[place]+' betreten. Über „Gebäude verlassen“ kommst du zurück in die Landschaft.'});
-  exploreExit.addEventListener('click',()=>{interior=false;syncExplore();exploreStatus.textContent='Du bist wieder draußen und kannst die Landschaft weiter erkunden.'});
-  exploreNight.addEventListener('click',()=>{nightMode=!nightMode;scene.dataset.worldTime=nightMode?'night':'day';syncExplore();exploreStatus.textContent=nightMode?'Die Erlebniswelt zeigt jetzt eine vereinfachte Nachtstimmung.':'Die Erlebniswelt zeigt wieder die Tagesstimmung.'});
-  const discovery=document.getElementById('worldDiscoveryText');
-  const activityStatus=document.getElementById('worldActivityStatus');
-  const activityButtons=[...document.querySelectorAll('[data-world-activity]')];
-  let selectedWorldActivity='',activityContext='';
-  const worldActivities={
-   nature:[
-    {id:'family-play',label:'👨‍👩‍👧 Familienwiese',text:'Auf der Familienwiese können Kinder spielen, Bälle rollen, Drachen steigen lassen und gemeinsam mit Erwachsenen eine Pause machen.'},
-    {id:'nature-trail',label:'🌳 Entdeckerpfad',text:'Folge dem Naturpfad, entdecke Bäume, Vögel und kleine Tiere und halte an den Aussichtspunkten inne.'},
-    {id:'picnic',label:'🧺 Picknickplatz',text:'Am Rastplatz ist Zeit für ein Familienpicknick. Bitte bleibt auf den Wegen und nehmt Abfälle wieder mit.'},
-    {id:'playground',label:'🛝 Abenteuerspielplatz',text:'Der Spielplatz bietet Kletter-, Balancier- und Bewegungsmöglichkeiten für Kinder. Erwachsene behalten die Kleinen im Blick.'}
-   ],
-   sauna:[
-    {id:'sauna-rest',label:'🛋️ Ruhebereich',text:'Suche dir eine freie Ruheliege und erhole dich zwischen den Saunagängen. Gönne deinem Körper ausreichend Zeit.'},
-    {id:'sauna-cool',label:'🚿 Abkühlen',text:'Nach dem Saunagang kannst du duschen, an die frische Luft gehen und dich in deinem eigenen Tempo abkühlen.'},
-    {id:'sauna-plan',label:'♨️ Aufguss erleben',text:'Sieh dir den Ablauf für den normalen Saunabesuch oder ein separates Themen- und Showevent im Saunaprogramm an.'},
-    {id:'sauna-steam',label:'🌫️ Dampfbad',text:'Entdecke das Dampfbad als eigenen Wellnessbereich. Vor dem Wechsel gelten die üblichen Dusch- und Hygiene-Regeln.'}
-   ],
-   lake:[
-    {id:'water-world',label:'💦 Wasserwelt',text:'Entdecke den Wasserbereich mit Badezugang, Steg, Uferflächen und ruhigen Plätzen am See. Achte auf Wassertiefe und örtliche Hinweise.'},
-    {id:'lake-beach',label:'🏖️ Strandpause',text:'Suche dir einen freien Platz am allgemeinen, bekleideten Familienufer. Kinder und Erwachsene können hier gemeinsam entspannen.'},
-    {id:'lake-walk',label:'🚶 Ufer-Rundgang',text:'Folge dem Uferweg und entdecke Steg, Schilfbereiche und unterschiedliche Blicke auf den See.'},
-    {id:'water-play',label:'🛝 Wasser-Spielbereich',text:'Der zusätzliche Familien-Wasserbereich ist als Erlebnisidee vorgesehen: flache Spielflächen, kleine Rutschen und Wasserspiele – getrennt von der geschützten FKK-Bucht.'}
-   ],
-   zoo:[
-    {id:'zoo-watch',label:'🦒 Tiere beobachten',text:'Beobachte die Tiere ruhig aus den vorgesehenen Besucherbereichen. Gib ihnen Abstand und vermeide laute Geräusche.'},
-    {id:'zoo-habitat',label:'🌿 Lebensräume entdecken',text:'Entdecke, wie Gehege mit Schatten, Wasser, Rückzugsorten und abwechslungsreicher Umgebung gestaltet werden.'},
-    {id:'zoo-family',label:'👨‍👩‍👧 Familienrunde',text:'Gehe mit der Familie die Besucherroute entlang und mache an den Infotafeln und Sitzplätzen eine Pause.'},
-    {id:'zoo-aviary',label:'🦜 Vogelwelt',text:'Entdecke die Vogelvolieren und beobachte Flamingos und andere Vögel aus den Besucherbereichen. Füttern ist nur bei ausdrücklich ausgewiesenen Angeboten erlaubt.'}
-   ],
-   amusement:[
-    {id:'park-ride',label:'🎢 Fahrgeschäft',text:'Wähle eine Attraktion im Fahrgeschäft-Feld und starte dort deine animierte Mitfahrt.'},
-    {id:'park-family',label:'🎠 Familienbereich',text:'Entdecke die familienfreundlichen Attraktionen und ruhigeren Plätze im Park.'},
-    {id:'park-parade',label:'🎉 Park erleben',text:'Schlendere über den Themenweg, beobachte das Parkgeschehen und suche dir einen guten Platz für die nächste Vorführung.'},
-    {id:'park-water',label:'🌊 Wasserbahn',text:'Steige in die Wildwasserbahn ein und starte die lokale Mitfahrt über die Fahrgeschäft-Auswahl.'}
-   ],
-   fkk:[
-    {id:'fkk-sun',label:'☀️ Sonnenplatz',text:'Suche dir einen freien Platz in der getrennten FKK-Bucht und entspanne in natürlicher Umgebung.'},
-    {id:'fkk-swim',label:'🏊 Schwimmen',text:'Nutze den gekennzeichneten Wassereinstieg. Prüfe die örtlichen Bedingungen; es gibt hier keine erfundene Badeaufsicht.'},
-    {id:'fkk-walk',label:'🌾 Natur-Rundweg',text:'Gehe den geschützten Rundweg entlang und genieße die ruhige Uferlandschaft.'},
-    {id:'fkk-rest',label:'🌳 Schattenplatz',text:'Suche den ruhigen Schattenplatz unter Bäumen auf. Die FKK-Bucht bleibt ein separater Erwachsenenbereich ab 18 Jahren.'}
-   ]
-  };
-  const activitySeasonNotes={winter:'Im Winter passt sich die Aktivität der kalten Jahreszeit an.',spring:'Im Frühling zeigen sich frisches Grün und erste Blüten.',summer:'Im Sommer stehen lange Tage und die Außenbereiche im Mittelpunkt.',autumn:'Im Herbst prägen bunte Blätter und ruhigere Wege die Umgebung.'};
-  const expansionNames={nature:'Familien-Spielplatz, Picknicktisch und Naturpfad',sauna:'Saunaterrasse, Tauchbecken und Ruhehaus',lake:'Wasserrutsche, Planschbecken und Schwimmbereich',zoo:'Voliere, Felslandschaft, Tierteich und Infotafel',amusement:'Riesenrad, Imbiss und Blumenbeete',fkk:'Schattenpergola und Außendusche'};
-  function updateExpansionStatus(){
-   const context=place==='lake'&&fkkInside?'fkk':place;
-   if(exploreStatus&&!interior)exploreStatus.dataset.expansion=context;
-  }
-  function renderWorldActivities(){
-   const context=place==='lake'&&fkkInside?'fkk':place;
-   const key=context+'|'+(season==='auto'?detected:season);
-   if(key!==activityContext){activityContext=key;selectedWorldActivity='';scene.dataset.worldActivity='none'}
-   const items=worldActivities[context]||worldActivities.nature;
-   activityButtons.forEach((button,index)=>{const item=items[index];button.textContent=item.label;button.dataset.activityId=item.id;button.classList.toggle('active',selectedWorldActivity===item.id);button.setAttribute('aria-pressed',selectedWorldActivity===item.id?'true':'false')});
-   if(!selectedWorldActivity&&activityStatus)activityStatus.textContent=context==='fkk'?'Dieser abgetrennte Bereich ist ausschließlich für Erwachsene ab 18 Jahren. Wähle eine Aktivität in der FKK-Bucht.':'Wähle eine Aktivität für diesen Bereich. '+(activitySeasonNotes[season==='auto'?detected:season]||'');
-  }
-  activityButtons.forEach(button=>button.addEventListener('click',()=>{
-   const items=worldActivities[place==='lake'&&fkkInside?'fkk':place]||worldActivities.nature;
-   const item=items.find(entry=>entry.id===button.dataset.activityId);if(!item)return;
-   selectedWorldActivity=selectedWorldActivity===item.id?'':item.id;
-   scene.dataset.worldActivity=selectedWorldActivity||'none';
-   activityButtons.forEach(b=>{const active=b.dataset.activityId===selectedWorldActivity;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false')});
-   if(activityStatus)activityStatus.textContent=selectedWorldActivity?item.text+' '+(activitySeasonNotes[season==='auto'?detected:season]||''):'Die Aktivität wurde beendet. Du kannst eine andere auswählen.';
-   if(exploreStatus&&selectedWorldActivity)exploreStatus.textContent=item.text;
-  }));
-  const stopTexts={
-   nature:{1:'Du betrittst den Naturpark. Von hier aus überblickst du Wiesen, Wald und den Spazierweg.',2:'Der Weg führt an einer kleinen Lichtung vorbei. Hier kannst du die Landschaft aus einer anderen Perspektive betrachten.',3:'Ein naturnaher Rastplatz mit Sitzgelegenheiten lädt zu einer Pause ein.',4:'Ein schmaler Waldweg führt tiefer in den Baumbestand. Vögel und jahreszeitliche Veränderungen prägen die Umgebung.',5:'Ein Aussichtspunkt öffnet den Blick auf die Landschaft und den See.',6:'Am ruhigen Rückzugsplatz kannst du verweilen und die Natur beobachten.'},
-   sauna:{1:'Du kommst am Wellness-Empfang an. Hier beginnt der Besuch; Informationen und Wegweiser führen zu Umkleiden und Saunabereich.',2:'In der Umkleide werden Kleidung und persönliche Gegenstände sicher verstaut. Anschließend geht es in Richtung Duschbereich.',3:'Vor dem Saunagang wird gründlich geduscht. Das Fußbad ist ein weiterer typischer Schritt zur Vorbereitung.',4:'Im Saunavorraum prüfen die Gäste den Aufgussplan, warten auf den Einlass und nehmen Rücksicht auf die Ruhe im Saunabereich.',5:'Im Aufgussraum nehmen alle Gäste auf ihren Handtüchern Platz. Der Aufgussmeister betritt die Sauna mit rutschfesten Saunaschuhen, begrüßt die Runde und beginnt den angekündigten Ablauf.',6:'Nach dem Aufguss verlassen die Gäste die Sauna, kühlen sich mit Dusche oder Außenbereich ab und gehen anschließend in den Ruhebereich. Zwischen den Saunagängen ist ausreichend Erholung vorgesehen.'},
-   zoo:{1:'Du betrittst den Tierpark. Von hier führen breite Wege zu den verschiedenen Tierwelten und Gehegen.',2:'Am großen Savannengehege kannst du Giraffen, Zebras und Antilopen aus sicherer Entfernung beobachten.',3:'Im Raubtierbereich leben Löwen in einer weitläufigen Anlage mit Felsen, Schattenplätzen und Rückzugsbereichen.',4:'Am Wasserbereich beobachtest du Elefanten an einem großzügigen Naturteich.',5:'Die Volieren und Vogelanlagen bieten Raum für Flamingos und weitere Vogelarten.',6:'Am Familienbereich gibt es Sitzplätze und einen Überblick über den Park.'},
-   amusement:{1:'Du kommst am Haupteingang des Freizeitparks an. Von hier verteilen sich die Wege zu den Fahrgeschäften.',2:'Die Achterbahnstation: Wähle die Fahrt aus, steige ein und starte deine animierte Mitfahrt.',3:'Am Riesenrad steigst du in eine Gondel und erlebst eine langsame Rundfahrt mit Blick über den Park.',4:'Die Wildwasserbahn führt dich durch Kurven und einen spritzigen Wasserabschnitt.',5:'Auf dem Karussell kannst du eine gemütlichere Rundfahrt starten.',6:'Im Familienbereich findest du kleinere Fahrgeschäfte, Spielplätze und Plätze zum Ausruhen.'},
-   lake:{1:'Du erreichst den Zugang zum Natursee. Von hier führen Wege zu Liegewiesen und Uferbereichen.',2:'Ein kleiner Weg führt an den Umkleidemöglichkeiten vorbei, soweit sie am jeweiligen Badesee vorhanden sind.',3:'Vor dem Baden kannst du dich an geeigneten Stellen abduschen; Ausstattung und Infrastruktur unterscheiden sich je nach Standort.',4:'Der Uferweg führt zu den Zugängen und Einstiegsstellen. Bitte beachte örtliche Regeln und Hinweisschilder.',5:'Hier liegt die allgemeine Badezone mit Zugang zum Wasser. Daneben führt ein eigener Weg in die abgetrennte FKK-Bucht mit natürlicher Abschirmung durch Büsche und Bäume. Bitte beachte die örtliche Kennzeichnung und Regeln.',6:'Der separate FKK-Ruhebereich liegt geschützt hinter einer grünen Sichtbarriere. Eine kleine Sand- und Liegefläche lädt zum ruhigen Sonnen und Ausruhen ein; der Bereich ist vom allgemeinen Badeufer getrennt.'}
-  };
-  const stopLabels={nature:['① Eingang','② Lichtung','③ Rastplatz','④ Waldweg','⑤ Aussicht','⑥ Ruheplatz'],sauna:['① Empfang','② Umkleide','③ Dusche & Fußbad','④ Saunavorraum','⑤ Aufgussraum','⑥ Abkühlung & Ruhe'],lake:['① Zugang','② Umkleide','③ Dusche','④ Uferweg','⑤ Badezone','⑥ Ruheplatz'],zoo:['① Eingang','② Savanne','③ Löwenanlage','④ Wasserwelt','⑤ Vogelwelt','⑥ Familienbereich'],amusement:['① Eingang','② Achterbahn','③ Riesenrad','④ Wildwasserbahn','⑤ Karussell','⑥ Familienbereich']};
-  function updateStopLabels(){document.querySelectorAll('[data-world-stop]').forEach(b=>{const n=Number(b.dataset.worldStop);b.textContent=stopLabels[place][n-1]||('Station '+n)})}
-  function updateExploreOptions(){if(!exploreSelect)return;const current=exploreSelect.value||'1';exploreSelect.innerHTML=stopLabels[place].map((name,i)=>'<option value="'+(i+1)+'">'+name+'</option>').join('');exploreSelect.value=String(Math.min(6,Math.max(1,Number(current)||1)));exploreStatus.textContent='Bereich: '+titles[place][season==='auto'?detected:season]+'. Wähle einen Wegpunkt und gehe dorthin.';syncExplore()}
-  scene.dataset.worldStop='1';
-  document.querySelectorAll('[data-world-stop]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-world-stop]').forEach(x=>x.classList.toggle('active',x===b));scene.dataset.worldStop=b.dataset.worldStop;if(discovery)discovery.textContent=stopTexts[place][b.dataset.worldStop]}));
-
-  // Kabinen-Auswahl: lokale Szenenvariation ohne externe Daten.
-  const cabinSelect=document.getElementById('worldSaunaCabin');
-  const cabinTitle=document.getElementById('worldCabinTitle');
-  const cabinDescription=document.getElementById('worldCabinDescription');
-  const cabinData={
-   finnish:['Finnische Sauna','Klassischer heißer Saunaraum mit Holzverkleidung, mehreren Sitzebenen und einem Ofen mit heißen Steinen.'],
-   sanarium:['Sanarium','Milderes Saunaklima mit moderater Temperatur und höherer Luftfeuchtigkeit als in der klassischen finnischen Sauna.'],
-   steam:['Dampfbad','Warmer, sehr feuchter Raum mit dichterem Dampf und gefliesten oder steinernen Oberflächen statt klassischer Holzbank-Atmosphäre.'],
-   show:['Show-Aufgussraum','Ein Veranstaltungsraum für Themenaufgüsse mit abgestimmter Beleuchtung und Musik. Während des Aufgusses bleiben alle Gäste sitzen.']
-  };
-  function updateCabin(){
-   const info=cabinData[cabinSelect.value];
-   scene.dataset.saunaCabin=cabinSelect.value;
-   cabinTitle.textContent=info[0];cabinDescription.textContent=info[1];
-  }
-  cabinSelect.addEventListener('change',updateCabin);updateCabin();
-
-  // Aufguss-Demo: lokale Vorschau ohne Netzwerk oder globale Einstellungen.
-  const saunaPanel=document.getElementById('worldSaunaEvent');
-  const cabinPanel=document.getElementById('worldCabinPanel');
-  const eventType=document.getElementById('worldAufgussType');
-  const visitMode=document.getElementById('worldVisitMode');
-  const specialEventField=document.getElementById('worldSpecialEventField');
-  const stageTitle=document.getElementById('worldAufgussStageTitle');
-  const stageText=document.getElementById('worldAufgussStageText');
-  const stageStep=document.getElementById('worldAufgussStep');
-  const stageProgress=document.getElementById('worldAufgussProgress');
-  const startBtn=document.getElementById('worldAufgussStart');
-  const pauseBtn=document.getElementById('worldAufgussPause');
-  const stopBtn=document.getElementById('worldAufgussStop');
-  const eventNames={show:'Show-Aufguss',fire:'Eis und Feuer',orient:'Orientalische Nacht',viking:'Wikinger-Aufguss',comedy:'Comedy-Aufguss',longnight:'Lange Saunanacht',banja:'Russisches Banja-Ritual'};
-  const normalVisitSteps=[
-   ['Ankommen & Umkleiden','Die Gäste kommen in Ruhe an, ziehen sich um und verstauen ihre Sachen.'],
-   ['Duschen & vorbereiten','Vor dem Saunagang wird gründlich geduscht und das Handtuch vorbereitet.'],
-   ['Erster Saunagang','Die Gäste wählen eine freie Kabine, setzen sich entspannt hin und legen das Handtuch vollständig unter den Körper.'],
-   ['Klassischer Aufguss','Wenn gerade ein normaler Aufguss angeboten wird, kommt der Aufgussmeister mit rutschfesten Saunaschuhen herein. Wasser kommt auf die Steine; es folgen ruhige Wedelrunden ohne Showprogramm.'],
-   ['Abkühlen','Nach dem Saunagang gehen die Gäste hinaus, duschen oder kühlen sich an der frischen Luft ab.'],
-   ['Ruhepause','Die Gäste entspannen auf den Ruheliegen. Danach können sie einen weiteren Saunagang machen oder den Besuch beenden.']
-  ];
-  const banjaSteps=[
-   ['Banja-Abend & Begrüßung','Die Gäste kommen zum besonderen Banja-Angebot. Der Ablauf, die Hitze und die freiwillige Teilnahme am Wenik-Ritual werden vorher erklärt.'],
-   ['Aufwärmen','In der warmen Banja-Sauna sitzen die Gäste zunächst ruhig und gewöhnen sich an das feuchte, warme Klima. Niemand muss länger bleiben als angenehm.'],
-   ['Dampf vorbereiten','Der Banja-Meister gibt portionsweise Wasser auf die heißen Steine. Der Dampf wird langsam aufgebaut; die Gäste können jederzeit pausieren oder den Raum verlassen.'],
-   ['Wenik vorbereiten','Birken- oder Eichen-Wenik wird angefeuchtet und vorbereitet. Die Blätter werden sanft bewegt; das Ritual wird vorher erklärt und nur mit ausdrücklicher Zustimmung durchgeführt.'],
-   ['Sanftes Wenik-Ritual','Der Banja-Meister fächelt behutsam warme, duftende Luft mit dem Wenik zu. Falls vereinbart, folgen leichte, kontrollierte Berührungen mit den Zweigen – niemals schmerzhaft oder gegen den Willen eines Gastes.'],
-   ['Abkühlen & Erfrischen','Nach dem Ritual verlassen die Gäste die Hitze in ihrem eigenen Tempo, kühlen sich schonend ab und trinken Wasser.'],
-   ['Tee & Ruhe','Zum Abschluss gibt es eine längere Ruhepause, auf Wunsch Tee und Zeit zum Erholen.']
-  ];
-  const eventSteps=[
-   ['Einlass & Platz nehmen','Die Gäste betreten die Sauna, wählen ihren Platz und legen ihr Handtuch vollständig unter den Körper. Für die Show bleiben alle sitzen; wer sich unwohl fühlt, kann jederzeit hinausgehen.'],
-   ['Show-Begrüßung','Der Aufgussmeister kommt mit rutschfesten Saunaschuhen herein, begrüßt die Gäste und erklärt Thema, Duftfolge und sichere Abläufe.'],
-   ['Licht, Musik & Düfte','Die Musik startet passend zum gewählten Thema. Die Beleuchtung wechselt stimmungsvoll; mehrere abgestimmte Düfte werden für die Runden vorbereitet.'],
-   ['Erste Aufgussrunde','Der Meister gibt kontrolliert Wasser mit Duft auf die heißen Steine. Eine kräftige Dampfwolke steigt auf, dazu beginnt die erste passende Wedel-Choreografie.'],
-   ['Der Eis-Moment','Als besonderer Höhepunkt legt der Meister vorsichtig vorbereitete Eisstücke oder Duft-Eiskugeln auf die heißen Steine – kein Werfen in Richtung Gäste. Es zischt, schmilzt und erzeugt einen eindrucksvollen zusätzlichen Dampf- und Dufteffekt.'],
-   ['Finale: Wedelshow','Musik, Licht und mehrere Wedelrunden steigern sich zum Finale. Je nach Thema kommen rhythmische Choreografie, überraschende Musikwechsel und weitere Duftakzente hinzu. Effekte bleiben kontrolliert; echtes offenes Feuer gibt es nicht.'],
-   ['Abschluss & Verlassen','Der Meister beendet die Show klar und gibt den Gästen Zeit, die Sauna ruhig und ohne Gedränge zu verlassen.'],
-   ['Abkühlen & Erholen','Die Gäste duschen oder kühlen sich an der frischen Luft ab, trinken Wasser und gönnen sich eine Ruhepause.'] 
-  ];
-  const themedEventSteps={
-   show:eventSteps,
-   fire:[
-    ['Eis-und-Feuer-Abend','Die Gäste nehmen Platz. Der Meister erklärt die Show, die freiwillige Teilnahme und dass Feuer nur als Lichtwirkung dargestellt wird.'],
-    ['Glutstimmung','Warme rot-orange Beleuchtung und kraftvolle Musik erzeugen eine Glut-Atmosphäre – ohne offene Flammen oder Brandstoffe.'],
-    ['Erste Hitzewelle','Ein dosierter Duftaufguss steigt auf. Der Meister verteilt den Dampf mit kontrollierten, kräftigen Wedelbewegungen.'],
-    ['Eiskugeln auf den Steinen','Vorbereitete Eis- oder Duftkugeln werden vorsichtig direkt auf die heißen Steine gelegt. Das Zischen und der zusätzliche Dampf bilden den Kältekontrast – nichts wird zu Gästen geworfen.'],
-    ['Handtuch-Figuren im Glutlicht','Der Meister verbindet schnelle Achter, diagonale Schwünge und fließende Drehungen mit dem Musikrhythmus. Die Bewegungen bleiben kontrolliert und mit Abstand zu Gästen und Ofen.'],
-    ['Feuerfinale aus Licht','Die Lichtstimmung wechselt dynamisch zwischen warmem Glühen und kühlen Blautönen. Eine letzte abgestimmte Wedelrunde bildet das Finale.'],
-    ['Abkühlen & Ruhe','Die Gäste verlassen die Kabine ohne Eile, kühlen sich ab, trinken Wasser und ruhen.']
-   ],
-   orient:[
-    ['Orientalische Nacht – Begrüßung','Der Meister stellt den Ablauf vor. Die Gäste nehmen bequem Platz und können bei Duftempfindlichkeit jederzeit aussetzen.'],
-    ['Stimmung & Klang','Sanfte orientalisch inspirierte Instrumentalmusik und warme Laternen-Lichtstimmung schaffen den Rahmen.'],
-    ['Duftreise','Milde, vorher angekündigte Duftnoten – beispielsweise Orange oder Rose – werden sparsam und passend zur Verträglichkeit eingesetzt.'],
-    ['Dampf & Fächer','Der Meister gibt dosiert Wasser auf die Steine und verteilt den Dampf in ruhigen, fließenden Wedelbewegungen.'],
-    ['Tuch-Tanz im Lichterglanz','Der Meister führt elegante Handtuch-Schleifen, fließende Achter und sanfte Drehungen passend zur Musik vor – ohne Gäste zu berühren.'],
-    ['Finale im Lichterglanz','Musik und Licht steigern sich zu einer letzten Choreografie; ein sanfter Duftabschluss rundet das Erlebnis ab.'],
-    ['Abkühlen & Teepause','Nach dem Verlassen der Sauna folgen Abkühlung, Wasser und eine längere Ruhepause.']
-   ],
-   viking:[
-    ['Wikinger-Aufguss – Ankunft','Die Gäste nehmen Platz. Der Meister erklärt das Thema und kündigt Musik, Düfte und den kräftigen Showcharakter an.'],
-    ['Trommeln & Nordlicht','Rhythmische Trommelmusik trifft auf eine nordisch inspirierte Lichtstimmung.'],
-    ['Waldduft','Eine passende, sparsam dosierte Nadelholz-Duftnote begleitet den ersten Aufguss.'],
-    ['Kraftvolle Wedelrunde','Der Meister steigert die Dampfverteilung mit einer präzisen, rhythmischen Choreografie.'],
-    ['Wikinger-Handtuchshow','Zu den Trommeln zeigt der Meister kraftvolle, aber kontrollierte Handtuch-Achter, weite diagonale Schwünge und präzise Richtungswechsel.'],
-    ['Eiszeichen & großes Finale','Eine vorbereitete Eis- oder Duftkugel wird sicher auf die Steine gelegt. Zischen, Dampf und Trommelrhythmus begleiten die letzte Wedelrunde.'],
-    ['Ausklang','Die Gäste verlassen die Sauna in Ruhe, kühlen sich ab und erholen sich.']
-   ],
-   comedy:[
-    ['Comedy-Aufguss – Ansage','Der Meister begrüßt die Gäste mit einem lockeren Spruch und erklärt, dass niemand mitmachen oder aufstehen muss.'],
-    ['Musik mit Überraschung','Ein überraschender, humorvoller Musikwechsel leitet die erste Runde ein.'],
-    ['Dampf mit Augenzwinkern','Der erste Aufguss wird mit übertrieben ernster Moderation und sauberer Wedeltechnik begleitet.'],
-    ['Handtuch-Klamauk','Der Meister kombiniert übertriebene Verbeugungen mit sicheren Handtuch-Schleifen, kleinen Drehungen und überraschenden Stopps im Takt. Die Gäste bleiben sitzen.'],
-    ['Der große Wedel-Moment','Ein geplanter Rhythmuswechsel sorgt für den Höhepunkt – die Gäste bleiben sicher sitzen.'],
-    ['Eis-Pointe','Eine kleine Duft-Eiskugel landet vorsichtig auf den heißen Steinen und liefert das zischende Schluss-Gag-Geräusch.'],
-    ['Verabschiedung','Der Meister beendet die Show mit einem letzten Spruch. Danach folgen Abkühlung und Ruhe.']
-   ],
-   longnight:[
-    ['Lange Saunanacht – Einlass','Die Gäste erhalten einen Überblick über den Abendplan mit mehreren getrennten Aufgussrunden und ausreichend Pausen.'],
-    ['Erste Runde: Sanfter Auftakt','Ein milderer Themenaufguss eröffnet den Abend. Die Gäste können die Intensität selbst einschätzen und jederzeit aussetzen.'],
-    ['Lange Pause','Außerhalb der Sauna ist Zeit für Duschen, Abkühlung, Wasser und Ruhe. Es gibt keinen durchgehenden Hitzemarathon.'],
-    ['Zweite Runde: Duft & Musik','Ein kräftigerer Show-Aufguss verbindet abgestimmte Düfte, Musik und mehrere Wedelrunden.'],
-    ['Handtuch-Showfinale','Eine längere Handtuch-Choreografie mit Achterfiguren, weiten Bögen und synchronen Bewegungen verbindet die Musik mit dem Dampf.'],
-    ['Finale: Eis und Dampf','Als Höhepunkt wird eine vorbereitete Duft-Eiskugel vorsichtig auf die heißen Steine gelegt. Eine letzte Choreografie beendet das Programm.'],
-    ['Nacht-Ausklang','Die Gäste kühlen sich in ihrem eigenen Tempo ab, trinken Wasser und können anschließend entspannen.']
-   ]
-  };
-  function currentVisitSteps(){return visitMode.value==='normal'?normalVisitSteps:(eventType.value==='banja'?banjaSteps:(themedEventSteps[eventType.value]||eventSteps))}
-  function currentVisitName(){return visitMode.value==='normal'?'Normaler Saunabesuch':eventNames[eventType.value]}
-  function paintVisitMode(){
-   const special=visitMode.value==='event';
-   specialEventField.classList.toggle('hidden',!special);
-   stopEvent();
-   stageTitle.textContent=special?'Besonderes Event bereit':'Normaler Saunabesuch bereit';
-   stageText.textContent=special?'Wähle ein Show- oder Themenprogramm und starte das Event.':'Ein entspannter Saunatag mit normalem Saunieren und gegebenenfalls einem klassischen Aufguss – ohne Showprogramm.';
-  }
-  function paintEvent(){
-   const steps=currentVisitSteps(),data=steps[eventIndex];
-   scene.classList.toggle('towel-show-active',/handtuch|wedelshow|wedel-choreografie/i.test(data[0]));
-   stageTitle.textContent=data[0];stageText.textContent=data[1];
-   stageStep.textContent=(eventIndex+1)+' von '+steps.length+' · '+currentVisitName();
-   stageProgress.style.width=((eventIndex+1)/steps.length*100)+'%';
-   startBtn.disabled=eventRunning&&!eventPaused;
-   pauseBtn.disabled=!eventRunning&&!eventPaused;
-   pauseBtn.textContent=eventPaused?'▶ Fortsetzen':'Ⅱ Pause';
-   stopBtn.disabled=!eventRunning&&!eventPaused;
-  }
-  function stopEvent(){
-   scene.classList.remove('towel-show-active');
-   if(eventTimer){clearInterval(eventTimer);eventTimer=null}
-   eventRunning=false;eventPaused=false;eventIndex=0;
-   stageTitle.textContent=visitMode.value==='normal'?'Normaler Saunabesuch bereit':'Besonderes Event bereit';
-   stageText.textContent=visitMode.value==='normal'?'Ein entspannter Saunatag mit normalem Saunieren und gegebenenfalls klassischem Aufguss.':'Wähle ein Show- oder Themenprogramm und starte das Event.';
-   stageStep.textContent='Noch nicht gestartet';stageProgress.style.width='0%';
-   startBtn.disabled=false;pauseBtn.disabled=true;pauseBtn.textContent='Ⅱ Pause';stopBtn.disabled=true;
-  }
-  function advanceEvent(){
-   if(eventIndex<currentVisitSteps().length-1){eventIndex++;paintEvent()}
-   else{clearInterval(eventTimer);eventTimer=null;eventRunning=false;eventPaused=false;scene.classList.remove('towel-show-active');stageTitle.textContent=visitMode.value==='normal'?'Saunabesuch abgeschlossen':'Event beendet';stageText.textContent=visitMode.value==='normal'?'Der normale Saunabesuch ist durchlaufen. Jetzt folgen weitere Ruhe oder ein weiterer Saunagang.':'Das besondere Programm ist abgeschlossen. Jetzt folgen Abkühlung und Ruhephase.';stageStep.textContent='Alle Schritte durchlaufen';startBtn.disabled=false;pauseBtn.disabled=true;stopBtn.disabled=false}
-  }
-  startBtn.addEventListener('click',()=>{
-   if(eventRunning&&!eventPaused)return;
-   if(eventPaused){eventPaused=false;eventRunning=true;eventTimer=setInterval(advanceEvent,5000);paintEvent();return}
-   eventIndex=0;eventRunning=true;eventPaused=false;paintEvent();eventTimer=setInterval(advanceEvent,5000);
-  });
-  pauseBtn.addEventListener('click',()=>{
-   if(!eventRunning&&!eventPaused)return;
-   if(eventPaused){eventPaused=false;eventRunning=true;eventTimer=setInterval(advanceEvent,5000)}
-   else{if(eventTimer)clearInterval(eventTimer);eventTimer=null;eventRunning=false;eventPaused=true}
-   paintEvent();
-  });
-  stopBtn.addEventListener('click',stopEvent);
-  eventType.addEventListener('change',()=>{stopEvent();stageText.textContent='Ausgewählt: '+eventNames[eventType.value]+'. Starte das besondere Event.'});
-  visitMode.addEventListener('change',paintVisitMode);
-  paintVisitMode();
-
-  // Tierpark-/Freizeitpark-Panels und lokale Mitfahrt-Steuerung.
-  const zooPanel=document.getElementById('worldZooPanel'),parkPanel=document.getElementById('worldParkPanel');
-  const rideSelect=document.getElementById('worldRideSelect'),rideStatus=document.getElementById('worldRideStatus');
-  const rideStart=document.getElementById('worldRideStart'),ridePause=document.getElementById('worldRidePause'),rideStop=document.getElementById('worldRideStop');
-  const rideNames={coaster:'Achterbahn',wheel:'Riesenrad',flume:'Wildwasserbahn',carousel:'Karussell'};
-  let rideTimer=null,rideActive=false,ridePaused=false;
-  function finishRide(message){if(rideTimer)clearTimeout(rideTimer);rideTimer=null;rideActive=false;ridePaused=false;scene.classList.remove('is-riding-coaster','is-riding-wheel','is-riding-flume','is-riding-carousel','ride-paused');rideStart.disabled=false;ridePause.disabled=true;rideStop.disabled=true;ridePause.textContent='Ⅱ Pause';rideStatus.textContent=message}
-  function startRide(){finishRide('Du steigst in die '+rideNames[rideSelect.value]+' ein …');rideActive=true;scene.classList.add('is-riding-'+rideSelect.value);rideStart.disabled=true;ridePause.disabled=false;rideStop.disabled=false;rideStatus.textContent='Fahrt läuft: '+rideNames[rideSelect.value]+'. Du bist mit an Bord!';rideTimer=setTimeout(()=>finishRide('Die Fahrt ist beendet. Du bist sicher an der Station angekommen.'),16000)}
-  rideStart.addEventListener('click',startRide);
-  ridePause.addEventListener('click',()=>{if(!rideActive)return;ridePaused=!ridePaused;scene.classList.toggle('ride-paused',ridePaused);ridePause.textContent=ridePaused?'▶ Weiter':'Ⅱ Pause';rideStatus.textContent=ridePaused?'Die '+rideNames[rideSelect.value]+' steht gerade – du kannst die Fahrt fortsetzen.':'Die Fahrt mit der '+rideNames[rideSelect.value]+' geht weiter.';if(rideTimer){clearTimeout(rideTimer);rideTimer=null}if(!ridePaused)rideTimer=setTimeout(()=>finishRide('Die Fahrt ist beendet. Du bist sicher an der Station angekommen.'),16000)});
-  rideStop.addEventListener('click',()=>finishRide('Du bist ausgestiegen. Wähle eine andere Attraktion oder fahre noch einmal.'));
-  rideSelect.addEventListener('change',()=>{if(rideActive)finishRide('Attraktion gewechselt. Du kannst jetzt '+rideNames[rideSelect.value]+' fahren.')});
-  const oldPaint=paint;
-  paint=function(){oldPaint();if(zooPanel)zooPanel.classList.toggle('hidden',place!=='zoo');if(parkPanel)parkPanel.classList.toggle('hidden',place!=='amusement');if(place!=='amusement'&&rideActive)finishRide('Du hast den Freizeitpark verlassen. Die Fahrt wurde beendet.');const activeStop=document.querySelector('[data-world-stop].active');updateStopLabels();if(discovery&&activeStop)discovery.textContent=stopTexts[place][activeStop.dataset.worldStop]};
-  paint();syncExplore();
- })();
 
 </script>
 
