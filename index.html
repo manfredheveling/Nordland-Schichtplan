@@ -3092,7 +3092,27 @@ function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
 let stride=37;while(gcd(stride,count)!==1)stride+=2;
 const index=((slot*stride+shiftIndex*31)%count+count)%count;
 const verse=(pool[Math.floor(index/extras.length)]+'|'+extras[index%extras.length]).replace('{other}',other?other.plan:'andere').split('|').join('\n');
-card.querySelector('.rhyme-text').textContent=verse;lastKey=key;
+// Time-aware standalone rhymes, frozen at the shared ten-minute boundary.
+function durationDE(ms){const m=Math.max(0,Math.floor(ms/60000)),h=Math.floor(m/60),r=m%60;return [h?h+' '+(h===1?'Stunde':'Stunden'):'',r?r+' '+(r===1?'Minute':'Minuten'):''].filter(Boolean).join(' und ')||'0 Minuten';}
+const timedRhymes=[
+(e,r,t)=>e+' geschafft, der Rücken kracht,\nwer hat sich diesen Scheiß erdacht?',
+(e,r,t)=>'Noch '+r+', welch eine Qual,\ndanach kann mich der Laden mal.',
+(e,r,t)=>'Um '+t+' Uhr ist der Kaffee leer,\nnoch '+r+' – ich kann nicht mehr.',
+(e,r,t)=>e+' rum, der Sack hängt schwer,\nmein Sofa ruft, ich hör es schon von hierher.',
+(e,r,t)=>'Noch '+r+', der Hintern brennt,\nwie schön, wenn man sein Schichtende kennt.',
+(e,r,t)=>'Um '+t+' Uhr, der Darm macht Druck,\naufs stille Örtchen, ruckizuck.',
+(e,r,t)=>e+' geschafft, die Laune im Keller,\nwarum läuft diese Scheißuhr nicht schneller?',
+(e,r,t)=>'Noch '+r+', dann ist Schluss,\nzu Hause wartet ein Feierabendkuss.',
+(e,r,t)=>'Um '+t+' Uhr, der Rücken knackt,\nmein innerer Schweinehund hat längst gepackt.',
+(e,r,t)=>e+' rum, die Hose klebt,\nwer hätte gedacht, dass man das überlebt?'
+];
+let displayVerse=verse;
+if(cur && (typeof currentLanguage==='undefined'||currentLanguage==='de') && slot%2===0){
+ const elapsed=durationDE(now-cur.start),remaining=durationDE(cur.end-now);
+ const clock=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
+ displayVerse=timedRhymes[(Math.floor(slot/2)+shiftIndex*3)%timedRhymes.length](elapsed,remaining,clock);
+}
+card.querySelector('.rhyme-text').textContent=displayVerse;lastKey=key;
 }catch(e){console.warn('Schichthumor',e);}}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);window.addEventListener('focus',tick);window.addEventListener('pageshow',tick);
 })();
