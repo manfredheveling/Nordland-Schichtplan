@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-04-rhymes-only-67">
+<meta name="nordland-build" content="2026-12-05-timed-v1">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3085,7 +3085,7 @@ else if(prev&&now-prev.end<3*3600000){kind='after';label='Feierabend';}
 else if(next&&iso(next.start)===date){kind='before'+next.code;label='Schicht steht bevor';}
 else if(next&&iso(next.start)===iso(plus(now,1))){kind='last';label='Letzter freier Tag';}
 else{kind='free';label='Freier Tag';}
-const key=plan+'|'+kind+'|'+slot;if(key===lastKey)return;
+const key=plan+'|'+kind+'|'+slot+'|'+(typeof currentLanguage==='undefined'?'de':currentLanguage);if(key===lastKey)return;
 const pool=[...new Set(pools[kind])],count=pool.length;
 const shiftIndex=Math.max(0,['A','B','C','D'].indexOf(String(plan).toUpperCase()));
 function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
@@ -3107,11 +3107,16 @@ const timedRhymes=[
 (e,r,t)=>e+' rum, die Hose klebt,\nwer hätte gedacht, dass man das überlebt?'
 ];
 let displayVerse=verse;
-if(cur && (typeof currentLanguage==='undefined'||currentLanguage==='de') && slot%2===0){
- const elapsed=durationDE(now-cur.start),remaining=durationDE(cur.end-now);
- const clock=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now);
- displayVerse=timedRhymes[(Math.floor(slot/2)+shiftIndex*3)%timedRhymes.length](elapsed,remaining,clock);
-}
+const timedV1={"de":["Noch {r}, welch eine Qual,\ndanach kann mich der Laden mal.","Um {t} ist der Kaffee leer,\nmein Sofa ruft, ich kann nicht mehr.","{e} geschafft, die Hose klebt,\nwer hätte gedacht, dass man das überlebt?"],"en":["{r} left in this bloody hell,\nthen work can kiss my arse farewell.","At {t} my coffee's gone,\nmy sofa calls: come on, come on.","{e} done, my trousers stick,\nwho knew survival felt this sick?"],"nl":["Nog {r}, wat een gezeik,\nstraks ben ik thuis weer koning te rijk.","Om {t} is de koffie op,\nmijn bank roept: kom, hou ermee op.","{e} gewerkt, mijn broek zit vast,\nwie had gedacht dat ik dit overleef, gast?"],"fr":["Encore {r} dans ce foutoir,\naprès, le boulot peut aller se faire voir.","À {t}, plus de café,\nmon canapé me crie de rentrer.","{e} de boulot, le pantalon collé,\nqui aurait cru que j'allais y survivre ?"],"pl":["Jeszcze {r} tej mordęgi,\npotem mam robotę w dupie, bez przysięgi.","O {t} kawa się skończyła,\nkanapa już mnie zaprosiła.","{e} za mną, spodnie przyklejone,\nkto by pomyślał, że przeżyję tę zmianę?"],"ru":["Ещё {r} терпеть этот ад,\nа после работы — ни шагу назад.","В {t} кофе уже нет,\nдиван мне шлёт большой привет.","{e} позади, штаны прилипли к телу,\nкто знал, что я ещё переживу смену?"],"uk":["Ще {r} терпіти цей дурдом,\nа потім хай робота йде під три чорти.","О {t} кави вже нема,\nдиван гукає: йди додому!","{e} позаду, штани прилипли,\nхто б подумав, що я це переживу?"],"tr":["Daha {r} bu çile,\nsonra işin canı cehenneme.","Saat {t}, kahve bitti,\nkoltuk beni eve davet etti.","{e} geçti, pantolon yapıştı,\nkim derdi ki bu vardiya sağ salim atlatılır?"],"ro":["Încă {r} în iadul ăsta,\napoi să se ducă naibii munca asta.","La {t} cafeaua s-a terminat,\ncanapeaua m-a chemat.","{e} muncite, pantalonii s-au lipit,\ncine credea că mai ies de aici viu?"],"hr":["Još {r} ove muke,\nonda nek posao ide k vragu.","U {t} kave više nema,\nkauč me kod kuće čeka.","{e} iza mene, hlače se lijepe,\ntko bi rekao da ću preživjeti smjenu?"],"bs":["Još {r} ove muke,\nonda nek posao ide dođavola.","U {t} kafe više nema,\nkauč me kod kuće čeka.","{e} iza mene, hlače se lijepe,\nko bi rekao da ću preživjeti smjenu?"],"sr":["Још {r} ове муке,\nонда нек посао иде дођавола.","У {t} кафе више нема,\nкауч ме код куће чека.","{e} иза мене, панталоне се лепе,\nко би рекао да ћу преживети смену?"]};
+if(cur && slot%2===0){
+ const lang=typeof currentLanguage==='undefined'?'de':currentLanguage;
+ const locale=lang==='sr'?'sr-Cyrl':lang;
+ const formatDuration=ms=>{const m=Math.max(0,Math.floor(ms/60000));return [Math.floor(m/60)?new Intl.NumberFormat(locale,{style:'unit',unit:'hour',unitDisplay:'long'}).format(Math.floor(m/60)):'',m%60||m===0?new Intl.NumberFormat(locale,{style:'unit',unit:'minute',unitDisplay:'long'}).format(m%60):''].filter(Boolean).join(' ');};
+ const values={e:formatDuration(now-cur.start),r:formatDuration(cur.end-now),t:new Intl.DateTimeFormat(locale,{timeZone:'Europe/Berlin',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(now)};
+ const id=(Math.floor(slot/2)+shiftIndex)%3;
+ displayVerse=(timedV1[lang]||timedV1.de)[id].replace(/\{([ert])\}/g,(_,k)=>values[k]);
+ card.dataset.jokeId='timed-v1-'+id;
+}else{delete card.dataset.jokeId;}
 card.querySelector('.rhyme-text').textContent=displayVerse;lastKey=key;
 }catch(e){console.warn('Schichthumor',e);}}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);window.addEventListener('focus',tick);window.addEventListener('pageshow',tick);
