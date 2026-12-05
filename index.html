@@ -3116,7 +3116,13 @@ if(cur && slot%2===0){
  const id=(Math.floor(slot/2)+shiftIndex)%3;
  displayVerse=(timedV1[lang]||timedV1.de)[id].replace(/\{([ert])\}/g,(_,k)=>values[k]);
  card.dataset.jokeId='timed-v1-'+id;
-}else{delete card.dataset.jokeId;}
+}else{
+ // Stable content identity for legacy standalone jokes; independent of array position.
+ let hash=2166136261;
+ for(const ch of pool[index]){hash=Math.imul(hash^ch.codePointAt(0),16777619)>>>0;}
+ card.dataset.jokeId='legacy-v1-'+hash.toString(16).padStart(8,'0');
+}
+// Only a verified manifest entry may supply an animation. Until then retain text.
 card.querySelector('.rhyme-text').textContent=displayVerse;lastKey=key;
 }catch(e){console.warn('Schichthumor',e);}}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);window.addEventListener('focus',tick);window.addEventListener('pageshow',tick);
