@@ -3086,12 +3086,12 @@ else if(next&&iso(next.start)===date){kind='before'+next.code;label='Schicht ste
 else if(next&&iso(next.start)===iso(plus(now,1))){kind='last';label='Letzter freier Tag';}
 else{kind='free';label='Freier Tag';}
 const key=plan+'|'+kind+'|'+slot;if(key===lastKey)return;
-const pool=pools[kind],count=pool.length*extras.length;
+const pool=[...new Set(pools[kind])],count=pool.length;
 const shiftIndex=Math.max(0,['A','B','C','D'].indexOf(String(plan).toUpperCase()));
 function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
 let stride=37;while(gcd(stride,count)!==1)stride+=2;
 const index=((slot*stride+shiftIndex*31)%count+count)%count;
-const verse=(pool[Math.floor(index/extras.length)]+'|'+extras[index%extras.length]).replace('{other}',other?other.plan:'andere').split('|').join('\n');
+const verse=pool[index].replace('{other}',other?other.plan:'andere').split('|').join('\n');
 // Time-aware standalone rhymes, frozen at the shared ten-minute boundary.
 function durationDE(ms){const m=Math.max(0,Math.floor(ms/60000)),h=Math.floor(m/60),r=m%60;return [h?h+' '+(h===1?'Stunde':'Stunden'):'',r?r+' '+(r===1?'Minute':'Minuten'):''].filter(Boolean).join(' und ')||'0 Minuten';}
 const timedRhymes=[
