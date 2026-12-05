@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-idle-scroll-fix-v10">
+<meta name="nordland-build" content="2026-12-05-shift-status-times-v11">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -1357,9 +1357,9 @@ header,main{position:relative;z-index:1}
     <button type="button" data-view-plan="D" aria-pressed="false">D-Schicht</button>
    </div>
    <div id="shiftStatusBoard" class="shift-status-board" aria-live="polite" aria-label="Aktuelle Schichtübersicht">
-    <div class="shift-status-item"><span>Wer war vorher da?</span><strong id="shiftStatusPrevious">–</strong></div>
-    <div class="shift-status-item current"><span>Wer arbeitet momentan?</span><strong id="shiftStatusCurrent">–</strong><small id="shiftStatusHandover" class="shift-status-handover" aria-live="polite"></small></div>
-    <div class="shift-status-item"><span>Wer löst dann ab?</span><strong id="shiftStatusNext">–</strong></div>
+    <div class="shift-status-item"><span>Wer war vorher da?</span><strong id="shiftStatusPrevious">–</strong><small id="shiftStatusPreviousTime" style="display:block;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums"></small></div>
+    <div class="shift-status-item current"><span>Wer arbeitet momentan?</span><strong id="shiftStatusCurrent">–</strong><small id="shiftStatusCurrentTime" style="display:block;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums"></small><small id="shiftStatusHandover" class="shift-status-handover" aria-live="polite"></small></div>
+    <div class="shift-status-item"><span>Wer löst dann ab?</span><strong id="shiftStatusNext">–</strong><small id="shiftStatusNextTime" style="display:block;font-size:11px;white-space:nowrap;font-variant-numeric:tabular-nums"></small></div>
    </div>
    <div class="calendar-layout"><div class="month-side" aria-hidden="true"><div class="month-picker" id="monthPicker"></div></div><div class="days-side"><p class="hint">F = Früh · S = Spät · N = Nacht · 🙂 = Frei.</p><div id="monthDayList" class="day-list compact"></div></div></div>
   </div>
@@ -2832,6 +2832,9 @@ function updateShiftStatus(){
  const board=$('shiftStatusBoard');if(board)board.classList.remove('handover-active');
  let currentIndex=-1;for(let i=0;i<events.length;i++){if(events[i].start<=now&&now<events[i].end){currentIndex=i;break;}}
  const label=e=>e?e.plan+'-Schicht':'Keine Zuordnung';
+ const time=d=>String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ const showTime=(key,e)=>{const el=$('shiftStatus'+key+'Time');if(el)el.textContent=e?time(e.start)+'–'+time(e.end):'';};
+ showTime('Previous',currentIndex>=0?events[currentIndex-1]:events.filter(e=>e.end<=now).pop());showTime('Current',events[currentIndex]);showTime('Next',currentIndex>=0?events[currentIndex+1]:events.find(e=>e.start>now));
  if(handoverEl)handoverEl.textContent='';
  if(currentIndex<0){let prior=-1,next=-1;for(let i=0;i<events.length;i++){if(events[i].end<=now)prior=i;if(next<0&&events[i].start>now)next=i;}prevEl.textContent=label(prior>=0?events[prior]:null);curEl.textContent='Zwischen den Schichten';nextEl.textContent=label(next>=0?events[next]:null);return;}
  const current=events[currentIndex],following=events[currentIndex+1];
