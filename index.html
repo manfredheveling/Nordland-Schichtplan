@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-handover-single-v12">
+<meta name="nordland-build" content="2026-12-05-admin-rhyme-preview-v13">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -1424,7 +1424,7 @@ header,main{position:relative;z-index:1}
  </nav>
  <section id="admin" class="hidden">
   <div class="card">
-   <div class="row"><h2 class="title">🔐 Admin-Bereich</h2><button type="button" id="adminExitBtn">Schließen</button></div>
+   <div class="row"><h2 class="title">🔐 Admin-Bereich</h2><button type="button" id="adminExitBtn">Schließen</button></div><button type="button" id="adminRhymePreviewBtn" style="width:100%;margin:10px 0">Sprüche &amp; GIF-Vorschau</button><div id="adminRhymePreview" hidden style="padding:10px;border:1px solid #888;border-radius:8px"><label for="adminRhymeKind">Situation</label><select id="adminRhymeKind" style="width:100%"></select><p id="adminRhymeCount"></p><div id="adminRhymeText" style="white-space:pre-line;font-weight:bold;padding:12px 0"></div><small id="adminRhymeId"></small><p id="adminRhymeGif">GIF: noch keine verifizierte Vorschau verfügbar</p><div class="row"><button type="button" id="adminRhymePrev">← Zurück</button><button type="button" id="adminRhymeNext">Weiter →</button></div></div>
    <p class="sub">Verwaltung des Admin-Kontakts und freiwillig übermittelter Supportdaten.</p>
    <div class="admin-status"><strong>WhatsApp-Kontakt:</strong> <span id="adminContactStatus">@Tweety0017 – reserviert, noch nicht freigeschaltet</span><br><span class="small">Es wird keine Telefonnummer angezeigt oder eingebaut. Der Kontakt-Button informiert derzeit, dass der Benutzername noch nicht erreichbar ist.</span></div>
    <div class="field"><label for="adminUsername">WhatsApp-Benutzername (optional)</label><input id="adminUsername" value="@Tweety0017" maxlength="40" autocomplete="off"></div>
@@ -3133,6 +3133,17 @@ if(cur && slot%2===0){
 // Only a verified manifest entry may supply an animation. Until then retain text.
 card.querySelector('.rhyme-text').textContent=displayVerse;lastKey=key;
 }catch(e){console.warn('Schichthumor',e);}}
+
+const previewBtn=document.getElementById('adminRhymePreviewBtn'),preview=document.getElementById('adminRhymePreview');
+if(previewBtn&&preview){
+ const sel=document.getElementById('adminRhymeKind');
+ const categories={work:'Während der Arbeit',timed:'Zeitbezogene Arbeitssprüche (Beispielzeiten)',start:'Schichtbeginn',night:'Nachtschicht',end:'Schichtende',sunday:'Sonntagsarbeit',beforeF:'Vor Frühschicht',beforeS:'Vor Spätschicht',beforeN:'Vor Nachtschicht',after:'Feierabend',free:'Frei',last:'Letzter freier Tag'};
+ const timedPreview=["Noch {r}, welch eine Qual,\ndanach kann mich der Laden mal.","Um {t} ist der Kaffee leer,\nmein Sofa ruft, ich kann nicht mehr.","{e} geschafft, die Hose klebt,\nwer hätte gedacht, dass man das überlebt?"];
+ for(const [key,name] of Object.entries(categories)){const opt=document.createElement('option');opt.value=key;opt.textContent=name;sel.appendChild(opt);}
+ let pos=0;
+ function renderPreview(){const kind=sel.value,items=kind==='timed'?timedPreview:[...new Set(pools[kind]||[])];if(!items.length)return;pos=(pos+items.length)%items.length;const raw=items[pos];let hash=2166136261;for(const ch of raw)hash=Math.imul(hash^ch.codePointAt(0),16777619)>>>0;document.getElementById('adminRhymeCount').textContent=(pos+1)+' / '+items.length;document.getElementById('adminRhymeText').textContent=raw.replace(/\|/g,'\n').replace(/\{other\}/g,'B').replace(/\{e\}/g,'3 Stunden').replace(/\{r\}/g,'5 Stunden').replace(/\{t\}/g,'08:30');document.getElementById('adminRhymeId').textContent=kind==='timed'?'timed-v1-'+pos:'legacy-v1-'+hash.toString(16).padStart(8,'0');}
+ previewBtn.onclick=()=>{preview.hidden=!preview.hidden;if(!preview.hidden)renderPreview();};sel.onchange=()=>{pos=0;renderPreview();};document.getElementById('adminRhymePrev').onclick=()=>{pos--;renderPreview();};document.getElementById('adminRhymeNext').onclick=()=>{pos++;renderPreview();};
+}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);window.addEventListener('focus',tick);window.addEventListener('pageshow',tick);
 })();
 </script>
