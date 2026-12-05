@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-gentle-scroll-v9">
+<meta name="nordland-build" content="2026-12-05-idle-scroll-fix-v10">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3129,29 +3129,29 @@ tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick)
 })();
 </script>
 <script id="nordland-idle-scroll">
-(()=> {
+(()=>{
  const idleMs=30000;
- let timer, touching=false, scrollToken=0;
- function align(behavior){
+ let last=Date.now(), token=0, done=false;
+ function activity(){last=Date.now();token++;done=false;}
+ function align(smooth){
   const card=document.getElementById('shiftRhymeCard');
   const calendar=document.getElementById('calendar');
-  if(document.hidden||touching||!card||!card.getClientRects().length||!calendar||calendar.classList.contains('hidden')||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return;
-  const target=Math.max(0,card.getBoundingClientRect().top+window.scrollY);
-  if(behavior!=='smooth'){window.scrollTo({top:target,left:0,behavior:'instant'});return;}
-  const start=window.scrollY, distance=target-start, token=++scrollToken;
-  if(Math.abs(distance)<2)return;
-  const duration=Math.min(3000,Math.max(1600,Math.abs(distance)*1.5));
-  const begin=performance.now();
-  function frame(now){if(token!==scrollToken||document.hidden||touching)return;const p=Math.min(1,(now-begin)/duration);const eased=p*p*(3-2*p);window.scrollTo({top:start+distance*eased,left:0,behavior:'instant'});if(p<1)requestAnimationFrame(frame);}
-  requestAnimationFrame(frame);
+  if(document.hidden||!card||!card.getClientRects().length||!calendar||calendar.classList.contains('hidden')||document.querySelector('dialog[open]'))return false;
+  const active=document.activeElement;
+  if(active&&active.matches('input:not([type=button]):not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable=true]'))return false;
+  const root=document.scrollingElement||document.documentElement;
+  const from=root.scrollTop,target=Math.max(0,card.getBoundingClientRect().top+from);
+  const distance=target-from, id=++token;
+  if(!smooth){root.scrollTop=target;return true;}
+  if(Math.abs(distance)<2)return true;
+  const duration=Math.min(3000,Math.max(1600,Math.abs(distance)*1.5)), begin=performance.now();
+  function frame(now){if(id!==token||document.hidden)return;const p=Math.min(1,(now-begin)/duration);root.scrollTop=from+distance*p*p*(3-2*p);if(p<1)requestAnimationFrame(frame);}
+  requestAnimationFrame(frame);return true;
  }
- function arm(){scrollToken++;clearTimeout(timer);timer=setTimeout(()=>{align('smooth');arm()},idleMs)}
- for(const event of ['pointermove','wheel','keydown','click','touchmove'])document.addEventListener(event,arm,{passive:true,capture:true});
- document.addEventListener('pointerdown',()=>{touching=true;arm()},{passive:true,capture:true});
- for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{touching=false;arm()},{passive:true,capture:true});
- window.addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>align('auto')));arm()},{once:true});
- document.addEventListener('visibilitychange',()=>{if(!document.hidden)arm()});
- arm();
+ for(const e of ['pointerdown','pointermove','pointerup','pointercancel','touchstart','touchmove','touchend','touchcancel','wheel','keydown','click'])document.addEventListener(e,activity,{capture:true,passive:true});
+ setInterval(()=>{if(!done&&Date.now()-last>=idleMs)done=align(true);},500);
+ window.addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>align(false)));activity();},{once:true});
+ document.addEventListener('visibilitychange',activity);
 })();
 </script>
 </body></html>
