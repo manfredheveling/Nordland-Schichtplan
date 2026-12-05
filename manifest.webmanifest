@@ -1,7 +1,6 @@
-
 {
-  "name": "Nordland – Schichtplan",
-  "short_name": "Nordland",
+  "name": "Nordland Schichtplan und Sprücheklopfer",
+  "short_name": "Nordland Schichtplan und Sprücheklopfer",
   "description": "Persönlicher Schichtkalender mit vier Schichtplänen",
   "lang": "de-DE",
   "start_url": "./",
@@ -24,4 +23,3 @@
     }
   ]
 }
-
