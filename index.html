@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-shift-status-times-v11">
+<meta name="nordland-build" content="2026-12-05-handover-single-v12">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -1333,6 +1333,11 @@ header,main{position:relative;z-index:1}
 
 <style id="advent-wreath-size-60">#adventHeader svg{width:60%!important;max-width:324px!important;height:auto!important;margin-inline:auto!important}</style>
 <style id="nordland-no-decorative-simulations">#adventHeader,#seasonWorld,#nordlandWeatherForeground,#nordland-santa-sky,#nordland-christmas-delivery,#holidayFilmPanel{display:none!important}</style>
+<style id="nordland-handover-single">
+#shiftStatusBoard.handover-active{grid-template-columns:minmax(0,1fr)!important}
+#shiftStatusBoard.handover-active>.shift-status-item:not(.current){display:none!important}
+#shiftStatusBoard.handover-active>.shift-status-item.current{grid-column:1/-1;width:100%;box-sizing:border-box}
+</style>
 </head>
 <body>
 <div id="seasonWorld" aria-hidden="true" data-season="winter"></div>
@@ -2840,7 +2845,7 @@ function updateShiftStatus(){
  const current=events[currentIndex],following=events[currentIndex+1];
  prevEl.textContent=label(events[currentIndex-1]);curEl.textContent=label(current);nextEl.textContent=label(following);
  if(handoverEl&&following&&following.start<=now&&now<current.end){
-  handoverEl.textContent='Wird gerade von der '+label(following)+' abgelöst';
+  handoverEl.textContent='Wird gerade von der '+label(following)+' abgelöst ('+time(following.start)+'–'+time(following.end)+')';
   handoverEl.style.display='block';
   if(board)board.classList.add('handover-active');
  }
