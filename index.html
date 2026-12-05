@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-idle-scroll-v7">
+<meta name="nordland-build" content="2026-12-05-idle-scroll-30s-v8">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3130,7 +3130,7 @@ tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick)
 </script>
 <script id="nordland-idle-scroll">
 (()=> {
- const idleMs=60000;
+ const idleMs=30000;
  let timer, touching=false;
  function align(behavior){
   const card=document.getElementById('shiftRhymeCard');
