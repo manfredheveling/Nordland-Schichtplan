@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "language": "de",
+  "source": "index.html, pools.free + harderRhymes.free; legacy FNV-1a as implemented in app",
+  "priority": "C",
+  "date": "2026-12-05",
+  "timezone": "Europe/Berlin",
+  "assumption": "Default C anchor 2026-11-09; local overrides may differ.",
+  "status": "storyboards-only",
+  "render": {
+    "width": 320,
+    "height": 180,
+    "fps": 12,
+    "durationSeconds": 6,
+    "loop": "continuous motion, gentle return or camera transition; no abrupt teleport",
+    "audio": false,
+    "text": "separate existing rhyme-text, no title or baked-in text",
+    "acceptance": "animated GIF with distinct frames, readable text outside image, verify ID and file before publishing"
+  },
+  "items": [
+    {
+      "id": "legacy-v1-952e3fd2",
+      "firstUpcomingSlot": "11:10",
+      "verse": "Die andern schuften, du hast frei|am Arsch geht dir ihr Leid vorbei",
+      "action": "Arbeiter hinter einem Fenster schieben einen Wagen; im Vordergrund klappt ein Urlauber seinen Liegestuhl auf, winkt grinsend und lehnt sich zurück.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Arbeiter hinter einem Fenster schieben einen Wagen; im Vordergrund klappt ein Urlauber seinen Liegestuhl auf, winkt grinsend und lehnt sich zurück."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    },
+    {
+      "id": "legacy-v1-4822b3f6",
+      "firstUpcomingSlot": "11:20",
+      "verse": "Die Kollegen schwitzen, du liegst bei ihr|danach gibt es Frühstück und kaltes Bier",
+      "action": "Ein bekleidetes erwachsenes Paar sitzt auf dem Bett, streckt sich und steht auf; die Kamera folgt zum Frühstückstisch, wo beide mit einem Glas anstoßen.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Ein bekleidetes erwachsenes Paar sitzt auf dem Bett, streckt sich und steht auf; die Kamera folgt zum Frühstückstisch, wo beide mit einem Glas anstoßen."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    },
+    {
+      "id": "legacy-v1-1c060aa2",
+      "firstUpcomingSlot": "11:30",
+      "verse": "Die andern schuften, der Sack hängt schwer|du holst dir noch ein Bierchen her",
+      "action": "Ein Mann erhebt sich vom Sofa, öffnet den Kühlschrank, nimmt eine Flasche heraus und setzt sich zufrieden wieder hin.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Ein Mann erhebt sich vom Sofa, öffnet den Kühlschrank, nimmt eine Flasche heraus und setzt sich zufrieden wieder hin."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    },
+    {
+      "id": "legacy-v1-d5551269",
+      "firstUpcomingSlot": "11:40",
+      "verse": "Die andern schuften sich den Arsch entzwei|du grinst ganz dreckig, denn du hast frei",
+      "action": "Ein Wecker klingelt optisch, ein Mann drückt ihn aus, zeigt auf den freien Kalendertag und zieht grinsend die Decke hoch.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Ein Wecker klingelt optisch, ein Mann drückt ihn aus, zeigt auf den freien Kalendertag und zieht grinsend die Decke hoch."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    },
+    {
+      "id": "legacy-v1-383ab43a",
+      "firstUpcomingSlot": "11:50",
+      "verse": "Die Kollegen schwitzen, du liegst im Bett|Schadenfreude ist doch wirklich nett",
+      "action": "Durch das Fenster sieht man einen Kollegen mit Arbeitstasche vorbeigehen; der Mann im Bett winkt, dreht sein Kissen um und kuschelt sich ein.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Durch das Fenster sieht man einen Kollegen mit Arbeitstasche vorbeigehen; der Mann im Bett winkt, dreht sein Kissen um und kuschelt sich ein."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    },
+    {
+      "id": "legacy-v1-d0d2cdc8",
+      "firstUpcomingSlot": "12:00",
+      "verse": "Die andern schuften für ihr Geld|du furzt gemütlich in die Welt",
+      "action": "Ein Mann entspannt auf dem Sofa; das Sitzkissen hebt sich kurz, die Katze schaut empört und springt herunter, der Mann zuckt grinsend die Schultern.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Ein Mann entspannt auf dem Sofa; das Sitzkissen hebt sich kurz, die Katze schaut empört und springt herunter, der Mann zuckt grinsend die Schultern."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    },
+    {
+      "id": "legacy-v1-157dc9b8",
+      "firstUpcomingSlot": "12:10",
+      "verse": "Die {other}-Schicht schuftet, der Schweiß läuft am Sack|du sitzt auf der Terrasse und leerst dein Sixpack",
+      "action": "Auf der Terrasse stellt ein Mann einen Getränkekarton auf den Tisch, öffnet eine Flasche und lehnt sich zurück; hinter dem Gartenzaun fährt ein Arbeitsbus vorbei.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Auf der Terrasse stellt ein Mann einen Getränkekarton auf den Tisch, öffnet eine Flasche und lehnt sich zurück; hinter dem Gartenzaun fährt ein Arbeitsbus vorbei."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    },
+    {
+      "id": "legacy-v1-291d47a2",
+      "firstUpcomingSlot": "12:20",
+      "verse": "Die andern schuften, du trinkst Bier|so gefällt das Leben dir",
+      "action": "Ein Mann stellt seine Arbeitsschuhe in den Schrank, schlüpft in Hausschuhe, setzt sich an den Gartentisch und hebt zufrieden sein Glas.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Ein Mann stellt seine Arbeitsschuhe in den Schrank, schlüpft in Hausschuhe, setzt sich an den Gartentisch und hebt zufrieden sein Glas."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    },
+    {
+      "id": "legacy-v1-9aa68e1b",
+      "firstUpcomingSlot": "12:30",
+      "verse": "Die andern schuften voller Qual|du hast die freie Sofawahl",
+      "action": "Ein Mann probiert nacheinander zwei Sofaplätze, rückt ein Kissen zurecht und lässt sich mit Fernbedienung auf den bequemeren Platz fallen.",
+      "beats": [
+        {
+          "seconds": "0–1.5",
+          "direction": "Establish scene and initial pose."
+        },
+        {
+          "seconds": "1.5–4.5",
+          "direction": "Ein Mann probiert nacheinander zwei Sofaplätze, rückt ein Kissen zurecht und lässt sich mit Fernbedienung auf den bequemeren Platz fallen."
+        },
+        {
+          "seconds": "4.5–6",
+          "direction": "Hold reaction briefly and ease into repeat."
+        }
+      ]
+    }
+  ]
+}
