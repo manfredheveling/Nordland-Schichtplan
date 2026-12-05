@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-calendar-no-heading-v6">
+<meta name="nordland-build" content="2026-12-05-idle-scroll-v7">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3126,6 +3126,25 @@ if(cur && slot%2===0){
 card.querySelector('.rhyme-text').textContent=displayVerse;lastKey=key;
 }catch(e){console.warn('Schichthumor',e);}}
 tick();setInterval(tick,1000);document.addEventListener('visibilitychange',tick);window.addEventListener('focus',tick);window.addEventListener('pageshow',tick);
+})();
+</script>
+<script id="nordland-idle-scroll">
+(()=> {
+ const idleMs=60000;
+ let timer, touching=false;
+ function align(behavior){
+  const card=document.getElementById('shiftRhymeCard');
+  const calendar=document.getElementById('calendar');
+  if(document.hidden||touching||!card||!card.getClientRects().length||!calendar||calendar.classList.contains('hidden')||document.querySelector('dialog[open]')||document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return;
+  window.scrollTo({top:Math.max(0,card.getBoundingClientRect().top+window.scrollY),left:0,behavior});
+ }
+ function arm(){clearTimeout(timer);timer=setTimeout(()=>{align('smooth');arm()},idleMs)}
+ for(const event of ['pointermove','wheel','keydown','click','touchmove'])document.addEventListener(event,arm,{passive:true,capture:true});
+ document.addEventListener('pointerdown',()=>{touching=true;arm()},{passive:true,capture:true});
+ for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{touching=false;arm()},{passive:true,capture:true});
+ window.addEventListener('load',()=>{requestAnimationFrame(()=>requestAnimationFrame(()=>align('auto')));arm()},{once:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)arm()});
+ arm();
 })();
 </script>
 </body></html>
