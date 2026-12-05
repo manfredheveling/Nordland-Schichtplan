@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-spruecheklopfer-heading-v3">
+<meta name="nordland-build" content="2026-12-05-rhyme-no-heading-v4">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3057,7 +3057,7 @@ render();initWeatherModerator();weatherPreload();weatherReport('startup');remind
 <script id="nordland-shift-rhymes">
 (()=>{
 const old=document.getElementById('adventHeader');if(!old)return;
-const card=document.createElement('section');card.id='shiftRhymeCard';card.className='card';card.hidden=true;card.innerHTML='<div class="rhyme-label">Automatischer Sprücheklopfer</div><div class="rhyme-text"></div>';
+const card=document.createElement('section');card.id='shiftRhymeCard';card.className='card';card.hidden=true;card.innerHTML='<div class="rhyme-text"></div>';
 old.parentNode.insertBefore(card,old);
 const css=document.createElement('style');css.textContent='#shiftRhymeCard[hidden]{display:none!important} #shiftRhymeCard{background:#fff9ed!important;color:#181818!important;border:1px solid #d5c4a8;border-radius:12px;padding:12px 10px;text-align:center;margin:0 0 10px} #shiftRhymeCard .rhyme-label{font:600 14px system-ui;color:#665644;margin-bottom:3px;text-align:center} #shiftRhymeCard .rhyme-text{font-family:"Comic Sans MS","Chalkboard SE","Comic Neue",sans-serif;font-weight:700;font-size:clamp(18px,4.2vw,28px);line-height:1.45;white-space:pre-line;overflow-wrap:anywhere} body.nordland-normal-day #adventHeader{display:none!important}';document.head.appendChild(css);
 const pools={
