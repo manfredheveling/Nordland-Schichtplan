@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-food-search-v34">
+<meta name="nordland-build" content="2026-12-05-five-day-view-v35">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -409,12 +409,12 @@ body.reminder-alert-open{animation:reminderScreenGlow 1.3s ease-in-out infinite 
 .shift-plan-picker button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media(max-width:420px){.shift-plan-picker{gap:6px}.shift-plan-picker button{min-height:46px;font-size:14px}}
 /* Eigenständiger, dauerhaft scrollbarerer Schichtkalender */
-#monthDayList.day-list{height:min(68vh,720px)!important;max-height:min(68vh,720px)!important;min-height:300px!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-width:thin!important;padding:3px 5px 3px 3px!important;}
+#monthDayList.day-list{height:320px!important;max-height:320px!important;min-height:0!important;grid-auto-rows:minmax(58px,max-content);overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-y!important;scrollbar-width:thin!important;padding:3px 5px 3px 3px!important;}
 #monthDayList .day-row{min-height:58px!important;padding:7px 8px!important;gap:7px!important;}
 #monthDayList .day-row .shift-marker{width:36px!important;height:36px!important;font-size:18px!important;}
 #monthDayList .day-row .weekday-date{font-size:12px!important;}
 #monthDayList .day-row .shift-info{font-size:11px!important;padding:3px 6px!important;}
-@media(max-width:650px){#monthDayList.day-list{height:min(68vh,680px)!important;max-height:min(68vh,680px)!important;min-height:260px!important;}#monthDayList .day-row{min-height:54px!important;padding:6px 7px!important;}#monthDayList .day-row .shift-marker{width:34px!important;height:34px!important;font-size:17px!important;}}
+@media(max-width:650px){#monthDayList.day-list{height:300px!important;max-height:300px!important;min-height:0!important;grid-auto-rows:minmax(54px,max-content);}#monthDayList .day-row{min-height:54px!important;padding:6px 7px!important;}#monthDayList .day-row .shift-marker{width:34px!important;height:34px!important;font-size:17px!important;}}
 
 /* Kompakte automatische Schichtübersicht unter A/B/C/D */
 .shift-status-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
