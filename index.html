@@ -3100,7 +3100,21 @@ const shiftIndex=Math.max(0,['A','B','C','D'].indexOf(String(plan).toUpperCase()
 function gcd(a,b){while(b){const t=a%b;a=b;b=t;}return a;}
 let stride=37;while(gcd(stride,count)!==1)stride+=2;
 const index=((slot*stride+shiftIndex*31)%count+count)%count;
-const verse=pool[index].replace('{other}',other?other.plan:'andere').split('|').join('\n');
+// Punctuation is applied only to the displayed text; media IDs retain the original source.
+function punctuateLegacy(raw){
+ const questionStarts=/^(wer|was|warum|wie|wann|wo|wieso|weshalb)\b/i;
+ const parts=raw.split('|');
+ return parts.map((part,i)=>{
+  part=part.trim().replace('Die Frau sagt Schatz, ich will dich spüren','Die Frau sagt: Schatz, ich will dich spüren').replace('Der Meister fragt, was hast du geschafft','Der Meister fragt: Was hast du geschafft?');
+  if(i>0 && /[.!?]$/.test(parts[i-1].trim()))part=part.charAt(0).toUpperCase()+part.slice(1);
+  if(i>0 && parts[i-1].startsWith('Der Meister fragt,'))part=part.charAt(0).toUpperCase()+part.slice(1);
+  if(/[.!?…,:;–]$/.test(part))return part;
+  if(i<parts.length-1)return part+',';
+  if(questionStarts.test(part)&&!/^wie schön\b/i.test(part))return part+'?';
+  return part+(/^(willkommen|jetzt beginnt|gleich geht|na |grins|wie schön|hoffentlich)/i.test(part)?'!':'.');
+ }).join('\n');
+}
+const verse=punctuateLegacy(pool[index].replace('{other}',other?other.plan:'andere'));
 // Time-aware standalone rhymes, frozen at the shared ten-minute boundary.
 function durationDE(ms){const m=Math.max(0,Math.floor(ms/60000)),h=Math.floor(m/60),r=m%60;return [h?h+' '+(h===1?'Stunde':'Stunden'):'',r?r+' '+(r===1?'Minute':'Minuten'):''].filter(Boolean).join(' und ')||'0 Minuten';}
 const timedRhymes=[
