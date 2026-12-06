@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111923">
 <meta name="description" content="Nordland Schichtplan – persönlicher Schichtkalender">
-<meta name="nordland-build" content="2026-12-05-remove-colleague-v36">
+<meta name="nordland-build" content="2026-12-06-gif-v37">
 <link rel="manifest" href="manifest.webmanifest">
 <title>Nordland – Schichtplan – Saisonmodus 2026/27</title>
 <style>
@@ -3133,7 +3133,7 @@ if(cur && slot%2===0){
 }
 // Only a verified manifest entry may supply an animation. Until then retain text.
 return {displayVerse,jokeId,key,label};}
-function tick(){try{document.body.classList.add('nordland-normal-day');card.hidden=false;const result=calculateRhyme(activePlan,Date.now());if(result.key===lastKey)return;card.dataset.jokeId=result.jokeId;card.querySelector('.rhyme-text').textContent=result.displayVerse;lastKey=result.key;}catch(e){console.warn('Schichthumor',e);}}
+function tick(){try{document.body.classList.add('nordland-normal-day');card.hidden=false;const result=calculateRhyme(activePlan,Date.now());if(result.key===lastKey)return;card.dataset.jokeId=result.jokeId;card.querySelector('.rhyme-text').textContent=result.displayVerse;const gifManifest={'legacy-v1-952e3fd2':'assets/gifs/de/legacy-v1-952e3fd2.gif'};let img=card.querySelector('.rhyme-gif');if(gifManifest[result.jokeId]){if(!img){img=document.createElement('img');img.className='rhyme-gif';img.alt='Prozedurale Cartoon-Animation';img.style.cssText='display:block;width:100%;max-width:320px;height:auto;margin:8px auto 0;border-radius:8px';card.appendChild(img);}if(img.getAttribute('src')!==gifManifest[result.jokeId])img.src=gifManifest[result.jokeId];}else if(img)img.remove();lastKey=result.key;}catch(e){console.warn('Schichthumor',e);}}
 
 const previewBtn=document.getElementById('adminRhymePreviewBtn'),preview=document.getElementById('adminRhymePreview');
 if(previewBtn&&preview){
