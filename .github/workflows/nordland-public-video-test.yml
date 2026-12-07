@@ -1,0 +1,47 @@
+name: Public MP4 playback test
+on:
+  push:
+    paths:
+      - '.github/workflows/nordland-public-video-test.yml'
+      - 'videos/*.mp4'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch public video
+        run: |
+          curl --fail --location --retry 5 --retry-all-errors --max-time 60 -o /tmp/nordland.mp4 https://manfredheveling.github.io/Nordland-Schichtplan/videos/nordland_kurzvideo_01.mp4
+          ffprobe -v error -show_streams -show_format -of json /tmp/nordland.mp4 > /tmp/probe.json
+          python -c 'import json; d=json.load(open("/tmp/probe.json")); assert 3 <= float(d["format"]["duration"]) <= 8; assert any(s["codec_name"]=="h264" for s in d["streams"]); assert not any(s["codec_type"]=="audio" for s in d["streams"])'
+          ffmpeg -v error -xerror -i /tmp/nordland.mp4 -f null -
+      - name: Install browser
+        run: |
+          npm install playwright
+          npx playwright install --with-deps chromium
+      - name: Test public app and video playback
+        run: |
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            try {
+              const page=await browser.newPage();
+              const base='https://manfredheveling.github.io/Nordland-Schichtplan/';
+              const response=await page.goto(base);
+              if(!response.ok()) throw Error('App HTTP '+response.status());
+              const result=await page.evaluate(async url=>{
+                const v=document.createElement('video');
+                v.muted=true;v.playsInline=true;v.loop=true;v.src=url;
+                document.body.append(v);
+                await v.play();
+                await new Promise(r=>setTimeout(r,1500));
+                return {time:v.currentTime,width:v.videoWidth,muted:v.muted};
+              },base+'videos/nordland_kurzvideo_01.mp4');
+              console.log(result);
+              if(result.time<0.5||!result.width||!result.muted) throw Error('Playback failed');
+            } finally {await browser.close();}
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
