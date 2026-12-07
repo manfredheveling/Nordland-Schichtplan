@@ -11,6 +11,11 @@ jobs:
   playback:
     runs-on: ubuntu-latest
     steps:
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          ffprobe -version
       - name: Fetch public video
         run: |
           curl --fail --location --retry 5 --retry-all-errors --max-time 60 -o /tmp/nordland.mp4 https://manfredheveling.github.io/Nordland-Schichtplan/videos/nordland_kurzvideo_01.mp4
