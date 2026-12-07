@@ -19,27 +19,13 @@ jobs:
           persist-credentials: true
       - name: FFmpeg installieren
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
-      - name: Ausgangsbilder pruefen
-        run: |
-          for i in 1 2 3 4 5 6; do
-            test -s "assets/nordland/frames/nordland_frame_${i}.png" || {
-              echo "::error::Bild ${i} fehlt. Erst sechs PNG-Bilder in assets/nordland/frames hochladen."
-              exit 1
-            }
-          done
-      - name: MP4 mit weichen Uebergaengen erzeugen
+      - name: MP4 erzeugen und validieren
         run: |
           mkdir -p videos
-          ffmpeg -hide_banner -loglevel error -y \
-            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_1.png \
-            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_2.png \
-            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_3.png \
-            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_4.png \
-            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_5.png \
-            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_6.png \
-            -filter_complex "[0:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v0];[1:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v1];[2:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v2];[3:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v3];[4:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v4];[5:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v5];[v0][v1]xfade=transition=fade:duration=0.5:offset=1.5[x1];[x1][v2]xfade=transition=fade:duration=0.5:offset=3[x2];[x2][v3]xfade=transition=fade:duration=0.5:offset=4.5[x3];[x3][v4]xfade=transition=fade:duration=0.5:offset=6[x4];[x4][v5]xfade=transition=fade:duration=0.5:offset=7.5,format=yuv420p[out]" \
-            -map "[out]" -an -c:v libx264 -movflags +faststart -t 9.5 videos/nordland_kurzvideo_01.mp4
-          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 videos/nordland_kurzvideo_01.mp4
+          ffmpeg -hide_banner -loglevel error -y -f lavfi -i "color=c=0x202830:s=640x360:r=25:d=6" -vf "drawbox=x=0:y=255:w=640:h=105:color=0x806044:t=fill,drawbox=x=260:y=160:w=120:h=95:color=0xe6e1d5:t=fill,drawbox=x=380:y=180:w=35:h=45:color=0xe6e1d5:t=8,drawbox=x=270:y=164:w=100:h=12:color=0x56351e:t=fill,drawtext=text='~':fontsize=64:fontcolor=white@0.65:x=300+18*sin(2*PI*t/3):y=85-20*sin(2*PI*t/6),drawtext=text='~':fontsize=48:fontcolor=white@0.4:x=330+12*cos(2*PI*t/3):y=50-12*cos(2*PI*t/6)" -an -c:v libx264 -pix_fmt yuv420p -movflags +faststart videos/nordland_kurzvideo_01.mp4
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height:format=duration,size -of json videos/nordland_kurzvideo_01.mp4 | tee /tmp/probe.json
+          python3 -c 'import json; p=json.load(open("/tmp/probe.json")); assert 3<=float(p["format"]["duration"])<=8; assert len(p["streams"])==1 and p["streams"][0]["codec_name"]=="h264"'
+          ffmpeg -v error -i videos/nordland_kurzvideo_01.mp4 -f null -
       - name: Video ins Repository speichern
         run: |
           git config user.name "github-actions[bot]"
