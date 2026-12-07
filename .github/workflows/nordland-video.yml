@@ -1,0 +1,51 @@
+name: Nordland MP4 erstellen und veroeffentlichen
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'assets/nordland/frames/**'
+      - '.github/workflows/nordland-video.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: FFmpeg installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Ausgangsbilder pruefen
+        run: |
+          for i in 1 2 3 4 5 6; do
+            test -s "assets/nordland/frames/nordland_frame_${i}.png" || {
+              echo "::error::Bild ${i} fehlt. Erst sechs PNG-Bilder in assets/nordland/frames hochladen."
+              exit 1
+            }
+          done
+      - name: MP4 mit weichen Uebergaengen erzeugen
+        run: |
+          mkdir -p videos
+          ffmpeg -hide_banner -loglevel error -y \
+            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_1.png \
+            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_2.png \
+            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_3.png \
+            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_4.png \
+            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_5.png \
+            -loop 1 -t 2 -i assets/nordland/frames/nordland_frame_6.png \
+            -filter_complex "[0:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v0];[1:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v1];[2:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v2];[3:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v3];[4:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v4];[5:v]scale=640:640:force_original_aspect_ratio=decrease,pad=640:640:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p,fps=25[v5];[v0][v1]xfade=transition=fade:duration=0.5:offset=1.5[x1];[x1][v2]xfade=transition=fade:duration=0.5:offset=3[x2];[x2][v3]xfade=transition=fade:duration=0.5:offset=4.5[x3];[x3][v4]xfade=transition=fade:duration=0.5:offset=6[x4];[x4][v5]xfade=transition=fade:duration=0.5:offset=7.5,format=yuv420p[out]" \
+            -map "[out]" -an -c:v libx264 -movflags +faststart -t 9.5 videos/nordland_kurzvideo_01.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 videos/nordland_kurzvideo_01.mp4
+      - name: Video ins Repository speichern
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/nordland_kurzvideo_01.mp4
+          if ! git diff --cached --quiet; then
+            git commit -m "Nordland: erzeugtes MP4 veroeffentlichen"
+            git push
+          fi
