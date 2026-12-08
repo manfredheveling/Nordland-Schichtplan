@@ -23,7 +23,7 @@ jobs:
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of default=noprint_wrappers=1 source.webm
       - name: Produce short C-Schicht MP4
         run: |
-          ffmpeg -y -i source.webm -t 8 -an -vf "scale=854:480:force_original_aspect_ratio=decrease,pad=854:480:(ow-iw)/2:(oh-ih)/2,drawbox=x=0:y=400:w=iw:h=80:color=black@0.75:t=fill,drawtext=text='C-Schicht: Paletten laufen. Wir auch.':fontcolor=white:fontsize=25:x=(w-text_w)/2:y=425" -c:v libx264 -pix_fmt yuv420p -movflags +faststart c-schicht-test.mp4
+          ffmpeg -y -i source.webm -t 8 -an -vf "scale=854:480:force_original_aspect_ratio=decrease,pad=854:480:(ow-iw)/2:(oh-ih)/2,drawbox=x=0:y=400:w=iw:h=80:color=black@0.75:t=fill,drawtext=text='C-Schicht - Paletten laufen. Wir auch.':fontcolor=white:fontsize=25:x=(w-text_w)/2:y=425" -c:v libx264 -pix_fmt yuv420p -movflags +faststart c-schicht-test.mp4
           ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 c-schicht-test.mp4
       - name: Upload MP4 test result
         uses: actions/upload-artifact@v4
