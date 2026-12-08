@@ -8,7 +8,7 @@ permissions:
 jobs:
   create-videos:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - name: Install FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
@@ -16,26 +16,68 @@ jobs:
         run: |
           curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 --user-agent 'Nordland-Schichtplan-Video-Series/1.0 (Wikimedia Commons)' 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Jungheinrich_ERC_213a_217a_Automated_Guided_Vehicle_stacking_pallet.webm' --output source.webm
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of default=noprint_wrappers=1 source.webm
-      - name: Render six C-Schicht MP4 clips
+      - name: Render 48 C-Schicht MP4 clips
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p output
           captions=(
-            'C-Schicht - Paletten laufen. Wir auch.'
-            'Der Stapler ist wach. Der Rest tut so.'
-            'Schichtbeginn - Motivation wird noch gesucht.'
-            'Paletten stapeln sich. Die Arbeit auch.'
-            'Noch eine Palette. Dann vielleicht Pause.'
-            'C-Schicht - Feierabend kommt bestimmt.'
+            'C-Schicht - Paletten laufen. Wir auch. Teil 1.'
+            'C-Schicht - Der Stapler ist wach. Der Rest tut so. Teil 1.'
+            'C-Schicht - Motivation wird noch gesucht. Teil 1.'
+            'C-Schicht - Die Arbeit stapelt sich von allein. Teil 1.'
+            'C-Schicht - Noch eine Palette. Dann vielleicht Pause. Teil 1.'
+            'C-Schicht - Feierabend kommt bestimmt. Teil 1.'
+            'C-Schicht - Hier rollt nur die Arbeit freiwillig. Teil 1.'
+            'C-Schicht - Die Palette hat heute mehr Schwung als ich. Teil 1.'
+            'C-Schicht - Früh dran. Wach werden wir später. Teil 1.'
+            'C-Schicht - Der Stapler kennt keinen Montag. Teil 1.'
+            'C-Schicht - Wenn Arbeit glücklich macht, bin ich Millionär. Teil 1.'
+            'C-Schicht - Heute wieder Lager statt Liegestuhl. Teil 1.'
+            'C-Schicht - Paletten laufen. Wir auch. Teil 2.'
+            'C-Schicht - Der Stapler ist wach. Der Rest tut so. Teil 2.'
+            'C-Schicht - Motivation wird noch gesucht. Teil 2.'
+            'C-Schicht - Die Arbeit stapelt sich von allein. Teil 2.'
+            'C-Schicht - Noch eine Palette. Dann vielleicht Pause. Teil 2.'
+            'C-Schicht - Feierabend kommt bestimmt. Teil 2.'
+            'C-Schicht - Hier rollt nur die Arbeit freiwillig. Teil 2.'
+            'C-Schicht - Die Palette hat heute mehr Schwung als ich. Teil 2.'
+            'C-Schicht - Früh dran. Wach werden wir später. Teil 2.'
+            'C-Schicht - Der Stapler kennt keinen Montag. Teil 2.'
+            'C-Schicht - Wenn Arbeit glücklich macht, bin ich Millionär. Teil 2.'
+            'C-Schicht - Heute wieder Lager statt Liegestuhl. Teil 2.'
+            'C-Schicht - Paletten laufen. Wir auch. Teil 3.'
+            'C-Schicht - Der Stapler ist wach. Der Rest tut so. Teil 3.'
+            'C-Schicht - Motivation wird noch gesucht. Teil 3.'
+            'C-Schicht - Die Arbeit stapelt sich von allein. Teil 3.'
+            'C-Schicht - Noch eine Palette. Dann vielleicht Pause. Teil 3.'
+            'C-Schicht - Feierabend kommt bestimmt. Teil 3.'
+            'C-Schicht - Hier rollt nur die Arbeit freiwillig. Teil 3.'
+            'C-Schicht - Die Palette hat heute mehr Schwung als ich. Teil 3.'
+            'C-Schicht - Früh dran. Wach werden wir später. Teil 3.'
+            'C-Schicht - Der Stapler kennt keinen Montag. Teil 3.'
+            'C-Schicht - Wenn Arbeit glücklich macht, bin ich Millionär. Teil 3.'
+            'C-Schicht - Heute wieder Lager statt Liegestuhl. Teil 3.'
+            'C-Schicht - Paletten laufen. Wir auch. Teil 4.'
+            'C-Schicht - Der Stapler ist wach. Der Rest tut so. Teil 4.'
+            'C-Schicht - Motivation wird noch gesucht. Teil 4.'
+            'C-Schicht - Die Arbeit stapelt sich von allein. Teil 4.'
+            'C-Schicht - Noch eine Palette. Dann vielleicht Pause. Teil 4.'
+            'C-Schicht - Feierabend kommt bestimmt. Teil 4.'
+            'C-Schicht - Hier rollt nur die Arbeit freiwillig. Teil 4.'
+            'C-Schicht - Die Palette hat heute mehr Schwung als ich. Teil 4.'
+            'C-Schicht - Früh dran. Wach werden wir später. Teil 4.'
+            'C-Schicht - Der Stapler kennt keinen Montag. Teil 4.'
+            'C-Schicht - Wenn Arbeit glücklich macht, bin ich Millionär. Teil 4.'
+            'C-Schicht - Heute wieder Lager statt Liegestuhl. Teil 4.'
           )
           for i in "${!captions[@]}"; do
             printf '%s\n' "${captions[$i]}" > caption.txt
-            start=$((i * 9))
+            start=$(((i * 7) % 70))
             ffmpeg -hide_banner -loglevel error -y -ss "$start" -i source.webm -t 7 -an -vf "scale=854:480:force_original_aspect_ratio=decrease,pad=854:480:(ow-iw)/2:(oh-ih)/2,drawbox=x=0:y=395:w=iw:h=85:color=black@0.8:t=fill,drawtext=textfile=caption.txt:fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:fontcolor=white:fontsize=22:x=(w-text_w)/2:y=422" -c:v libx264 -preset veryfast -crf 28 -pix_fmt yuv420p -movflags +faststart "output/c-schicht-$((i+1)).mp4"
             test -s "output/c-schicht-$((i+1)).mp4"
           done
-      - name: Upload six videos
+      - name: Upload 48 videos
         uses: actions/upload-artifact@v4
         with:
           name: c-schicht-serie-${{ github.run_number }}
