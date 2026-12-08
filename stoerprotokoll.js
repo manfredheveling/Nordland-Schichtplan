@@ -19,5 +19,16 @@ const add=panel.querySelector('#nl-add');if(add)add.onclick=()=>{const desc=pane
 panel.querySelectorAll('[data-confirm]').forEach(b=>b.onclick=()=>{const a=get(),x=a.find(y=>y.id===b.dataset.confirm);if(!x)return;x.confirmations=(x.confirmations||0)+1;if(x.confirmations>=2){x.done=true;x.doneAt=new Date().toISOString()}save(a);render()});
 }
 function item(x){return '<article><b>'+esc(x.machine)+'</b> – '+new Date(x.date).toLocaleString('de-DE')+'<p>'+esc(x.desc)+'</p>'+(x.done?'<small>Erledigt: '+new Date(x.doneAt).toLocaleString('de-DE')+'</small>':'<button data-confirm="'+esc(x.id)+'">Behebung bestätigen ('+(x.confirmations||0)+'/2)</button>')+'</article>'}
+
+function prepareAdmin(){
+ const admin=document.getElementById('admin');if(!admin||document.getElementById('nl-admin-fault'))return;
+ const section=document.createElement('section');section.id='nl-admin-fault';section.style.cssText='padding:16px;margin:14px 0;border:1px solid #71839a;border-radius:12px';
+ section.innerHTML='<h3>Störprotokoll – Verwaltung</h3><details><summary>Google Drive – Verbindung</summary><p id="nl-drive-status">Status: Nicht verbunden</p><label for="nl-admin-script-url">Apps-Script-Web-App-Adresse</label><input id="nl-admin-script-url" type="url" style="width:100%;box-sizing:border-box;padding:10px" placeholder="https://script.google.com/macros/s/…/exec"><button type="button" id="nl-admin-script-save">Adresse speichern</button><p>Die Adresse allein stellt keine Verbindung her. Die sichere Serverfreigabe wird bei der Einrichtung getestet.</p></details><details><summary>Störprotokoll – Benutzerverwaltung</summary><p>Ausstehende Anfragen, Freigaben, Handywechsel, Sperren und Rückfragen erscheinen hier nach Einrichtung des gesicherten Servers.</p><p>Aktueller Status: Nicht verbunden – keine Freigaben möglich.</p></details>';
+ admin.append(section);
+ section.querySelector('#nl-admin-script-url').value=getCfg().url||'';
+ section.querySelector('#nl-admin-script-save').onclick=()=>{const url=section.querySelector('#nl-admin-script-url').value.trim();if(url&&!/^https:\/\/script\.google\.com\/macros\/s\//.test(url)){alert('Ungültige Apps-Script-Adresse.');return}localStorage.setItem(CFG,JSON.stringify({url}));alert('Adresse lokal gespeichert. Verbindung noch nicht aktiv.')};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',prepareAdmin);else prepareAdmin();
+
 btn.onclick=()=>{panel.hidden=false;render()};
 })();
