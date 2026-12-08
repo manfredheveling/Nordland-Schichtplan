@@ -1,0 +1,34 @@
+name: C-Schicht MP4 Download-Test
+on:
+  push:
+    paths:
+      - '.github/workflows/c-schicht-mp4-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  video-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: FFmpeg bereitstellen
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Echtes Videomaterial herunterladen
+        run: |
+          curl -fL --retry 2 --connect-timeout 20 --max-time 120 \
+            -A 'Nordland-Schichtplan/1.0 (video test)' \
+            'https://commons.wikimedia.org/wiki/Special:Redirect/file/Jungheinrich_ERC_213a_217a_Automated_Guided_Vehicle_stacking_pallet.webm' \
+            -o original.webm
+          test "$(stat -c%s original.webm)" -gt 10000
+          ffprobe -v error -show_entries stream=codec_type -of csv=p=0 original.webm | grep -q video
+      - name: Kurzen MP4-Testfilm erzeugen
+        run: |
+          ffmpeg -hide_banner -loglevel error -y -i original.webm -t 6 \
+            -vf "scale=854:-2,format=yuv420p" -an -c:v libx264 -preset veryfast -crf 27 -movflags +faststart c-schicht-test.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 c-schicht-test.mp4
+      - name: Testfilm als herunterladbares Artefakt speichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: c-schicht-mp4-test
+          path: c-schicht-test.mp4
+          retention-days: 7
