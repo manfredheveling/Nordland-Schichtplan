@@ -1655,6 +1655,7 @@ header,main{position:relative;z-index:1}
  <h2 class="title">Daten teilen</h2>
  <p>Wähle genau aus, was dieser Empfänger bekommen soll:</p>
  <div class="actions" style="margin:8px 0 12px"><button type="button" id="shareSelectAll">Alle auswählen</button><button type="button" id="shareSelectNone">Alle abwählen</button></div>
+ <div style="border:1px solid #a51d24;border-radius:10px;padding:10px;margin-bottom:12px"><strong>⚠️ Störprotokoll separat teilen</strong><p>Nur der Störprotokoll-Link, ohne Schichtkalender oder persönliche Daten.</p><div class="actions"><button type="button" id="shareFaultWhatsApp">Über WhatsApp teilen</button><button type="button" id="copyFaultLink">Link kopieren</button></div></div>
  <div id="shareChoices" style="display:grid;gap:7px">
   <label class="item"><input type="checkbox" data-share="shift" checked style="width:auto"> Schichteinteilung (A/B/C/D)</label>
   <label class="item"><input type="checkbox" data-share="Urlaub" style="width:auto"> Urlaubstage</label>
@@ -2883,6 +2884,9 @@ $('confirmImport').onclick=()=>{if(!pendingImport)return;let mode=document.query
 $('shareBtn').onclick=()=>$('shareDialog').showModal();$('cancelShare').onclick=()=>$('shareDialog').close();
 $('shareSelectAll').onclick=()=>document.querySelectorAll('#shareChoices input[type=checkbox]').forEach(x=>x.checked=true);
 $('shareSelectNone').onclick=()=>document.querySelectorAll('#shareChoices input[type=checkbox]').forEach(x=>x.checked=false);
+const faultShareUrl=()=>new URL('stoerprotokoll.html',location.href).href;
+$('shareFaultWhatsApp').onclick=()=>{location.href='https://wa.me/?text='+encodeURIComponent('⚠️ Nordland – Störprotokoll\n'+faultShareUrl());};
+$('copyFaultLink').onclick=async()=>{const url=faultShareUrl();try{await navigator.clipboard.writeText(url);alert('Störprotokoll-Link kopiert.');}catch(e){prompt('Störprotokoll-Link kopieren:',url);}};
 function selectedSharePayload(){
  const chosen=[...document.querySelectorAll('#shareChoices input[type=checkbox]:checked')].map(x=>x.dataset.share);
  const payload={app:'Nordland-Schichtplan',version:2,exportedAt:new Date().toISOString(),sharedCategories:chosen};
