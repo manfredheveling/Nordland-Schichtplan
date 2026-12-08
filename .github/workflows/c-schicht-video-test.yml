@@ -1,0 +1,33 @@
+name: C-Schicht MP4 Test
+on:
+  push:
+    paths:
+      - '.github/workflows/c-schicht-video-test.yml'
+  workflow_dispatch:
+jobs:
+  video-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg
+      - name: Download real warehouse footage
+        run: |
+          curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 \
+            --user-agent 'Nordland-Schichtplan-Video-Test/1.0 (Wikimedia Commons)' \
+            'https://commons.wikimedia.org/wiki/Special:Redirect/file/Jungheinrich_ERC_213a_217a_Automated_Guided_Vehicle_stacking_pallet.webm' \
+            --output source.webm
+          test -s source.webm
+          ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of default=noprint_wrappers=1 source.webm
+      - name: Produce short C-Schicht MP4
+        run: |
+          ffmpeg -y -i source.webm -t 8 -an -vf "scale=854:480:force_original_aspect_ratio=decrease,pad=854:480:(ow-iw)/2:(oh-ih)/2,drawbox=x=0:y=400:w=iw:h=80:color=black@0.75:t=fill,drawtext=text='C-Schicht: Paletten laufen. Wir auch.':fontcolor=white:fontsize=25:x=(w-text_w)/2:y=425" -c:v libx264 -pix_fmt yuv420p -movflags +faststart c-schicht-test.mp4
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 c-schicht-test.mp4
+      - name: Upload MP4 test result
+        uses: actions/upload-artifact@v4
+        with:
+          name: c-schicht-mp4-test
+          path: c-schicht-test.mp4
+          retention-days: 7
