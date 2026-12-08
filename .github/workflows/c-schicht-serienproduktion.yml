@@ -2,7 +2,7 @@ name: C-Schicht MP4 Serienproduktion
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 5 * * *'
+    - cron: '15 1 * * *'
 permissions:
   contents: read
 jobs:
