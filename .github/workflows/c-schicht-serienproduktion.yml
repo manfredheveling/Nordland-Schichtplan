@@ -2,7 +2,7 @@ name: C-Schicht MP4 Serienproduktion
 on:
   workflow_dispatch:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '*/10 * * * *'
 permissions:
   contents: write
 jobs:
@@ -20,7 +20,7 @@ jobs:
         run: |
           curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 --user-agent 'Nordland-Schichtplan-Video-Series/1.0 (Wikimedia Commons)' 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Jungheinrich_ERC_213a_217a_Automated_Guided_Vehicle_stacking_pallet.webm' --output source.webm
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of default=noprint_wrappers=1 source.webm
-      - name: Render rotating C-Schicht MP4 clip every 15 minutes
+      - name: Render rotating C-Schicht MP4 clip every 10 minutes
         shell: bash
         run: |
           set -euo pipefail
