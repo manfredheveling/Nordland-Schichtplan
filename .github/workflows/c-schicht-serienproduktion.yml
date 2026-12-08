@@ -4,12 +4,16 @@ on:
   schedule:
     - cron: '*/15 * * * *'
 permissions:
-  contents: read
+  contents: write
 jobs:
   create-videos:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Install FFmpeg
         run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
       - name: Download verified real forklift footage
@@ -84,3 +88,18 @@ jobs:
           path: output/*.mp4
           retention-days: 30
           if-no-files-found: error
+      - name: Publish latest video to GitHub Pages files
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p videos
+          latest="$(find output -maxdepth 1 -name '*.mp4' -type f | head -n 1)"
+          test -n "$latest"
+          cp "$latest" videos/c-schicht-aktuell.mp4
+          printf '{"video":"videos/c-schicht-aktuell.mp4","run":%s,"updated":"%s"}\n' "$GITHUB_RUN_NUMBER" "$(date -u +%FT%TZ)" > videos/c-schicht-aktuell.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add videos/c-schicht-aktuell.mp4 videos/c-schicht-aktuell.json
+          git commit -m "Publish latest C-Schicht video [skip ci]" || exit 0
+          git pull --rebase origin main
+          git push origin HEAD:main
