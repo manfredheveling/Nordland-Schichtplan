@@ -2,7 +2,7 @@ name: C-Schicht MP4 Serienproduktion
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 1 * * *'
+    - cron: '*/15 * * * *'
 permissions:
   contents: read
 jobs:
@@ -16,7 +16,7 @@ jobs:
         run: |
           curl --fail --location --retry 3 --connect-timeout 20 --max-time 180 --user-agent 'Nordland-Schichtplan-Video-Series/1.0 (Wikimedia Commons)' 'https://commons.wikimedia.org/wiki/Special:Redirect/file/Jungheinrich_ERC_213a_217a_Automated_Guided_Vehicle_stacking_pallet.webm' --output source.webm
           ffprobe -v error -select_streams v:0 -show_entries stream=codec_name -of default=noprint_wrappers=1 source.webm
-      - name: Render 48 C-Schicht MP4 clips
+      - name: Render rotating C-Schicht MP4 clip every 15 minutes
         shell: bash
         run: |
           set -euo pipefail
@@ -71,13 +71,13 @@ jobs:
             'C-Schicht - Wenn Arbeit glücklich macht, bin ich Millionär. Teil 4.'
             'C-Schicht - Heute wieder Lager statt Liegestuhl. Teil 4.'
           )
-          for i in "${!captions[@]}"; do
+          for i in $(( (GITHUB_RUN_NUMBER - 1) % ${#captions[@]} )); do
             printf '%s\n' "${captions[$i]}" > caption.txt
-            start=$(((i * 7) % 70))
+            start=$(( ((GITHUB_RUN_NUMBER - 1) * 7) % 70 ))
             ffmpeg -hide_banner -loglevel error -y -ss "$start" -i source.webm -t 7 -an -vf "scale=854:480:force_original_aspect_ratio=decrease,pad=854:480:(ow-iw)/2:(oh-ih)/2,drawbox=x=0:y=395:w=iw:h=85:color=black@0.8:t=fill,drawtext=textfile=caption.txt:fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:fontcolor=white:fontsize=22:x=(w-text_w)/2:y=422" -c:v libx264 -preset veryfast -crf 28 -pix_fmt yuv420p -movflags +faststart "output/c-schicht-$((i+1)).mp4"
             test -s "output/c-schicht-$((i+1)).mp4"
           done
-      - name: Upload 48 videos
+      - name: Upload generated video
         uses: actions/upload-artifact@v4
         with:
           name: c-schicht-serie-${{ github.run_number }}
