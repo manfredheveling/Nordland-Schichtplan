@@ -1349,14 +1349,22 @@ html.nordland-winter body>header .brand::after{content:" ❄";color:#e0f3ff;font
 #nordlandSnowfall i{position:absolute;top:-25px;color:#fff;text-shadow:0 0 3px #7294af;font-style:normal;animation:nordlandSnowFall var(--duration) linear infinite;animation-delay:var(--delay);font-size:var(--size);will-change:transform}
 @keyframes nordlandSnowFall{0%{transform:translate3d(0,-25px,0)}100%{transform:translate3d(35px,calc(100vh + 50px),0)}}
 @media(prefers-reduced-motion:reduce){#nordlandSnowfall{display:none}}
-</style><script>document.addEventListener('DOMContentLoaded',function(){if(!document.documentElement.classList.contains('nordland-winter'))return;var layer=document.createElement('div');layer.id='nordlandSnowfall';layer.setAttribute('aria-hidden','true');for(var i=0;i<16;i++){var flake=document.createElement('i');flake.textContent=i%3===0?'❄':'•';flake.style.left=((i*37+7)%100)+'%';flake.style.setProperty('--duration',(15+i%7*2)+'s');flake.style.setProperty('--delay',(-i*2.7)+'s');flake.style.setProperty('--size',(8+i%5*2)+'px');layer.appendChild(flake);}document.body.appendChild(layer);});</script><style>
+</style><script>document.addEventListener('DOMContentLoaded',function(){if(!document.documentElement.classList.contains('nordland-winter'))return;var layer=document.createElement('div');layer.id='nordlandSnowfall';layer.setAttribute('aria-hidden','true');for(var i=0;i<24;i++){var flake=document.createElement('i');flake.textContent=i%3===0?'❄':'•';flake.style.left=((i*37+7)%100)+'%';flake.style.setProperty('--duration',(15+i%7*2)+'s');flake.style.setProperty('--delay',(-i*2.7)+'s');flake.style.setProperty('--size',(8+i%5*2)+'px');layer.appendChild(flake);}document.body.appendChild(layer);});</script><style>
 html.nordland-winter .tabs>button{position:relative}
 html.nordland-winter .tabs>button::before{content:"";position:absolute;pointer-events:none;left:8%;right:8%;top:-3px;height:7px;border-radius:65% 45% 35% 50% / 80% 75% 35% 30%;background:linear-gradient(#fff,#e4f2fb);box-shadow:0 1px 2px #7797b555;transform-origin:center top;animation:nordlandSnowCap 38s ease-in-out infinite;z-index:1}
 html.nordland-winter .tabs>button:nth-child(3n+1)::before{animation-delay:-12s}
 html.nordland-winter .tabs>button:nth-child(3n+2)::before{animation-delay:-25s}
 @keyframes nordlandSnowCap{0%,100%{opacity:0;transform:scale(.3,.1)}35%{opacity:.95;transform:scale(1,1)}60%{opacity:.95;transform:scale(1,1)}85%{opacity:.35;transform:scale(.65,.25)}}
 @media(prefers-reduced-motion:reduce){html.nordland-winter .tabs>button::before{animation:none;opacity:.8}}
-</style><style>#nordlandMiniTree{display:none}html.nordland-winter #nordlandMiniTree{display:block;width:76px;height:68px;flex:0 0 76px;pointer-events:none}#nordlandMiniTree .miniTreeLight{animation:miniTreeTwinkle 3.8s ease-in-out infinite alternate}@keyframes miniTreeTwinkle{from{opacity:.5}to{opacity:1;filter:drop-shadow(0 0 2px #ffe6a0)}}@media(max-width:420px){html.nordland-winter #nordlandMiniTree{width:48px;height:48px;flex-basis:48px}}@media(prefers-reduced-motion:reduce){#nordlandMiniTree .miniTreeLight{animation:none}}</style></head>
+</style><style>#nordlandMiniTree{display:none}html.nordland-winter #nordlandMiniTree{display:block;width:76px;height:68px;flex:0 0 76px;pointer-events:none}#nordlandMiniTree .miniTreeLight{animation:miniTreeTwinkle 3.8s ease-in-out infinite alternate}@keyframes miniTreeTwinkle{from{opacity:.5}to{opacity:1;filter:drop-shadow(0 0 2px #ffe6a0)}}@media(max-width:420px){html.nordland-winter #nordlandMiniTree{width:48px;height:48px;flex-basis:48px}}@media(prefers-reduced-motion:reduce){#nordlandMiniTree .miniTreeLight{animation:none}}</style><style>
+html.nordland-winter .tabs>button::before{content:none}
+html.nordland-winter .tabs>button{position:relative;overflow:visible}
+html.nordland-winter .tabs>button::after{content:"";position:absolute;pointer-events:none;left:5%;right:5%;top:-4px;height:12px;border-radius:48% 52% 30% 36% / 65% 70% 40% 35%;background:radial-gradient(ellipse at 18% 65%,#fff 0 16%,transparent 18%),radial-gradient(ellipse at 76% 65%,#fff 0 17%,transparent 19%),linear-gradient(#fff 25%,#eaf5ff 75%,#c6deef);box-shadow:0 2px 3px #385d7b77;transform-origin:center top;animation:nordlandVisibleSnowCap 52s ease-in-out infinite;z-index:3}
+html.nordland-winter .tabs>button:nth-child(3n+1)::after{animation-delay:-17s}
+html.nordland-winter .tabs>button:nth-child(3n+2)::after{animation-delay:-34s}
+@keyframes nordlandVisibleSnowCap{0%,100%{opacity:.9;transform:scale(.8,.35)}30%,75%{opacity:1;transform:scale(1,1)}90%{opacity:.95;transform:scale(.9,.55)}}
+@media(prefers-reduced-motion:reduce){html.nordland-winter .tabs>button::after{animation:none;opacity:1;transform:scale(1,.8)}}
+</style></head>
 <body>
 <div id="seasonWorld" aria-hidden="true" data-season="winter"></div>
 
