@@ -1339,7 +1339,12 @@ header,main{position:relative;z-index:1}
 #shiftStatusBoard.handover-active>.shift-status-item.current{grid-column:1/-1;width:100%;box-sizing:border-box}
 </style>
 <style>.day-row .shift-marker.frei-gif{filter:brightness(1.35) saturate(.9) contrast(.88)}</style>
-</head>
+<style>
+/* Winterlicher Kalenderrahmen – rein optisch, ohne Eingriff in Schichtdaten */
+html.nordland-winter body{background-image:radial-gradient(circle at 12px 18px,#ffffff70 0 1.5px,transparent 2.5px),radial-gradient(circle at 46px 55px,#ffffff50 0 2px,transparent 3px),linear-gradient(155deg,#9ab9d020,transparent 65%);background-size:76px 83px,103px 109px,100% 100%;background-attachment:fixed}
+html.nordland-winter body>header{background:linear-gradient(115deg,#153b3a,#24564a 50%,#173b63);border-bottom:3px solid #d5bd79;box-shadow:0 3px 14px #173b6330}
+html.nordland-winter body>header .brand::after{content:" ❄";color:#e0f3ff;font-size:.85em}
+</style><script>(function(){var m=new Date().getMonth();if(m===11||m===0||m===1)document.documentElement.classList.add('nordland-winter');})();</script></head>
 <body>
 <div id="seasonWorld" aria-hidden="true" data-season="winter"></div>
 
