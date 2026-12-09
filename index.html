@@ -1344,7 +1344,12 @@ header,main{position:relative;z-index:1}
 html.nordland-winter body{background-image:radial-gradient(circle at 12px 18px,#ffffff70 0 1.5px,transparent 2.5px),radial-gradient(circle at 46px 55px,#ffffff50 0 2px,transparent 3px),linear-gradient(155deg,#9ab9d020,transparent 65%);background-size:76px 83px,103px 109px,100% 100%;background-attachment:fixed}
 html.nordland-winter body>header{background:linear-gradient(115deg,#153b3a,#24564a 50%,#173b63);border-bottom:3px solid #d5bd79;box-shadow:0 3px 14px #173b6330}
 html.nordland-winter body>header .brand::after{content:" ❄";color:#e0f3ff;font-size:.85em}
-</style><script>(function(){var m=new Date().getMonth();if(m===11||m===0||m===1)document.documentElement.classList.add('nordland-winter');})();</script></head>
+</style><script>(function(){var m=new Date().getMonth();if(m===11||m===0||m===1)document.documentElement.classList.add('nordland-winter');})();</script><style>
+#nordlandSnowfall{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2;opacity:.65}
+#nordlandSnowfall i{position:absolute;top:-25px;color:#fff;text-shadow:0 0 3px #7294af;font-style:normal;animation:nordlandSnowFall var(--duration) linear infinite;animation-delay:var(--delay);font-size:var(--size);will-change:transform}
+@keyframes nordlandSnowFall{0%{transform:translate3d(0,-25px,0)}100%{transform:translate3d(35px,calc(100vh + 50px),0)}}
+@media(prefers-reduced-motion:reduce){#nordlandSnowfall{display:none}}
+</style><script>document.addEventListener('DOMContentLoaded',function(){if(!document.documentElement.classList.contains('nordland-winter'))return;var layer=document.createElement('div');layer.id='nordlandSnowfall';layer.setAttribute('aria-hidden','true');for(var i=0;i<16;i++){var flake=document.createElement('i');flake.textContent=i%3===0?'❄':'•';flake.style.left=((i*37+7)%100)+'%';flake.style.setProperty('--duration',(15+i%7*2)+'s');flake.style.setProperty('--delay',(-i*2.7)+'s');flake.style.setProperty('--size',(8+i%5*2)+'px');layer.appendChild(flake);}document.body.appendChild(layer);});</script></head>
 <body>
 <div id="seasonWorld" aria-hidden="true" data-season="winter"></div>
 
