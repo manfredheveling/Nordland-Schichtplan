@@ -1,6 +1,6 @@
 
 // Nordland-Schichtplan – automatisches Update der Programmdateien
-const CACHE_NAME = 'nordland-app-v14-lotto-rotation-62';
+const CACHE_NAME = 'nordland-app-v14-lotto-rotation-62-status-network';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', event => {
@@ -35,6 +35,12 @@ self.addEventListener('fetch', event => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Bestellstatus niemals aus einem Offline-Cache beantworten.
+  if (/(?:^|\/)(?:status|bestellschluss)\.json$/.test(url.pathname)) {
+    event.respondWith(fetch(request, { cache: 'no-store' }));
+    return;
+  }
 
   // HTML immer zuerst frisch vom Server holen.
   if (
