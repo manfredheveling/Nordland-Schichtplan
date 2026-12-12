@@ -1596,6 +1596,7 @@ document.addEventListener('DOMContentLoaded',function(){const root=document.docu
   <div class="card">
    <h2 class="title">Wichtige Erinnerungen</h2>
    <p class="sub">Hier erscheinen Geburtstage, Termine, wichtige Zeiträume, Feiertage und persönliche Einträge. Normale Schichtzeiten und Schichtwechsel werden hier nicht angezeigt. Neue Meldungen bleiben gekennzeichnet, bis du sie als gelesen markierst. Versehentlich gelesene Meldungen kannst du jederzeit wieder auf ungelesen setzen.</p>
+   <div class="actions"><button type="button" id="exportPersonalReminders">Erinnerungen in Android-Kalender übertragen</button><button type="button" id="exportReminderTest">Test-Erinnerung (in 2 Minuten)</button></div><p class="hint">Kalenderdatei öffnen und in deinen Handy-Kalender importieren. Bei Änderungen erneut übertragen; vorhandene Einträge vorher prüfen, um Duplikate zu vermeiden.</p>
    <div id="reminderPermission" class="notice">Browser-Benachrichtigungen werden zusätzlich verwendet. Erlaube sie in den Einstellungen deines Browsers, damit Geburtstagsmeldungen auch als Browser-Hinweis erscheinen können.</div>
    <div class="row" style="margin:12px 0"><strong id="reminderSummary">Erinnerungen werden geladen …</strong><button id="refreshReminders">Aktualisieren</button></div>
    <div id="reminderList" aria-live="polite"></div>
@@ -2833,6 +2834,30 @@ function exportPayload(include){return {app:'Nordland-Schichtplan',version:2,exp
 function download(obj,name){let blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
 $('backupBtn').onclick=()=>tab('settings');
 $('exportAll').onclick=()=>download(exportPayload(true),'nordland-datensicherung.json');
+
+function exportPersonalReminderCalendar(test){
+ const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nordland//Personal Reminders//DE','CALSCALE:GREGORIAN'];
+ const esc=x=>String(x??'').replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+ const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+ const dt=(d,t)=>d.replace(/-/g,'')+'T'+t.replace(':','')+'00';
+ function add(id,date,time,title,repeat,alarms){
+  lines.push('BEGIN:VEVENT','UID:'+encodeURIComponent(id)+'@nordland-reminders','DTSTAMP:'+stamp,'DTSTART:'+dt(date,time),'DURATION:PT5M','SUMMARY:'+esc(title));
+  if(repeat)lines.push('RRULE:FREQ=YEARLY');
+  for(const trigger of alarms)lines.push('BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:'+trigger,'DESCRIPTION:'+esc(title),'END:VALARM');
+  lines.push('END:VEVENT');
+ }
+ if(test){const d=new Date(Date.now()+180000);add('test-'+Date.now(),iso(d),String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'),'Nordland – Test-Geburtstag',false,['PT0M']);}
+ else{
+  const today=todayISO();
+  for(const b of state.birthdays){let year=parseDate(today).getFullYear(),date=iso(birthdayDateFor(b,year));if(date<today)date=iso(birthdayDateFor(b,year+1));add('birthday-'+b.id,date,'08:00','Geburtstag: '+b.first+' '+b.last,true,['-P1D','PT0M']);}
+  for(const e of state.events){if(e.date>=today)add('event-'+e.id,e.date,/^\d{2}:\d{2}$/.test(e.time||'')?e.time:'08:00',e.title,false,['-P1D','PT0M']);}
+ }
+ lines.push('END:VCALENDAR','');
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=test?'Nordland-Test.ics':'Nordland-Erinnerungen.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+$('exportPersonalReminders').onclick=()=>exportPersonalReminderCalendar(false);
+$('exportReminderTest').onclick=()=>exportPersonalReminderCalendar(true);
+
 $('exportICS').onclick=()=>{const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Nordland//Schichtplan//DE','CALSCALE:GREGORIAN'];const esc=x=>String(x).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n');const dt=x=>x.replace(/-/g,'');for(const k of ['A','B','C','D']){const anchor=state.anchors[k];if(!anchor)continue;for(let i=0;i<365;i++){const d=plus(parseDate(anchor),i),date=iso(d),sh=shiftForForPlan(date,k);if(sh.code==='X')continue;const end=plus(d,1);lines.push('BEGIN:VEVENT','UID:'+k+'-'+date+'@nordland-schichtplan','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;VALUE=DATE:'+dt(date),'DTEND;VALUE=DATE:'+dt(iso(end)),'SUMMARY:'+esc('Plan '+k+' – '+sh.name),'DESCRIPTION:'+esc(sh.name+' '+shiftHoursFor(date,sh.code)),'END:VEVENT')}}state.events.forEach(e=>{lines.push('BEGIN:VEVENT','UID:event-'+e.id+'@nordland-schichtplan','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,''),'DTSTART;VALUE=DATE:'+dt(e.date),'DTEND;VALUE=DATE:'+dt(iso(plus(parseDate(e.date),1))),'SUMMARY:'+esc(e.title),'DESCRIPTION:'+esc(e.note||''),'END:VEVENT')});lines.push('END:VCALENDAR');const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Nordland-Kalender.ics';a.click();URL.revokeObjectURL(url)};
 function shiftForForPlan(dateStr,plan){const old=activePlan;activePlan=plan;const result=shiftFor(dateStr);activePlan=old;return result;}
 function shiftStatusEvents(now){
