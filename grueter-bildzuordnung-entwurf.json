@@ -1,0 +1,577 @@
+{
+  "status": "draft_pending_asset_and_recipe_validation",
+  "archive": "grueter_bausteine_v14.zip",
+  "items": [
+    {
+      "name": "Salate – Kartoffelsalat mit Ei und Fleischwurst",
+      "components": [
+        "kartoffelsalat_ei_fleischwurst.png"
+      ]
+    },
+    {
+      "name": "Salate – Nudelsalat mit Fleischwurst",
+      "components": [
+        "nudelsalat_fleischwurst.png"
+      ]
+    },
+    {
+      "name": "Salate – Kleiner Salatteller",
+      "components": [
+        "salat_klein.png"
+      ]
+    },
+    {
+      "name": "Salate – Großer Salatteller",
+      "components": [
+        "salat_gross.png"
+      ]
+    },
+    {
+      "name": "Salate – Thunfischsalat",
+      "components": [
+        "thunfischsalat.png"
+      ]
+    },
+    {
+      "name": "Salate – Großer Salatteller mit Hähnchenbruststreifen",
+      "components": [
+        "salat_haehnchenbrust.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Schnitzel paniert",
+      "components": [
+        "schnitzel_paniert.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Zigeunerschnitzel",
+      "components": [
+        "zigeunerschnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Jägerschnitzel",
+      "components": [
+        "jaegerschnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Zwiebelschnitzel",
+      "components": [
+        "zwiebelschnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Zwiebelschnitzel mit Pilzen",
+      "components": [
+        "zwiebelschnitzel_pilze.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Rahmschnitzel",
+      "components": [
+        "rahmschnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Räuberschnitzel",
+      "components": [
+        "raeuberschnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Hawaiischnitzel",
+      "components": [
+        "hawaiischnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Floridaschnitzel",
+      "components": [
+        "floridaschnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Holl. Schnitzel",
+      "components": [
+        "hollaendisches_schnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Schlemmerschnitzel",
+      "components": [
+        "schlemmerschnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Schnitzel Bolognese",
+      "components": [
+        "schnitzel_bolognese.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Kaiser-Schnitzel",
+      "components": [
+        "kaiser_schnitzel.png"
+      ]
+    },
+    {
+      "name": "Schnitzel – Kotelett paniert",
+      "components": [
+        "kotelett_paniert.png"
+      ]
+    },
+    {
+      "name": "Aus der Pfanne – 2 Spiegeleier mit Bratkartoffeln und Gurke",
+      "components": [
+        "spiegeleier_2.png",
+        "bratkartoffeln_speck.png",
+        "gewuerzgurke.png"
+      ]
+    },
+    {
+      "name": "Aufläufe – Nudelauflauf mit Brokkoli und Kochschinken",
+      "components": [
+        "nudelauflauf_brokkoli_kochschinken.png"
+      ]
+    },
+    {
+      "name": "Aufläufe – Kartoffelgratin",
+      "components": [
+        "kartoffelgratin.png"
+      ]
+    },
+    {
+      "name": "Fisch – Seelachsfilet mit Remoulade",
+      "components": [
+        "seelachsfilet.png",
+        "remoulade.png"
+      ]
+    },
+    {
+      "name": "Fisch – Seelachsfilet mit Remoulade und Bratkartoffeln",
+      "components": [
+        "seelachsfilet.png",
+        "remoulade.png",
+        "bratkartoffeln_speck.png"
+      ]
+    },
+    {
+      "name": "Fisch – Schollenfilet mit Remoulade",
+      "components": [
+        "schollenfilet.png",
+        "remoulade.png"
+      ]
+    },
+    {
+      "name": "Fisch – Schollenfilet mit Remoulade und Bratkartoffeln",
+      "components": [
+        "schollenfilet.png",
+        "remoulade.png",
+        "bratkartoffeln_speck.png"
+      ]
+    },
+    {
+      "name": "Fisch – Matjesfilet mit Zwiebelringen und Bratkartoffeln",
+      "components": [
+        "matjes_zwiebeln.png",
+        "bratkartoffeln_speck.png"
+      ]
+    },
+    {
+      "name": "Fisch – 2 Bratheringe mit Zwiebelringen und Bratkartoffeln",
+      "components": [
+        "bratheringe_2.png",
+        "bratkartoffeln_speck.png"
+      ]
+    },
+    {
+      "name": "Fisch – Fischburger",
+      "components": [
+        "fischburger.png"
+      ]
+    },
+    {
+      "name": "Geflügel – 1/2 Hähnchen",
+      "components": [
+        "halbes_haehnchen.png"
+      ]
+    },
+    {
+      "name": "Geflügel – Hähnchenschnitzel",
+      "components": [
+        "haehnchenschnitzel.png"
+      ]
+    },
+    {
+      "name": "Geflügel – Hähnchenschnitzel Hawaii",
+      "components": [
+        "haehnchenschnitzel_hawaii.png"
+      ]
+    },
+    {
+      "name": "Geflügel – Hähnchencordon bleu",
+      "components": [
+        "haehnchencordon_bleu.png"
+      ]
+    },
+    {
+      "name": "Geflügel – Hähnchenburger",
+      "components": [
+        "haehnchenburger.png"
+      ]
+    },
+    {
+      "name": "Geflügel – Chicken Picks 5 Stück",
+      "components": [
+        "chicken_picks_5.png"
+      ]
+    },
+    {
+      "name": "Geflügel – Chicken Picks mit Dip 5 Stück",
+      "components": [
+        "chicken_picks_5.png",
+        "salsasauce.png"
+      ]
+    },
+    {
+      "name": "Burger – Martins Western Burger",
+      "components": [
+        "martins_western_burger.png"
+      ]
+    },
+    {
+      "name": "Burger – Crazeman's Chilli Burger",
+      "components": [
+        "crazemans_chilli_burger.png"
+      ]
+    },
+    {
+      "name": "Burger – Simmentaler Prime Burger",
+      "components": [
+        "simmentaler_prime_burger.png"
+      ]
+    },
+    {
+      "name": "Burger – Janas Chrunchy Chik N Burger",
+      "components": [
+        "janas_crunchy_chik_n_burger.png"
+      ]
+    },
+    {
+      "name": "Burger – Burger-Menü (Burger und Getränk im Sonderwunsch angeben)",
+      "components": [
+        "@burger",
+        "@getraenk"
+      ]
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit Brot und Kräuterbutter",
+      "components": [
+        "rumpsteak.png",
+        "brot.png",
+        "kraeuterbutter.png"
+      ]
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit gebratenen Zwiebeln und Kräuterbutter",
+      "components": [
+        "rumpsteak.png",
+        "zwiebeln_gebraten.png",
+        "kraeuterbutter.png"
+      ]
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit gebratenen Zwiebeln und Pilzen",
+      "components": [
+        "rumpsteak.png",
+        "zwiebeln_gebraten.png",
+        "champignons_gebraten.png"
+      ]
+    },
+    {
+      "name": "Grill – Grillteller",
+      "components": [
+        "grillteller.png"
+      ]
+    },
+    {
+      "name": "Grill – Gyrossteak mit Krautsalat und Zaziki",
+      "components": [
+        "gyrossteak.png",
+        "krautsalat.png",
+        "zaziki.png"
+      ]
+    },
+    {
+      "name": "Grill – Schlemmersteak vom Schwein",
+      "components": [
+        "schlemmersteak_schwein.png"
+      ]
+    },
+    {
+      "name": "Grill – Schweine-Nacken-Steak",
+      "components": [
+        "schweinenackensteak.png"
+      ]
+    },
+    {
+      "name": "Grill – Schweine-Nacken-Steak mit Champignon-Rahmsauce und Salatbeilage",
+      "components": [
+        "schweinenackensteak.png",
+        "champignon_rahmsauce.png",
+        "salat_klein.png"
+      ]
+    },
+    {
+      "name": "Beilagen – Pommes",
+      "components": [
+        "pommes.png"
+      ]
+    },
+    {
+      "name": "Beilagen – Rösti 4 Stück",
+      "components": [
+        "roesti_4.png"
+      ]
+    },
+    {
+      "name": "Beilagen – Kartoffelecken",
+      "components": [
+        "kartoffelecken.png"
+      ]
+    },
+    {
+      "name": "Beilagen – Kartoffelkroketten 5 Stück",
+      "components": [
+        "kartoffelkroketten_5.png"
+      ]
+    },
+    {
+      "name": "Beilagen – Bratkartoffeln mit Speck",
+      "components": [
+        "bratkartoffeln_speck.png"
+      ]
+    },
+    {
+      "name": "Beilagen – Potato Dippers",
+      "components": [
+        "potato_dippers.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Bratwurst",
+      "components": [
+        "bratwurst.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Bratwurst",
+      "components": [
+        "riesen_bratwurst.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Currywurst",
+      "components": [
+        "currywurst.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Currywurst",
+      "components": [
+        "riesen_currywurst.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Krakauer",
+      "components": [
+        "krakauer.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Wiener Würstchen 1 Paar",
+      "components": [
+        "wiener_2.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Frikadelle",
+      "components": [
+        "frikadelle.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Filet-Schachschlik",
+      "components": [
+        "filet_schaschlik.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Hamburger",
+      "components": [
+        "hamburger.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Hamburger",
+      "components": [
+        "riesen_hamburger.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Cheeseburger",
+      "components": [
+        "cheeseburger.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Cheeseburger",
+      "components": [
+        "riesen_cheeseburger.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Hawaiiburger",
+      "components": [
+        "hawaiiburger.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Gyrosburger",
+      "components": [
+        "gyrosburger.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Gemüseburger",
+      "components": [
+        "gemueseburger.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Fleischkrokette",
+      "components": [
+        "fleischkrokette.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Bamischeibe",
+      "components": [
+        "bamischeibe.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Reibekuchen 5 Stück mit Apfelmus",
+      "components": [
+        "reibekuchen_5.png",
+        "apfelmus.png"
+      ]
+    },
+    {
+      "name": "Kleine Leckereien – Gemüseschnitzel",
+      "components": [
+        "gemueseschnitzel.png"
+      ]
+    },
+    {
+      "name": "Saucen – Mayonnaise",
+      "components": [
+        "mayonnaise.png"
+      ]
+    },
+    {
+      "name": "Saucen – Ketchup",
+      "components": [
+        "ketchup.png"
+      ]
+    },
+    {
+      "name": "Saucen – Curry-Ketchup",
+      "components": [
+        "curry_ketchup.png"
+      ]
+    },
+    {
+      "name": "Saucen – Schaschliksauce",
+      "components": [
+        "schaschliksauce.png"
+      ]
+    },
+    {
+      "name": "Saucen – Zigeunersauce",
+      "components": [
+        "zigeunersauce.png"
+      ]
+    },
+    {
+      "name": "Saucen – Jägersauce",
+      "components": [
+        "jaegersauce.png"
+      ]
+    },
+    {
+      "name": "Saucen – Champignon-Rahmsauce",
+      "components": [
+        "champignon_rahmsauce.png"
+      ]
+    },
+    {
+      "name": "Saucen – Sauce Hollandaise",
+      "components": [
+        "sauce_hollandaise.png"
+      ]
+    },
+    {
+      "name": "Saucen – Zaziki",
+      "components": [
+        "zaziki.png"
+      ]
+    },
+    {
+      "name": "Saucen – Kartoffelcreme",
+      "components": [
+        "kartoffelcreme.png"
+      ]
+    },
+    {
+      "name": "Saucen – Remoulade",
+      "components": [
+        "remoulade.png"
+      ]
+    },
+    {
+      "name": "Saucen – Currysauce",
+      "components": [
+        "currysauce.png"
+      ]
+    },
+    {
+      "name": "Saucen – Juppiesauce",
+      "components": [
+        "juppiesauce.png"
+      ]
+    },
+    {
+      "name": "Saucen – Salsasauce",
+      "components": [
+        "salsasauce.png"
+      ]
+    },
+    {
+      "name": "Menü – Riesen-Currywurst mit Kartoffelecken und Getränk 0,2 l",
+      "components": [
+        "riesen_currywurst.png",
+        "kartoffelecken.png",
+        "@getraenk"
+      ]
+    },
+    {
+      "name": "Extras – Extraverpackung",
+      "components": [
+        "@verpackung"
+      ]
+    }
+  ]
+}
