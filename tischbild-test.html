@@ -1,0 +1,684 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tischbild Test</title><body style="font:18px sans-serif;background:#17212a;color:white;padding:16px"><h1>Tischbild – Test</h1><p id="status">Bereit</p><button id="go">Tischbild erstellen</button> <button id="share" disabled>Bild teilen</button><p><img id="preview" style="max-width:100%"></p><script>const mapping={
+  "source": "grueter_bausteine_v14.zip",
+  "status": "Entwurf – Bildinhalt und Zutaten noch nicht visuell geprüft; keine Freigabe",
+  "items": [
+    {
+      "name": "Salate – Kartoffelsalat mit Ei und Fleischwurst",
+      "components": [
+        "kartoffelsalat_ei_fleischwurst.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Nudelsalat mit Fleischwurst",
+      "components": [
+        "nudelsalat_fleischwurst.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Kleiner Salatteller",
+      "components": [
+        "salat_klein.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Großer Salatteller",
+      "components": [
+        "salat_gross.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Thunfischsalat",
+      "components": [
+        "thunfischsalat.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Großer Salatteller mit Hähnchenbruststreifen",
+      "components": [
+        "salat_haehnchenbrust.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Schnitzel paniert",
+      "components": [
+        "schnitzel_paniert.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Zigeunerschnitzel",
+      "components": [
+        "zigeunerschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Jägerschnitzel",
+      "components": [
+        "jaegerschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Zwiebelschnitzel",
+      "components": [
+        "zwiebelschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Zwiebelschnitzel mit Pilzen",
+      "components": [
+        "zwiebelschnitzel_pilze.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Rahmschnitzel",
+      "components": [
+        "rahmschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Räuberschnitzel",
+      "components": [
+        "raeuberschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Hawaiischnitzel",
+      "components": [
+        "hawaiischnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Floridaschnitzel",
+      "components": [
+        "floridaschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Holl. Schnitzel",
+      "components": [
+        "hollaendisches_schnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Schlemmerschnitzel",
+      "components": [
+        "schlemmerschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Schnitzel Bolognese",
+      "components": [
+        "schnitzel_bolognese.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Kaiser-Schnitzel",
+      "components": [
+        "kaiser_schnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Kotelett paniert",
+      "components": [
+        "kotelett_paniert.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Aus der Pfanne – 2 Spiegeleier mit Bratkartoffeln und Gurke",
+      "components": [
+        "spiegeleier_2.png",
+        "bratkartoffeln_speck.png",
+        "gewuerzgurke.png"
+      ],
+      "status": "pending_visual_review",
+      "note": "Bratkartoffeln mit Speck nur verwenden, wenn Speck bestätigt; sonst separates Motiv nötig."
+    },
+    {
+      "name": "Aufläufe – Nudelauflauf mit Brokkoli und Kochschinken",
+      "components": [
+        "nudelauflauf_brokkoli_kochschinken.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Aufläufe – Kartoffelgratin",
+      "components": [
+        "kartoffelgratin.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Seelachsfilet mit Remoulade",
+      "components": [
+        "seelachsfilet.png",
+        "remoulade.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Seelachsfilet mit Remoulade und Bratkartoffeln",
+      "components": [
+        "seelachsfilet.png",
+        "remoulade.png",
+        "bratkartoffeln_speck.png"
+      ],
+      "status": "pending_visual_review",
+      "note": "Bratkartoffeln mit Speck nur verwenden, wenn Speck bestätigt; sonst separates Motiv nötig."
+    },
+    {
+      "name": "Fisch – Schollenfilet mit Remoulade",
+      "components": [
+        "schollenfilet.png",
+        "remoulade.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Schollenfilet mit Remoulade und Bratkartoffeln",
+      "components": [
+        "schollenfilet.png",
+        "remoulade.png",
+        "bratkartoffeln_speck.png"
+      ],
+      "status": "pending_visual_review",
+      "note": "Bratkartoffeln mit Speck nur verwenden, wenn Speck bestätigt; sonst separates Motiv nötig."
+    },
+    {
+      "name": "Fisch – Matjesfilet mit Zwiebelringen und Bratkartoffeln",
+      "components": [
+        "matjes_zwiebeln.png",
+        "bratkartoffeln_speck.png"
+      ],
+      "status": "pending_visual_review",
+      "note": "Bratkartoffeln mit Speck nur verwenden, wenn Speck bestätigt; sonst separates Motiv nötig."
+    },
+    {
+      "name": "Fisch – 2 Bratheringe mit Zwiebelringen und Bratkartoffeln",
+      "components": [
+        "bratheringe_2.png",
+        "zwiebelringe_rot.png",
+        "bratkartoffeln_speck.png"
+      ],
+      "status": "pending_visual_review",
+      "note": "Bratkartoffeln mit Speck nur verwenden, wenn Speck bestätigt; sonst separates Motiv nötig."
+    },
+    {
+      "name": "Fisch – Fischburger",
+      "components": [
+        "fischburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – 1/2 Hähnchen",
+      "components": [
+        "halbes_haehnchen.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Hähnchenschnitzel",
+      "components": [
+        "haehnchenschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Hähnchenschnitzel Hawaii",
+      "components": [
+        "haehnchenschnitzel_hawaii.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Hähnchencordon bleu",
+      "components": [
+        "haehnchencordon_bleu.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Hähnchenburger",
+      "components": [
+        "haehnchenburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Chicken Picks 5 Stück",
+      "components": [
+        "chicken_picks_5.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Chicken Picks mit Dip 5 Stück",
+      "components": [
+        "chicken_picks_5.png"
+      ],
+      "status": "pending_visual_review",
+      "note": "Dip nicht spezifiziert; Auswahl klären."
+    },
+    {
+      "name": "Burger – Martins Western Burger",
+      "components": [
+        "martins_western_burger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Crazeman's Chilli Burger",
+      "components": [
+        "crazemans_chilli_burger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Simmentaler Prime Burger",
+      "components": [
+        "simmentaler_prime_burger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Janas Chrunchy Chik N Burger",
+      "components": [
+        "janas_crunchy_chik_n_burger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Burger-Menü (Burger und Getränk im Sonderwunsch angeben)",
+      "components": [],
+      "status": "pending_visual_review",
+      "note": "Burger und Getränk aus Sonderwunsch; keine Standardauswahl erfinden."
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit Brot und Kräuterbutter",
+      "components": [
+        "rumpsteak.png",
+        "brot.png",
+        "kraeuterbutter.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit gebratenen Zwiebeln und Kräuterbutter",
+      "components": [
+        "rumpsteak.png",
+        "zwiebeln_gebraten.png",
+        "kraeuterbutter.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit gebratenen Zwiebeln und Pilzen",
+      "components": [
+        "rumpsteak.png",
+        "zwiebeln_gebraten.png",
+        "champignons_gebraten.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Grillteller",
+      "components": [
+        "grillteller.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Gyrossteak mit Krautsalat und Zaziki",
+      "components": [
+        "gyrossteak.png",
+        "krautsalat.png",
+        "zaziki.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Schlemmersteak vom Schwein",
+      "components": [
+        "schlemmersteak_schwein.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Schweine-Nacken-Steak",
+      "components": [
+        "schweinenackensteak.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Schweine-Nacken-Steak mit Champignon-Rahmsauce und Salatbeilage",
+      "components": [
+        "schweinenackensteak.png",
+        "champignon_rahmsauce.png",
+        "salat_klein.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Pommes",
+      "components": [
+        "pommes.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Rösti 4 Stück",
+      "components": [
+        "roesti_4.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Kartoffelecken",
+      "components": [
+        "kartoffelecken.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Kartoffelkroketten 5 Stück",
+      "components": [
+        "kartoffelkroketten_5.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Bratkartoffeln mit Speck",
+      "components": [
+        "bratkartoffeln_speck.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Potato Dippers",
+      "components": [
+        "potato_dippers.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Bratwurst",
+      "components": [
+        "bratwurst.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Bratwurst",
+      "components": [
+        "riesen_bratwurst.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Currywurst",
+      "components": [
+        "currywurst.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Currywurst",
+      "components": [
+        "riesen_currywurst.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Krakauer",
+      "components": [
+        "krakauer.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Wiener Würstchen 1 Paar",
+      "components": [
+        "wiener_2.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Frikadelle",
+      "components": [
+        "frikadelle.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Filet-Schachschlik",
+      "components": [
+        "filet_schaschlik.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Hamburger",
+      "components": [
+        "hamburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Hamburger",
+      "components": [
+        "riesen_hamburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Cheeseburger",
+      "components": [
+        "cheeseburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Cheeseburger",
+      "components": [
+        "riesen_cheeseburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Hawaiiburger",
+      "components": [
+        "hawaiiburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Gyrosburger",
+      "components": [
+        "gyrosburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Gemüseburger",
+      "components": [
+        "gemueseburger.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Fleischkrokette",
+      "components": [
+        "fleischkrokette.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Bamischeibe",
+      "components": [
+        "bamischeibe.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Reibekuchen 5 Stück mit Apfelmus",
+      "components": [
+        "reibekuchen_5.png",
+        "apfelmus.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Gemüseschnitzel",
+      "components": [
+        "gemueseschnitzel.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Mayonnaise",
+      "components": [
+        "mayonnaise.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Ketchup",
+      "components": [
+        "ketchup.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Curry-Ketchup",
+      "components": [
+        "curry_ketchup.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Schaschliksauce",
+      "components": [
+        "schaschliksauce.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Zigeunersauce",
+      "components": [
+        "zigeunersauce.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Jägersauce",
+      "components": [
+        "jaegersauce.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Champignon-Rahmsauce",
+      "components": [
+        "champignon_rahmsauce.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Sauce Hollandaise",
+      "components": [
+        "sauce_hollandaise.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Zaziki",
+      "components": [
+        "zaziki.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Kartoffelcreme",
+      "components": [
+        "kartoffelcreme.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Remoulade",
+      "components": [
+        "remoulade.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Currysauce",
+      "components": [
+        "currysauce.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Juppiesauce",
+      "components": [
+        "juppiesauce.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Salsasauce",
+      "components": [
+        "salsasauce.png"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Menü – Riesen-Currywurst mit Kartoffelecken und Getränk 0,2 l",
+      "components": [
+        "riesen_currywurst.png",
+        "kartoffelecken.png"
+      ],
+      "status": "pending_visual_review",
+      "note": "Getränk aus Sonderwunsch, 0,2 l."
+    },
+    {
+      "name": "Extras – Extraverpackung",
+      "components": [],
+      "status": "pending_visual_review",
+      "note": "Neutrales Verpackungssymbol erstellen."
+    }
+  ]
+};(()=>{"use strict";
+const norm=s=>String(s||"").normalize("NFKC").trim().toLowerCase();
+const short=s=>norm(s).split(/\s+[–—-]\s+/).pop();
+const img=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error("Bild fehlt: "+f));i.crossOrigin="anonymous";i.src="https://raw.githubusercontent.com/manfredheveling/Nordland-Schichtplan/test-grueter-bilder-2026-12-08/grueter-bilder/"+encodeURIComponent(f)});
+window.grueterTablePrepare=async function(orders){
+const res=await Promise.resolve({ok:true,json:async()=>mapping});if(!res.ok)throw Error("Bildzuordnung fehlt");
+const entries=(await res.json()).items;const rows=orders.filter(o=>o.name&&o.items?.some(i=>Number(i.qty)>0));if(!rows.length)throw Error("Keine Bestellungen");
+const plates=await Promise.all(rows.map(async o=>({name:o.name,parts:(await Promise.all(o.items.filter(i=>Number(i.qty)>0&&!/extraverpackung/i.test(i.name)).map(async i=>{const exact=entries.find(e=>norm(e.name)===norm(i.name));const matches=entries.filter(e=>short(e.name)===short(i.name));const e=exact||(matches.length===1?matches[0]:null);let images=e?.components?.length?(await Promise.all(e.components.map(f=>img(f).catch(()=>null)))).filter(Boolean):[];if(!images.length){const groups=[/hähnchen|huhn|chicken|geflügel/i,/schnitzel|kotelett/i,/burger/i,/kartoffelspalten|kartoffelecken|wedges/i,/pommes|fritten/i,/salat/i,/seelachs|fisch/i,/bratwurst|currywurst/i,/nudel|pasta/i];const group=groups.find(g=>g.test(short(i.name)));if(group){const alternatives=entries.filter(a=>a!==e&&group.test(short(a.name))&&a.components?.length);for(const alt of alternatives.slice(0,5)){images=(await Promise.all(alt.components.map(f=>img(f).catch(()=>null)))).filter(Boolean);if(images.length)break}}}return Array.from({length:Math.min(30,Number(i.qty))},()=>images).flat()}))).flat()})));
+const c=document.createElement("canvas"),cols=plates.length===1?1:2,w=620,h=570;c.width=cols*w;c.height=200+Math.ceil(plates.length/cols)*h;const g=c.getContext("2d");g.fillStyle="#795032";g.fillRect(0,0,c.width,c.height);g.textAlign="center";g.fillStyle="#fff5df";g.font="bold 48px sans-serif";g.fillText("ESSEN IST GLEICH DA!",c.width/2,65);g.font="28px sans-serif";g.fillText("In wenigen Minuten im Pausenraum",c.width/2,115);g.fillText("Allen einen guten Appetit!",c.width/2,155);
+plates.forEach((p,k)=>{const x=(k%cols)*w+w/2,y=200+Math.floor(k/cols)*h+240;g.fillStyle="#fff";g.beginPath();g.ellipse(x,y,285,225,0,0,Math.PI*2);g.fill();g.strokeStyle="#ddd";g.lineWidth=4;g.stroke();const n=p.parts.length;const size=Math.min(380,490/Math.sqrt(Math.max(1,n/1.5)));p.parts.forEach((im,j)=>{const a=j*2*Math.PI/n;const r=n===1?0:Math.min(145,65+n*12);const scale=Math.min(size/im.width,size/im.height);g.drawImage(im,x+Math.cos(a)*r-im.width*scale/2,y+Math.sin(a)*r*.8-im.height*scale/2,im.width*scale,im.height*scale)});g.fillStyle="#fff5df";g.fillRect(x-275,y+235,550,60);g.fillStyle="#302016";g.font="bold 29px sans-serif";g.fillText(p.name,x,y+275,530)});
+return await new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error("Bild konnte nicht erstellt werden")),"image/png"));
+};
+})();
+let blob;const status=document.getElementById("status"),share=document.getElementById("share");document.getElementById("go").onclick=async()=>{try{const s=JSON.parse(localStorage.getItem("nordland-food-v1")||"{}");status.textContent="Bestellungen: "+(s.orders?.length||0)+" – Bild wird erstellt";blob=await grueterTablePrepare(s.orders||[]);document.getElementById("preview").src=URL.createObjectURL(blob);share.disabled=false;status.textContent="Vorschau fertig – bitte Gerichte kontrollieren"}catch(e){status.textContent=e.message}};share.onclick=async()=>{try{await navigator.share({files:[new File([blob],"Essenslieferung.png",{type:"image/png"})],text:"Das Essen trifft gerade ein. Guten Appetit!"})}catch(e){status.textContent=e.message}};</script></body></html>
