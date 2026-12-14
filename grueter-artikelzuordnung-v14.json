@@ -1,0 +1,762 @@
+{
+  "sourceBlob": "67d4a83bf5d878992b0ae754fcecc09d596370e4",
+  "archive": "grueter_bausteine_v14.zip",
+  "status": "Entwurf: Dateinamen abgeglichen, Bildinhalt und Rezeptdetails noch nicht visuell geprüft. Keine Freigabe zur Anzeige.",
+  "notes": "Bratkartoffeln mit Speck nur verwenden wenn für jeweiliges Gericht bestätigt; unbekannte Bestandteile mit ? markiert. Schnitzel-Beilagen und Menüumfang anhand Originalkarte prüfen.",
+  "items": [
+    {
+      "name": "Salate – Kartoffelsalat mit Ei und Fleischwurst",
+      "cents": 350,
+      "components": [
+        "kartoffelsalat_ei_fleischwurst"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Nudelsalat mit Fleischwurst",
+      "cents": 350,
+      "components": [
+        "nudelsalat_fleischwurst"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Kleiner Salatteller",
+      "cents": 550,
+      "components": [
+        "salat_klein"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Großer Salatteller",
+      "cents": 850,
+      "components": [
+        "salat_gross"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Thunfischsalat",
+      "cents": 990,
+      "components": [
+        "thunfischsalat"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Salate – Großer Salatteller mit Hähnchenbruststreifen",
+      "cents": 1080,
+      "components": [
+        "salat_haehnchenbrust"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Schnitzel paniert",
+      "cents": 790,
+      "components": [
+        "schnitzel_paniert"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Zigeunerschnitzel",
+      "cents": 910,
+      "components": [
+        "zigeunerschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Jägerschnitzel",
+      "cents": 910,
+      "components": [
+        "jaegerschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Zwiebelschnitzel",
+      "cents": 1020,
+      "components": [
+        "zwiebelschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Zwiebelschnitzel mit Pilzen",
+      "cents": 1180,
+      "components": [
+        "zwiebelschnitzel_pilze"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Rahmschnitzel",
+      "cents": 1040,
+      "components": [
+        "rahmschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Räuberschnitzel",
+      "cents": 980,
+      "components": [
+        "raeuberschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Hawaiischnitzel",
+      "cents": 990,
+      "components": [
+        "hawaiischnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Floridaschnitzel",
+      "cents": 990,
+      "components": [
+        "floridaschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Holl. Schnitzel",
+      "cents": 1080,
+      "components": [
+        "hollaendisches_schnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Schlemmerschnitzel",
+      "cents": 1100,
+      "components": [
+        "schlemmerschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Schnitzel Bolognese",
+      "cents": 1080,
+      "components": [
+        "schnitzel_bolognese"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Kaiser-Schnitzel",
+      "cents": 950,
+      "components": [
+        "kaiser_schnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Schnitzel – Kotelett paniert",
+      "cents": 520,
+      "components": [
+        "kotelett_paniert"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Aus der Pfanne – 2 Spiegeleier mit Bratkartoffeln und Gurke",
+      "cents": 590,
+      "components": [
+        "spiegeleier_2",
+        "bratkartoffeln_speck",
+        "gewuerzgurke"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Aufläufe – Nudelauflauf mit Brokkoli und Kochschinken",
+      "cents": 650,
+      "components": [
+        "nudelauflauf_brokkoli_kochschinken"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Aufläufe – Kartoffelgratin",
+      "cents": 450,
+      "components": [
+        "kartoffelgratin"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Seelachsfilet mit Remoulade",
+      "cents": 530,
+      "components": [
+        "seelachsfilet",
+        "remoulade"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Seelachsfilet mit Remoulade und Bratkartoffeln",
+      "cents": 830,
+      "components": [
+        "seelachsfilet",
+        "remoulade",
+        "bratkartoffeln_speck"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Schollenfilet mit Remoulade",
+      "cents": 560,
+      "components": [
+        "schollenfilet",
+        "remoulade"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Schollenfilet mit Remoulade und Bratkartoffeln",
+      "cents": 840,
+      "components": [
+        "schollenfilet",
+        "remoulade",
+        "bratkartoffeln_speck"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Matjesfilet mit Zwiebelringen und Bratkartoffeln",
+      "cents": 660,
+      "components": [
+        "matjes_zwiebeln",
+        "bratkartoffeln_speck"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – 2 Bratheringe mit Zwiebelringen und Bratkartoffeln",
+      "cents": 700,
+      "components": [
+        "bratheringe_2",
+        "zwiebelringe_rot",
+        "bratkartoffeln_speck"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Fisch – Fischburger",
+      "cents": 600,
+      "components": [
+        "fischburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – 1/2 Hähnchen",
+      "cents": 550,
+      "components": [
+        "halbes_haehnchen"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Hähnchenschnitzel",
+      "cents": 370,
+      "components": [
+        "haehnchenschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Hähnchenschnitzel Hawaii",
+      "cents": 490,
+      "components": [
+        "haehnchenschnitzel_hawaii"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Hähnchencordon bleu",
+      "cents": 460,
+      "components": [
+        "haehnchencordon_bleu"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Hähnchenburger",
+      "cents": 590,
+      "components": [
+        "haehnchenburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Chicken Picks 5 Stück",
+      "cents": 380,
+      "components": [
+        "chicken_picks_5"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Geflügel – Chicken Picks mit Dip 5 Stück",
+      "cents": 430,
+      "components": [
+        "chicken_picks_5",
+        "?dip"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Martins Western Burger",
+      "cents": 950,
+      "components": [
+        "martins_western_burger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Crazeman's Chilli Burger",
+      "cents": 950,
+      "components": [
+        "crazemans_chilli_burger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Simmentaler Prime Burger",
+      "cents": 950,
+      "components": [
+        "simmentaler_prime_burger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Janas Chrunchy Chik N Burger",
+      "cents": 950,
+      "components": [
+        "janas_crunchy_chik_n_burger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Burger – Burger-Menü (Burger und Getränk im Sonderwunsch angeben)",
+      "cents": 1490,
+      "components": [
+        "?burger",
+        "?getraenk"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit Brot und Kräuterbutter",
+      "cents": 1450,
+      "components": [
+        "rumpsteak",
+        "brot",
+        "kraeuterbutter"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit gebratenen Zwiebeln und Kräuterbutter",
+      "cents": 1650,
+      "components": [
+        "rumpsteak",
+        "zwiebeln_gebraten",
+        "kraeuterbutter"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Rind – Rumpsteak ca. 220 g mit gebratenen Zwiebeln und Pilzen",
+      "cents": 1750,
+      "components": [
+        "rumpsteak",
+        "zwiebeln_gebraten",
+        "champignons_gebraten"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Grillteller",
+      "cents": 1390,
+      "components": [
+        "grillteller"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Gyrossteak mit Krautsalat und Zaziki",
+      "cents": 840,
+      "components": [
+        "gyrossteak",
+        "krautsalat",
+        "zaziki"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Schlemmersteak vom Schwein",
+      "cents": 1050,
+      "components": [
+        "schlemmersteak_schwein"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Schweine-Nacken-Steak",
+      "cents": 690,
+      "components": [
+        "schweinenackensteak"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Grill – Schweine-Nacken-Steak mit Champignon-Rahmsauce und Salatbeilage",
+      "cents": 1030,
+      "components": [
+        "schweinenackensteak",
+        "champignon_rahmsauce",
+        "?salat"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Pommes",
+      "cents": 350,
+      "components": [
+        "pommes"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Rösti 4 Stück",
+      "cents": 280,
+      "components": [
+        "roesti_4"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Kartoffelecken",
+      "cents": 350,
+      "components": [
+        "kartoffelecken"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Kartoffelkroketten 5 Stück",
+      "cents": 200,
+      "components": [
+        "kartoffelkroketten_5"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Bratkartoffeln mit Speck",
+      "cents": 390,
+      "components": [
+        "bratkartoffeln_speck"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Beilagen – Potato Dippers",
+      "cents": 390,
+      "components": [
+        "potato_dippers"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Bratwurst",
+      "cents": 320,
+      "components": [
+        "bratwurst"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Bratwurst",
+      "cents": 420,
+      "components": [
+        "riesen_bratwurst"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Currywurst",
+      "cents": 380,
+      "components": [
+        "currywurst"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Currywurst",
+      "cents": 480,
+      "components": [
+        "riesen_currywurst"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Krakauer",
+      "cents": 330,
+      "components": [
+        "krakauer"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Wiener Würstchen 1 Paar",
+      "cents": 250,
+      "components": [
+        "wiener_2"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Frikadelle",
+      "cents": 280,
+      "components": [
+        "frikadelle"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Filet-Schachschlik",
+      "cents": 510,
+      "components": [
+        "filet_schaschlik"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Hamburger",
+      "cents": 560,
+      "components": [
+        "hamburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Hamburger",
+      "cents": 680,
+      "components": [
+        "riesen_hamburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Cheeseburger",
+      "cents": 610,
+      "components": [
+        "cheeseburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Riesen-Cheeseburger",
+      "cents": 720,
+      "components": [
+        "riesen_cheeseburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Hawaiiburger",
+      "cents": 610,
+      "components": [
+        "hawaiiburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Gyrosburger",
+      "cents": 490,
+      "components": [
+        "gyrosburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Gemüseburger",
+      "cents": 490,
+      "components": [
+        "gemueseburger"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Fleischkrokette",
+      "cents": 200,
+      "components": [
+        "fleischkrokette"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Bamischeibe",
+      "cents": 220,
+      "components": [
+        "bamischeibe"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Reibekuchen 5 Stück mit Apfelmus",
+      "cents": 490,
+      "components": [
+        "reibekuchen_5",
+        "apfelmus"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Kleine Leckereien – Gemüseschnitzel",
+      "cents": 350,
+      "components": [
+        "gemueseschnitzel"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Mayonnaise",
+      "cents": 50,
+      "components": [
+        "mayonnaise"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Ketchup",
+      "cents": 50,
+      "components": [
+        "ketchup"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Curry-Ketchup",
+      "cents": 50,
+      "components": [
+        "curry_ketchup"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Schaschliksauce",
+      "cents": 50,
+      "components": [
+        "schaschliksauce"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Zigeunersauce",
+      "cents": 150,
+      "components": [
+        "zigeunersauce"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Jägersauce",
+      "cents": 150,
+      "components": [
+        "jaegersauce"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Champignon-Rahmsauce",
+      "cents": 260,
+      "components": [
+        "champignon_rahmsauce"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Sauce Hollandaise",
+      "cents": 160,
+      "components": [
+        "sauce_hollandaise"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Zaziki",
+      "cents": 150,
+      "components": [
+        "zaziki"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Kartoffelcreme",
+      "cents": 150,
+      "components": [
+        "kartoffelcreme"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Remoulade",
+      "cents": 60,
+      "components": [
+        "remoulade"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Currysauce",
+      "cents": 60,
+      "components": [
+        "currysauce"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Juppiesauce",
+      "cents": 60,
+      "components": [
+        "juppiesauce"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Saucen – Salsasauce",
+      "cents": 60,
+      "components": [
+        "salsasauce"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Menü – Riesen-Currywurst mit Kartoffelecken und Getränk 0,2 l",
+      "cents": 970,
+      "components": [
+        "riesen_currywurst",
+        "kartoffelecken",
+        "?getraenk_02"
+      ],
+      "status": "pending_visual_review"
+    },
+    {
+      "name": "Extras – Extraverpackung",
+      "cents": 30,
+      "components": [
+        "?verpackung"
+      ],
+      "status": "pending_visual_review"
+    }
+  ]
+}
