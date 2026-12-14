@@ -10,7 +10,7 @@ const last=localStorage.getItem(rotation);const order=orders.find(o=>o.name!==la
 const response=await fetch("grueter-artikelbild-zuordnung.json");if(!response.ok)throw Error("Bildzuordnung nicht verfügbar.");
 const map=new Map((await response.json()).items.map(i=>[normalize(i.name),i]));
 const lines=order.items.filter(i=>Number(i.qty)>0);
-const parts=[];for(const line of lines){const entry=map.get(normalize(line.name));if(!entry?.components?.length||entry.note||order.note?.trim())throw Error("Bild muss wegen fehlender Zuordnung oder Sonderwunsch geprüft werden: "+line.name);for(const file of entry.components)parts.push({file,qty:line.qty});}
+const parts=[];for(const line of lines){const entry=map.get(normalize(line.name));if(entry?.status!=="approved"||!entry?.components?.length||entry.note||order.note?.trim())throw Error("Bild muss wegen fehlender Zuordnung oder Sonderwunsch geprüft werden: "+line.name);for(const file of entry.components)parts.push({file,qty:line.qty});}
 if(!parts.length)throw Error("Keine Bilder vorhanden.");
 const imgs=await Promise.all(parts.map(p=>loadImage("grueter-bilder/"+encodeURIComponent(p.file))));
 const c=document.createElement("canvas");c.width=1080;c.height=1350;const g=c.getContext("2d");g.fillStyle="#f5eee2";g.fillRect(0,0,c.width,c.height);g.fillStyle="#24352b";g.textAlign="center";g.font="bold 54px sans-serif";g.fillText("ESSEN IST GLEICH DA!",540,90);g.font="36px sans-serif";g.fillText("Heute auf dem Teller: "+order.name.split(" ")[0],540,150);
